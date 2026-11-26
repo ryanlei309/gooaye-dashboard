@@ -20,7 +20,7 @@ const Tour = (() => {
       // 2026-11-17 第十七版：每一行照使用者給的換行（lines 的每一項是一行）；數字由程式帶入（summary.main.up10、summary.main.spy.win）
       pages: [
         { title: "謝孟恭提到的股票，後來贏過大盤嗎？",
-          lines: ["我找出他在節目中第一次提到每檔標的的日期，", "算出之後的報酬，", "和 S&amp;P 500 比較。"] },
+          lines: ["我找出孟恭在節目中第一次提到每檔標的的日期，", "算出之後的報酬，", "和 S&amp;P 500 比較。"] },
         { title: "為什麼分析「第一次」？", lines: (f) => [
           "孟恭一集常提到很多股票，", "而且標的的情況是帶狀分享，", "事後很難記得哪些真的漲了。",
           "只看「第一次」提到，因為那是最新的消息；", "之後再提，股價可能早就反映了。",
@@ -35,7 +35,7 @@ const Tour = (() => {
           (f) => `數據觀察：為什麼只有 ${f.win}？更多統計`, "導覽：隨時再看一次", "中文｜English：切換語言"] },
         { title: "那，謝孟恭提到的股票，後來贏過大盤嗎？", note: ["此為非官方網站，與節目及主持人無關，內容不構成投資建議。"] },
         // 第 8 頁（2026-11-25）：導覽只介紹工具區，最後指向「往下看」的引導
-        { lines: ["往下滑，還有他六年說過的話：", "他怎麼說每一檔股票、數據觀察，", "之後還有心法和大盤判斷。"] },
+        { lines: ["往下滑，還有孟恭六年說過的話：", "每一檔股票說了什麼、數據觀察，", "之後還有心法和大盤判斷。"] },
       ],
     },
     en: {
@@ -45,7 +45,7 @@ const Tour = (() => {
         { title: "Did the stocks mentioned on the Gooaye podcast beat the market?",
           lines: ["We found the first time each stock came up on the show,", "tracked how it did afterward,", "and compared it with the S&amp;P 500."] },
         { title: "Why the first mention?", lines: (f) => [
-          "The host mentions many stocks each episode,", "often following the same one across several episodes,",
+          "MK (Hsieh Meng-kung), host of Gooaye, mentions many stocks each episode,", "often following the same one across several episodes,",
           "so it’s hard to remember which ones actually went up.", "I only look at the first mention, when the news was fresh;",
           "by later mentions, the price may have already moved.",
           ...(f.days != null ? [`Half the stocks touched +10% within ${f.days} days,`, `yet after a year, only ${f.win} beat the S&amp;P 500.`] : []),
@@ -58,7 +58,7 @@ const Tour = (() => {
         { lines: ["In the top right:"], items: ["Method: how the numbers are made, and their limits", "How I built this: how this site was made",
           (f) => `Insights: why only ${f.win}? More statistics`, "Tour: replay this tour anytime", "中文｜English: switch language"] },
         { title: "So, did they beat the market?", note: ["Unofficial site, not affiliated with the show or its host.", "Not investment advice."] },
-        { lines: ["Scroll down for what he said over six years:", "what he said about each stock and the insights,", "with his principles and market calls to come."] },
+        { lines: ["Scroll down for what MK said over six years:", "what was said about each stock and the insights,", "with the principles and market calls to come."] },
       ],
     },
   }[LANG];

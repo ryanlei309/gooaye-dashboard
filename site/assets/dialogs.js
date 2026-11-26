@@ -123,11 +123,11 @@ const Dialogs = (() => {
     const exList = excluded.map((x) => `${F.esc(x.ticker)}（${F.esc(x.excluded)}）`).join("；");
     if (en) return `
       <h3>Accuracy</h3>
-      <p>An AI model read the transcripts and picked out the companies he talked about. On a locked test set (holdout: 20 episodes nobody looked at while the system was being tuned), <strong>81.7% of the mentions it accepted were correct</strong> (49 of 60, margin of error about ±10 percentage points). That missed the 85% bar set in advance; it is published anyway. All 11 wrong ones had no ticker; all 48 with a ticker were right, and returns are only computed for mentions with a ticker. Recall (92.3%) and segment boundaries (100%) were measured on data used for tuning, so they may be optimistic.</p>
+      <p>An AI model read the transcripts and picked out the companies MK (Hsieh Meng-kung), host of Gooaye, talked about. On a locked test set (holdout: 20 episodes nobody looked at while the system was being tuned), <strong>81.7% of the mentions it accepted were correct</strong> (49 of 60, margin of error about ±10 percentage points). That missed the 85% bar set in advance; it is published anyway. All 11 wrong ones had no ticker; all 48 with a ticker were right, and returns are only computed for mentions with a ticker. Recall (92.3%) and segment boundaries (100%) were measured on data used for tuning, so they may be optimistic.</p>
       <p><strong>81.7% is the accuracy of the AI tool itself</strong> (finding which companies were mentioned in the transcripts). The list of stocks on this site was then checked by a person: every ticker was confirmed by hand (an approved dictionary, an approval sheet, or a row-by-row review sheet), and first mentions found to be wrong during that review were removed (for example, Disney's "Marvel" taken as Marvell, or "rethink" in Chinese taken as Synopsys).</p>
 
       <h3>What counts as "mentioned"</h3>
-      <p>The title says "mentioned", not "recommended". A mention is any time he talks about the company: naming it while discussing an industry, using it as an example or a comparison, or responding when a listener brings it up. It does not mean he recommended the stock, or even that he was talking about investing in it. This definition was set on Nov 9, 2026, before any returns were computed.</p>
+      <p>The title says "mentioned", not "recommended". A mention is any time MK talks about the company: naming it while discussing an industry, using it as an example or a comparison, or responding when a listener brings it up. It does not mean MK recommended the stock, or even that the talk was about investing in it. This definition was set on Nov 9, 2026, before any returns were computed.</p>
 
       <h3 id="m-main">The main result</h3>
       <ul>
@@ -142,7 +142,7 @@ const Dialogs = (() => {
       ${verdict(m.tests)}
 
       <h3>Early mentions (2020–2021)</h3>
-      <p>The podcast started in February 2020, but the host was investing long before that. The closer a mention is to episode 1, the more likely the "first mention" is not really the first time he noticed the stock (left censoring). So stocks first mentioned in 2020–2021 are shown and labeled "Early", but they are not part of the main result. For reference, the same calculation for that group:</p>
+      <p>The podcast started in February 2020, but MK was investing long before that. The closer a mention is to episode 1, the more likely the "first mention" is not really the first time MK noticed the stock (left censoring). So stocks first mentioned in 2020–2021 are shown and labeled "Early", but they are not part of the main result. For reference, the same calculation for that group:</p>
       ${sideBySide(m, e)}
       <p>Only early stocks whose ticker was confirmed by a person are shown.</p>
 
@@ -158,14 +158,14 @@ const Dialogs = (() => {
       <h3>The chart's "Since each mention" range</h3>
       <p>Each stock starts on the day it was mentioned and is compared with the S&amp;P 500 over the same period; the gray shows how mentioned stocks generally did.</p>
 
-      <h3 id="m-says">How “What he said” was compiled</h3>
+      <h3 id="m-says">How “What MK said” was compiled</h3>
       <ul>
-        <li>An AI model (Claude Haiku) read the main segment and the Q&amp;A of each transcript and listed what the host said about individual stocks: the direction (bullish, bearish, neutral or wait-and-see, or no clear direction), a one-sentence summary, and where it was said. Small-talk segments are not included.</li>
+        <li>An AI model (Claude Haiku) read the main segment and the Q&amp;A of each transcript and listed what MK said about individual stocks: the direction (bullish, bearish, neutral or wait-and-see, or no clear direction), a one-sentence summary, and where it was said. Small-talk segments are not included.</li>
         <li>Only stocks whose ticker could be confirmed with the manually approved dictionary and that have prices on this site are shown. Taiwan stocks will be added later.</li>
         <li>Accuracy: about 90% of the items the AI extracted are correct for episodes from 2024 on (graded against a listener’s notes on 17 episodes, with the grading spot-checked by a person), and about 80% for 2020–2023 (100 sampled items). A manual check of 20 directions found all of them correct.</li>
         <li>Every one-sentence summary is written by the AI, and the English is translated by the AI (this is not repeated on each item). Quotes are taken from the transcript by a program, up to 80 characters, and stay in Chinese; when the AI could not point to the exact spot, no quote is shown.</li>
         <li>Bar chart under the price chart: one bar per period on the same time axis, bullish calls going up (orange) and bearish calls going down (blue); neutral calls are not drawn but are listed when you hover or click. The period is a week when the chart covers a year or less and a month when it covers more, or a quarter when bars would be thinner than 3 pixels. Bar heights are scaled to the most calls this stock had in one period.</li>
-        <li>This shows only what he said. It does not tell you what he bought or sold, and it is not something to follow.</li>
+        <li>This shows only what MK said. It does not show any trades, and it is not something to follow.</li>
       </ul>
 
       <h3>What may make this look better than reality</h3>
@@ -174,7 +174,7 @@ const Dialogs = (() => {
         <li>${worstSentence(m, w)}</li>
         <li>The AI may miss companies, so some first mentions may be later than they really were.</li>
         <li>Many stocks mentioned since 2023 are AI-related and move together; more stocks does not mean more diversification.</li>
-        <li>Only the mention date is known, not when he sold, so a fixed 12 months is used instead.</li>
+        <li>Only the mention date is known, not when MK sold, so a fixed 12 months is used instead.</li>
       </ul>
 
       ${peSection()}
@@ -192,7 +192,7 @@ const Dialogs = (() => {
       <p>準確率由人工標註量：另外抽 20 集當新考卷，人工核對 AI 收下的 60 筆提及。<strong>81.7% 是 AI 工具本身（從逐字稿找出提到哪些公司）的準確率</strong>；網站上的名單另外經過人工確認：每一檔的代號都經人工確認（核准的字典、核准表，或逐列看過的代號確認表），確認時發現的錯誤首次提及已經排除（例如把迪士尼的「漫威」當成 Marvell、把「重新思考」當成新思科技）。</p>
 
       <h3>「提到」是什麼意思</h3>
-      <p>網站標題寫的是「提到」，不是「推薦」。只要他談到這家公司就算：談產業時點名它、拿它舉例或類比、聽眾提到而他有接著回應。不代表他推薦這檔股票，也不一定是在談投資這家公司。這個定義在 2026-11-09 定下，當時還沒有算任何報酬。</p>
+      <p>網站標題寫的是「提到」，不是「推薦」。只要孟恭談到這家公司就算：談產業時點名它、拿它舉例或類比、聽眾提到而有接著回應。不代表孟恭推薦這檔股票，也不一定是在談投資這家公司。這個定義在 2026-11-09 定下，當時還沒有算任何報酬。</p>
 
       <h3 id="m-main">主結論怎麼算</h3>
       <ul>
@@ -207,7 +207,7 @@ const Dialogs = (() => {
       ${verdict(m.tests)}
 
       <h3>早期提及（2020–2021）為什麼不算進主結論</h3>
-      <p>節目 2020 年 2 月才開始，但他在那之前就在投資。越接近 EP1，「首次提及」越可能不是他真的第一次注意這檔股票（左側截斷），所以 2020–2021 年首次提及的股票放在網站上、標「早期」，但不算進主結論。這一組用同樣的算法另外算一次，只當參考：</p>
+      <p>節目 2020 年 2 月才開始，但孟恭在那之前就在投資。越接近 EP1，「首次提及」越可能不是孟恭真的第一次注意這檔股票（左側截斷），所以 2020–2021 年首次提及的股票放在網站上、標「早期」，但不算進主結論。這一組用同樣的算法另外算一次，只當參考：</p>
       ${sideBySide(m, e)}
       <p>早期提及只放代號經過人工確認的股票。</p>
 
@@ -223,14 +223,14 @@ const Dialogs = (() => {
       <h3>走勢圖的「各自起算」</h3>
       <p>每一檔都從自己被提到的那天開始，和同一段時間的 S&amp;P 500 比；灰色是所有被提到股票的一般表現。</p>
 
-      <h3 id="m-says">「他怎麼說」怎麼整理的</h3>
+      <h3 id="m-says">「孟恭怎麼說」怎麼整理的</h3>
       <ul>
-        <li>AI（Claude Haiku）讀每一集逐字稿的正題和 Q&amp;A，整理出他對個股說過的話：方向（看多、看空、中立或觀望、無明確方向）、一句話摘要、在哪裡說的。閒聊段落沒有收錄。</li>
+        <li>AI（Claude Haiku）讀每一集逐字稿的正題和 Q&amp;A，整理出孟恭對個股說過的話：方向（看多、看空、中立或觀望、無明確方向）、一句話摘要、在哪裡說的。閒聊段落沒有收錄。</li>
         <li>只放代號能用人工核准的字典確認、而且網站上有股價的股票；台股之後加入。</li>
         <li>準確度：AI 抽出來的條目，2024 年以後約九成是對的（17 集，和聽眾整理的筆記對照閱卷，閱卷經人工抽查），2020–2023 年約八成（抽 100 條）。方向經人工抽查 20 條，全部正確。</li>
         <li>每一條的一句話摘要都是 AI 整理的，英文是 AI 翻譯的（列表裡不再逐條標示）。原話由程式從逐字稿擷取，最多 80 字，維持中文；AI 指不出確切位置的不顯示原話。</li>
         <li>走勢圖下方的柱狀圖：和股價圖共用時間軸，每個時間格一根柱子，看多往上（橘）、看空往下（藍）；觀望不畫柱子，滑過或點的時候會列出來。時間格：範圍一年以內用週、超過用月，柱子細到不到 3 像素時用季。柱子高度以這檔股票單一時間格的最多次數為刻度。</li>
-        <li>這裡只呈現他說過什麼，不代表他買了或賣了，也不是要照著做。</li>
+        <li>這裡只呈現孟恭說過什麼，不代表買了或賣了，也不是要照著做。</li>
       </ul>
 
       <h3>哪裡可能偏樂觀</h3>
@@ -239,7 +239,7 @@ const Dialogs = (() => {
         <li>${worstSentence(m, w)}</li>
         <li>AI 可能漏抓公司（召回率沒在新考卷上量），首次提及可能比實際晚。</li>
         <li>2023 年後提到的多是 AI 相關股，彼此高度連動，檔數多不代表分散。</li>
-        <li>只看「提到」，不知道他何時賣出，所以用固定的 12 個月代替。</li>
+        <li>只看「提到」，不知道孟恭何時賣出，所以用固定的 12 個月代替。</li>
       </ul>
 
       ${peSection()}
@@ -312,7 +312,7 @@ const Dialogs = (() => {
         <li><strong>Rules and pass marks set in advance.</strong> Before looking at any returns, I wrote down how the main result would be computed (first mentions from 2022, 12 months, win rate and median) and the bar the AI had to clear (at least 85% of accepted mentions correct).</li>
         <li><strong>The exam (holdout), published even though it failed.</strong> The first test failed (recall 82.6%, below 90%), so I allowed exactly one round of fixes, then froze the system and ran it on 20 locked episodes nobody had read. The result was 49/60 = 81.7%, below the 85% bar. I stopped tuning and put that number at the top of the site instead of moving the goalposts.</li>
         <li><strong>Returns.</strong> Buy at the first open after each episode, hold 252 trading days, and compare with the S&amp;P 500 over the same days. ${m.n_stocks} stocks were first mentioned from 2022 on; ${m.done} have a full 12 months. Stocks that could not be priced are listed, and a worst case counts them as −100%.</li>
-        <li><strong>What he said (2026-11-25).</strong> The same AI model also listed what he said about each stock and in which direction. To define what counts, I referred to the Gooaye notes by Instagram creator @ai_j_2026.12 and used them to grade the AI; the notes themselves are not on this site. The prompt was tuned on 8 episodes, checked on 7, and then tested once on 10 locked episodes, where about 90% of the items were correct.</li>
+        <li><strong>What MK said (2026-11-25).</strong> The same AI model also listed what MK (Hsieh Meng-kung), host of Gooaye, said about each stock and in which direction. To define what counts, I referred to the Gooaye notes by Instagram creator @ai_j_2026.12 and used them to grade the AI; the notes themselves are not on this site. The prompt was tuned on 8 episodes, checked on 7, and then tested once on 10 locked episodes, where about 90% of the items were correct.</li>
       </ol>`;
     return `
       <ol class="steps">
@@ -322,7 +322,7 @@ const Dialogs = (() => {
         <li><strong>事先定好規則和門檻。</strong>在看任何報酬之前，先寫下主結論怎麼算（2022 年起的首次提及、持有 12 個月、勝率和中位數），以及 AI 要過的門檻（收下的提及至少 85% 正確）。</li>
         <li><strong>考試（holdout），沒達標也照實公布。</strong>第一次考試沒過（召回率 82.6%，不到 90%），只允許修改一次，之後凍結系統，用 20 集沒有人看過的新考卷重考：49/60＝81.7%，沒達到 85%。不再修改，把這個數字放在網站最上面，不事後改門檻。</li>
         <li><strong>算報酬。</strong>節目發佈後第一個開盤日買進，持有 252 個交易日，和同一段期間的 S&amp;P 500 比。2022 年起首次提及的個股 ${m.n_stocks} 檔，滿 12 個月的 ${m.done} 檔。算不了的股票列出來，另外用「最壞情況」把它們算成 −100%。</li>
-        <li><strong>他怎麼說（2026-11-25）。</strong>同一個 AI 也整理出他對每檔股票說過的話和方向。定義「算不算」時，參考了 IG 作者 @ai_j_2026.12 的股癌筆記，也用它來替 AI 閱卷；筆記本身沒有放在網站上。提示詞在 8 集上調整、7 集上驗證，最後在 10 集沒看過的考卷上只考一次，約九成的條目是對的。</li>
+        <li><strong>孟恭怎麼說（2026-11-25）。</strong>同一個 AI 也整理出孟恭對每檔股票說過的話和方向。定義「算不算」時，參考了 IG 作者 @ai_j_2026.12 的股癌筆記，也用它來替 AI 閱卷；筆記本身沒有放在網站上。提示詞在 8 集上調整、7 集上驗證，最後在 10 集沒看過的考卷上只考一次，約九成的條目是對的。</li>
       </ol>`;
   }
 

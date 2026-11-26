@@ -3,7 +3,7 @@
 // 每檔一個檔案；首頁開啟時都不載入，點了股票或第一章快到畫面裡才載入。
 "use strict";
 const Says = (() => {
-  let indexP = null, pop = null, popPinned = null;
+  let indexP = null, pop = null, popPinned = null, SUMMARY = null;  // SUMMARY：首頁的 summary.json（第一章範例的首次提及日）
   const cache = new Map();
   const get = (p) => fetch(ROOT + p).then((r) => { if (!r.ok) throw new Error(p); return r.json(); });
   const num = (n) => Number(n).toLocaleString("en-US");
@@ -52,7 +52,7 @@ const Says = (() => {
   // 像股價圖下方的成交量：和股價圖共用同一條時間軸；每個時間格一根柱子，看多往上（橘）、看空往下（藍），觀望不畫
   // （放在說明框和列表）。時間格：一年以內用週，超過一年用月；柱子太細（< 3 像素）再換成更大的格（月 → 季）。
   // 柱子高度的刻度是同一檔股票、同一種時間格的最大值，左邊標出來。
-  const BAR_H = 70, TITLE_H = 16, MIN_W = 3, UNITS = ["week", "month", "quarter"], UNIT_DAYS = { week: 7, month: 30.44, quarter: 91.3 };
+  const BAR_H = 70, MIN_W = 3, UNITS = ["week", "month", "quarter"], UNIT_DAYS = { week: 7, month: 30.44, quarter: 91.3 };
   const pad2 = (n) => String(n).padStart(2, "0");
   function bucketStart(d, unit) {
     const [y, m, dd] = d.split("-").map(Number);
@@ -93,13 +93,16 @@ const Says = (() => {
   }
   const tipText = (b, unit) => T.says.tip(label(b, unit), b.bull, b.bear, b.flat);
 
-  // 柱狀圖的 SVG 片段。g：{ left, right, top（標題那一行的上緣）, x(日期) → 像素或 null, compact（手機：列名只留符號）}
-  // 回傳 { svg, hits }：hits 是每根柱子的左右範圍和時間格（點柱子、滑鼠停的時候用）
+  // 柱狀圖的 SVG 片段。g：{ left, right, top, x(日期) → 像素, inside（左邊沒有空間：列名寫在圖裡面，手機）}
+  // 回傳 { svg, hits, bottom }：hits 是每根柱子的左右範圍和時間格（點柱子、滑鼠停的時候用）。
+  // 2026-11-26：標題不放在股價圖和柱狀圖之間（改寫在圖下方的說明）；列名「▲ 看多」「▼ 看空」符號在左、字在右，
+  // 和刻度的最大值上下錯開，彼此不重疊（瀏覽器檢查會量）
+  const measure = (() => { const c = document.createElement("canvas").getContext("2d");
+    return (t, px) => { c.font = `${px}px -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif`; return c.measureText(t).width; }; })();
   function barsSvg(m, unit, max, g) {
-    const y0 = g.top + TITLE_H + BAR_H / 2, half = BAR_H / 2 - 3, hits = [];
+    const y0 = g.top + BAR_H / 2, half = BAR_H / 2 - 3, hits = [];
     const clip = (v) => Math.min(Math.max(v, g.left), g.right);
-    let body = `<text class="bars-title" x="${g.left}" y="${g.top + 11}">${T.says.barTitle[unit]}</text>` +
-      `<line class="bars-base" x1="${g.left}" x2="${g.right}" y1="${y0}" y2="${y0}"/>` +
+    let body = `<line class="bars-base" x1="${g.left}" x2="${g.right}" y1="${y0}" y2="${y0}"/>` +
       `<line class="bars-max" x1="${g.left}" x2="${g.right}" y1="${y0 - half}" y2="${y0 - half}"/>` +
       `<line class="bars-max" x1="${g.left}" x2="${g.right}" y1="${y0 + half}" y2="${y0 + half}"/>`;
     [...m.values()].forEach((b) => {
@@ -112,20 +115,25 @@ const Says = (() => {
       if (b.bull) body += `<rect class="bar-bull" x="${a.toFixed(1)}" y="${(y0 - half * b.bull / max).toFixed(1)}" width="${w.toFixed(1)}" height="${(half * b.bull / max).toFixed(1)}"/>`;
       if (b.bear) body += `<rect class="bar-bear" x="${a.toFixed(1)}" y="${y0.toFixed(1)}" width="${w.toFixed(1)}" height="${(half * b.bear / max).toFixed(1)}"/>`;
     });
-    // 左邊：▲ 看多、▼ 看空（形狀加顏色），和刻度的最大值（同一檔股票）
-    const lx = g.left - 6;
-    body += `<text class="bars-max-n" x="${lx}" y="${y0 - half + 4}" text-anchor="end">${max}</text>` +
-      `<text class="bars-max-n" x="${lx}" y="${y0 + half + 4}" text-anchor="end">${max}</text>` +
-      (g.compact
-        ? shape("bull", 10, `x="${lx - 10}" y="${y0 - half / 2 - 4}" `) + shape("bear", 10, `x="${lx - 10}" y="${y0 + half / 2 - 6}" `)
-        : `<text class="bars-name" x="${lx}" y="${y0 - half / 2 + 4}" text-anchor="end">${T.says.row.bull}</text>` +
-          shape("bull", 10, `x="${lx - 40}" y="${y0 - half / 2 - 4}" `) +
-          `<text class="bars-name" x="${lx}" y="${y0 + half / 2 + 4}" text-anchor="end">${T.says.row.bear}</text>` +
-          shape("bear", 10, `x="${lx - 40}" y="${y0 + half / 2 - 6}" `));
-    return { svg: body, hits, bottom: g.top + TITLE_H + BAR_H };
+    // 2026-11-26 第二次：文字在左、符號在右（符號貼近柱子）：「看多 ▲」「看空 ▼」；列名貼著中線上下，最大值在上下兩條淡線的內側
+    // （原本壓在淡線上，被切到），四個彼此上下錯開、不重疊（瀏覽器檢查會量）
+    const FS = 11, rows = [["bull", y0 - 4], ["bear", y0 + 13]], maxes = [y0 - half + 12, y0 + half - 3];
+    if (g.inside) {  // 左邊沒有空間（手機）：寫在圖裡面靠左，最大值在符號右邊
+      rows.forEach(([d, y]) => { body += shape(d, 10, `x="${g.left + 3}" y="${y - 9}" `); });
+      maxes.forEach((y) => { body += `<text class="bars-max-n halo" x="${g.left + 16}" y="${y}">${max}</text>`; });
+    } else {
+      const right = g.left - 4, sx = right - 10;  // 符號貼近柱子
+      const compact = sx - 4 - Math.max(...rows.map(([d]) => measure(T.says.row[d], FS))) < 2;  // 放不下字就只寫符號
+      rows.forEach(([d, y]) => {
+        body += shape(d, 10, `x="${sx}" y="${y - 9}" `) +
+          (compact ? "" : `<text class="bars-name" x="${sx - 4}" y="${y}" text-anchor="end">${T.says.row[d]}</text>`);
+      });
+      maxes.forEach((y) => { body += `<text class="bars-max-n" x="${right}" y="${y}" text-anchor="end">${max}</text>`; });
+    }
+    return { svg: body, hits, bottom: g.top + BAR_H };
   }
   const hitAt = (hits, x) => hits.find((h) => x >= h.x0 - 1 && x <= h.x1 + 1) || null;
-  const BARS_TOTAL = TITLE_H + BAR_H;
+  const BARS_TOTAL = BAR_H;
 
   // 「他怎麼說」列表：日期由新到舊，先顯示 30 條，按「再顯示」多 30 條。filter：點了柱子，只列那一格的條目，有「顯示全部」
   const PAGE = 30;
@@ -195,7 +203,8 @@ const Says = (() => {
   // 點柱子：「他說過的幾句話」換成那一格的條目，「顯示全部」回到原本的三條
   function drawExample(box, dates, closes, data, onPick) {
     const W = Math.max(280, box.clientWidth), small = W < 560, plotH = small ? 150 : 200;
-    const pad = { l: small ? 50 : 66, r: 10, t: 12 };
+    // 手機：價格刻度寫在格線左上方（圖裡面），左右用滿；上面留一段寫首次提及
+    const pad = { l: small ? 2 : 66, r: small ? 4 : 10, t: 24 };
     const bottom = pad.t + plotH, barsTop = bottom + 6, H = barsTop + BARS_TOTAL + 26;
     const pts = closes.map((c, i) => [i, c]).filter(([, c]) => c != null);
     const lo = Math.min(...pts.map((p) => p[1])), hi = Math.max(...pts.map((p) => p[1]));
@@ -209,15 +218,28 @@ const Says = (() => {
     const dateX = (d) => { const i = dates.findIndex((x) => x >= d); return i < 0 ? (d > dates[dates.length - 1] ? W - pad.r : null) : X(i); };
     const span = (Date.parse(dates[dates.length - 1]) - Date.parse(dates[0])) / 86400000;
     const unit = pickUnit(span, W - pad.l - pad.r), m = buckets(data.items, unit), max = maxOf(m);
-    const bars = barsSvg(m, unit, max, { left: pad.l, right: W - pad.r, top: barsTop, x: dateX, compact: small });
+    const bars = barsSvg(m, unit, max, { left: pad.l, right: W - pad.r, top: barsTop, x: dateX, inside: small });
+    // 首次提及：虛線從股價圖頂端穿過柱狀圖，標籤寫在虛線頂端，靠近邊緣往內放
+    const first = SUMMARY && (SUMMARY.bubbles.find((b) => b.ticker === data.ticker) || {}).date;
+    const fi = first ? dates.findIndex((x) => x >= first) : -1;
+    let entry = "";
+    if (fi >= 0) {
+      const fx = X(fi), text = T.entryOne(T.entryDate(first)), tw = measure(text, 13);
+      const tx = Math.min(Math.max(fx - tw / 2, pad.l), W - pad.r - tw);
+      entry = `<line class="entry-line" x1="${fx}" x2="${fx}" y1="${pad.t}" y2="${bars.bottom}"/>` +
+        `<text class="entry-label halo" x="${tx.toFixed(1)}" y="${pad.t - 7}">${F.esc(text)}</text>`;
+    }
+    const cap = document.getElementById("ex-cap");  // 柱狀圖的標題（跟著時間格改字）寫在圖下方，股價圖和柱狀圖之間不放字
+    if (cap) cap.textContent = `${T.says.barTitle[unit]}${T.says.sep}${T.says.barsNote}　${T.says.exCaption}`;
     box.innerHTML = `<svg width="${W}" height="${H}" role="img" aria-label="${F.esc(T.says.exChartLabel(data.ticker))}">` +
-      yt.map((v) => `<line class="grid" x1="${pad.l}" x2="${W - pad.r}" y1="${Y(v)}" y2="${Y(v)}"/>` +
-        `<text class="tick" x="${pad.l - 6}" y="${Y(v) + 4}" text-anchor="end">${F.price(v, "USD").replace(".00", "")}</text>`).join("") +
+      yt.map((v) => `<line class="grid" x1="${pad.l}" x2="${W - pad.r}" y1="${Y(v)}" y2="${Y(v)}"/>` + (small
+        ? `<text class="tick halo" x="${pad.l + 3}" y="${Y(v) - 3}">${F.price(v, "USD").replace(".00", "")}</text>`
+        : `<text class="tick" x="${pad.l - 6}" y="${Y(v) + 4}" text-anchor="end">${F.price(v, "USD").replace(".00", "")}</text>`)).join("") +
       years.map(([y, i]) =>
         `<line class="grid" x1="${X(i)}" x2="${X(i)}" y1="${pad.t}" y2="${H - 20}"/><text class="tick" x="${X(i) + 3}" y="${H - 4}">${y}</text>`).join("") +
       `<line class="grid" x1="${pad.l}" x2="${W - pad.r}" y1="${bottom}" y2="${bottom}"/>` +
       `<path d="${path}" fill="none" stroke="#3a3a3a" stroke-width="2"/>` +  // 股價線深灰（藍是看空）
-      bars.svg +
+      bars.svg + entry +
       `<line class="hover-line" x1="0" x2="0" y1="${pad.t}" y2="${bars.bottom}" visibility="hidden"/>` +
       `<circle class="hover-dot" r="4" cx="0" cy="0" visibility="hidden"/></svg>` +
       `<div class="ex-tip" hidden></div>`;
@@ -254,7 +276,7 @@ const Says = (() => {
     const body = $("ch1-body");
     body.innerHTML = `<p class="ch-note">${T.says.ch1Note(num(ix.total_all), num(ix.on_site))} ${how("m-says")}</p>` +
       `<h3>${T.says.ch1Example(t, num(data.items.length))}</h3>` +
-      `<figure class="says-fig"><div class="ex-chart" id="ex-chart"></div><figcaption>${T.says.barsNote}　${T.says.exCaption}</figcaption></figure>` +
+      `<figure class="says-fig"><div class="ex-chart" id="ex-chart"></div><figcaption id="ex-cap"></figcaption></figure>` +
       `<h3 id="ch1-list-title">${T.says.quotesTitle}</h3><div id="ch1-list"></div>` +
       `<p class="ch-try"><button type="button" class="link-btn" id="ch1-try">${T.says.ch1Try}</button></p>`;
     const picks = () => { $("ch1-list").innerHTML = `<ol class="says picks">${ix.example_picks.map((i) => row(data.items[i])).join("")}</ol>`; };
@@ -319,7 +341,7 @@ const Says = (() => {
     links.forEach((a) => { const s = $(a.dataset.ch); if (s) io.observe(s); });
   }
 
-  function init(summary) { initPop(); initChapters(summary); }
+  function init(summary) { SUMMARY = summary; initPop(); initChapters(summary); }
 
   return { init, index, stock, listHtml, shape, hidePop, buckets, bucketStart, maxOf, pickUnit, barsSvg, hitAt, label, tipText, BARS_TOTAL };
 })();

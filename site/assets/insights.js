@@ -38,7 +38,7 @@
         ],
       },
       ch2: {
-        q: "他提到之前，股價已經漲了嗎？",
+        q: "孟恭提到之前，股價已經漲了嗎？",
         note: (n, pre, post) => `主結論那組裡，第 −${pre} 天就有股價的 ${n} 檔。第 0 天是首次提及後的進場日；每一天的超額報酬＝（當天收盤 ÷ 進場日開盤 − 1）減去 S&amp;P 500 同樣算法，看第 −${pre} 到第 +${post} 個交易日。`,
         median: "中位數", mean: "平均數", band: "中間 50% 的股票", mention: "首次提及", day: (d) => `第 ${d} 天`,
         before: "提到前", after: "提到後",
@@ -49,14 +49,14 @@
           const pre = `${Math.round(c.pre / 21)} 個月`, post = c.post >= 240 ? "1 年" : `${Math.round(c.post / 21)} 個月`;
           const h = halfMonths(m.peakDay), when = h >= 0.5 ? `提到後約${T2.months(h)}` : `提到後第 ${m.peakDay} 個交易日`;
           return [
-            `這張圖看每一檔股票，從他提到前 ${pre}，到提到後 ${post}，比大盤多漲或少漲多少。`,
+            `這張圖看每一檔股票，從孟恭提到前 ${pre}，到提到後 ${post}，比大盤多漲或少漲多少。`,
             "買進那天是 0%。",
             `把 ${c.n} 檔排隊，看排在中間的那一檔：`,
             `提到前 ${pre}，它已經比大盤${m.pre <= 0 ? "多" : "少"}漲了約 ${abs(m.pre)}；`,
             m.peak > 0 ? `${when}，${m.pre <= 0 ? "再" : ""}多漲到 ${pct(m.peak, 0)}，是最高點；` : "提到後一直沒有比買進那天多漲；",
             m.end < 0 ? `一年後，${m.peak > 0 ? "反而" : ""}輸大盤 ${abs(m.end, 0)}。` : `一年後，贏大盤 ${abs(m.end, 0)}。`,
-            c.story ? "也就是說，常常是股票先漲了一段，他才提到；提到後短暫續漲，之後慢慢落後。" : "",
-            "這只能說明前後股價怎麼走，不代表是因為他提到才漲或才跌。",
+            c.story ? "也就是說，常常是股票先漲了一段，孟恭才提到；提到後短暫續漲，之後慢慢落後。" : "",
+            "這只能說明前後股價怎麼走，不代表是因為孟恭提到才漲或才跌。",
           ];
         },
       },
@@ -70,7 +70,7 @@
           "翻倍（變 2 倍）和腰斬（變一半）是對稱的。",
       },
       ch4: {
-        q: "他聊過多少股票？",
+        q: "孟恭聊過多少股票？",
         note: "網站上的美股個股（早期提及加 2022 年起），依首次提及的日期累計。ETF 和台股不在這裡。",
         early: "暖身期（2020–2021）", since: "2022 年起",
         text: (c) => `網站上一共有 ${c.n} 檔美股個股：暖身期（2020–2021）${c.early} 檔，2022 年起 ${c.since_2022} 檔，` +
@@ -90,7 +90,7 @@
     },
     en: {
       n: (n) => `n = ${n} stocks`,
-      intro: (s, c) => `Prices as of ${F.date(s.price_date)}; episodes through EP${s.last_ep}. ` +
+      intro: (s, c) => `MK (Hsieh Meng-kung) hosts Gooaye. Prices as of ${F.date(s.price_date)}; episodes through EP${s.last_ep}. ` +  // 2026-11-26：英文第一次出現寫全名
         `Chapters 1–3 count only the ${c.n} stocks first mentioned from 2022 on whose one year is complete: each one is bought on the first trading day after its first mention, held for 252 trading days (about a year), and compared with the S&amp;P 500 over the same days. ` +
         `Each stock’s year is a different stretch of time, not cut off on one common date, so this differs from the “to date” numbers in the bubbles on the main page. ` +
         `These ${c.n} stocks were first mentioned between ${F.date(c.first_date)} and ${F.date(c.last_date)}.`,
@@ -115,7 +115,7 @@
         ],
       },
       ch2: {
-        q: "Had the price already moved before he mentioned it?",
+        q: "Had the price already moved before MK mentioned it?",
         note: (n, pre, post) => `The ${n} stocks in the main result with a price on day −${pre}. Day 0 is the entry day after the first mention; each day’s excess return = (that day’s close ÷ the entry-day open − 1) minus the same for the S&amp;P 500, from trading day −${pre} to +${post}.`,
         median: "Median", mean: "Mean", band: "Middle 50% of stocks", mention: "First mention", day: (d) => `Day ${d}`,
         before: "Before", after: "After",
@@ -126,14 +126,14 @@
           const n = Math.round(c.pre / 21), pre = `${n} month${n === 1 ? "" : "s"}`, post = c.post >= 240 ? "1 year" : `${Math.round(c.post / 21)} months`;
           const h = halfMonths(m.peakDay), when = h >= 0.5 ? `about ${T2.months(h)} after the mention` : `on trading day ${m.peakDay} after the mention`;
           return [
-            `This chart follows each stock from ${pre} before he mentioned it to ${post} after, and how much more or less it rose than the market.`,
+            `This chart follows each stock from ${pre} before MK mentioned it to ${post} after, and how much more or less it rose than the market.`,
             "The entry day is 0%.",
             `Line up the ${c.n} stocks and look at the one in the middle (the median):`,
             `in the ${pre} before the mention, it had already ${m.pre <= 0 ? "outrun" : "lagged"} the market by about ${abs(m.pre)};`,
             m.peak > 0 ? `${when}, it ${m.pre <= 0 ? "pulled further ahead" : "got ahead"} to ${pct(m.peak, 0)}, its high point;` : "after the mention it never got ahead of the entry day;",
             m.end < 0 ? `a year later, it ${m.peak > 0 ? "instead " : ""}trailed the market by ${abs(m.end, 0)}.` : `a year later, it beat the market by ${abs(m.end, 0)}.`,
-            c.story ? "In other words, the stock often rose for a while before he mentioned it, kept rising briefly afterward, then slowly fell behind." : "",
-            "This only shows how prices moved around the mention; it doesn’t mean they rose or fell because he mentioned them.",
+            c.story ? "In other words, the stock often rose for a while before MK mentioned it, kept rising briefly afterward, then slowly fell behind." : "",
+            "This only shows how prices moved around the mention; it doesn’t mean they rose or fell because MK mentioned them.",
           ];
         },
       },
@@ -147,7 +147,7 @@
           "Doubling (2×) and halving (½×) are mirror images.",
       },
       ch4: {
-        q: "How many stocks has he talked about?",
+        q: "How many stocks has MK talked about?",
         note: "US stocks on this site (early mentions plus 2022 on), counted by first-mention date. ETFs and Taiwan stocks aren’t included.",
         early: "Warm-up (2020–2021)", since: "From 2022",
         text: (c) => `This site has ${c.n} US stocks: ${c.early} from the warm-up years (2020–2021) and ${c.since_2022} from 2022 on, ` +
@@ -159,7 +159,7 @@
           const w = EN_NUM[k.win_tenths];
           return [
             `About ${w} in ten mentioned stocks beat the market a year later, ${k.coin_flip ? "not clearly different from a coin flip" : k.beat_more ? "clearly better than a coin flip" : "clearly worse than a coin flip"}.`,
-            k.pre_outran ? "The host often brings a stock up after it has already risen for a while." : "",
+            k.pre_outran ? "MK often brings a stock up after it has already risen for a while." : "",
             `These stocks swing far more than the market: within a year, ${k.fell20_tenths === 5 ? "about half" : `about ${EN_NUM[k.fell20_tenths]} in ten`} fell 20% or more at some point, yet ${share(k.doubled)} doubled at some point.`,
           ];
         },

@@ -80,8 +80,8 @@
       ? `<p class="tr">${F.esc(e.quote_en)} <span class="tag">${T.aiTranslation}</span></p>` : "") + "</blockquote>";
     box.innerHTML = `
       <h2>${F.esc(t)} ${F.esc(company)}${e.early ? ` <span class="early-tag">${T.early}</span>` : ""}</h2>
-      <p class="meta">${T.firstMention(e.ep, F.date(e.date), T.segment[e.segment] || e.segment)}｜${T.laterEps(e.later_episodes)}｜<a href="https://finance.yahoo.com/quote/${encodeURIComponent(t)}/profile/" target="_blank" rel="noopener noreferrer">${T.profile}</a>
-        ${e.url ? `｜<a href="${F.esc(e.url)}" target="_blank" rel="noopener noreferrer">${T.listen(e.ep)}</a>` : ""}</p>
+      <p class="meta">${T.firstMention(e.url ? `<a href="${F.esc(e.url)}" target="_blank" rel="noopener noreferrer">EP${e.ep}</a>` : `EP${e.ep}`,
+        F.date(e.date), T.segment[e.segment] || e.segment)}｜${T.laterEps(e.later_episodes)}｜<a href="https://finance.yahoo.com/quote/${encodeURIComponent(t)}/profile/" target="_blank" rel="noopener noreferrer">${T.profile}</a></p>
       <div class="textseg dtabs" role="group" aria-label="${T.says.tabsLabel}">
         <button type="button" data-tab="ret" aria-pressed="${tab.name === "ret"}">${T.says.tabRet}</button>
         <button type="button" data-tab="says" aria-pressed="${tab.name === "says"}">${T.says.tabSays}<span id="says-cnt"></span></button>
@@ -106,10 +106,9 @@
   }
 
   // 「他怎麼說」：點了股票才載入那一檔（首頁開啟時不載入）；走勢圖的 ▲▼● 也是這份資料
-  function loadSays(t) {
-    const foot = (on) => { $("says-foot").textContent = on ? T.says.barsNote : ""; };
-    if (!t) { Chart.setSays(null); foot(false); return; }
-    Says.stock(t).then((d) => { if (state.focus === t) { Chart.setSays(d ? { ticker: t, ...d } : null); foot(!!d); } }).catch(() => {});
+  function loadSays(t) {  // 柱狀圖下方的說明（含跟著時間格改字的標題）由 Chart 寫
+    if (!t) { Chart.setSays(null); return; }
+    Says.stock(t).then((d) => { if (state.focus === t) Chart.setSays(d ? { ticker: t, ...d } : null); }).catch(() => {});
   }
   function saysList(t) {
     Says.stock(t).then((d) => { if (state.focus === t && $("says-list")) $("says-list").innerHTML = Says.listHtml(d, tab.shown, tab.filter); })

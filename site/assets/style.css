@@ -554,7 +554,17 @@ a.link-btn { display: inline-flex; align-items: center; color: var(--ink); }
 .bar-bear { fill: #1e40af; }
 .bars-base { stroke: #5c5c5c; stroke-width: 1; }
 .bars-max { stroke: #e6e1d3; stroke-width: 1; stroke-dasharray: 2 3; }
-.bars-title { fill: var(--muted); font-size: 11px; font-family: var(--sans); }
+/* 走勢圖下方（2026-11-26）：日期只寫在柱狀圖下面；格線、首次提及的虛線穿過柱狀圖；首次提及寫在虛線頂端 */
+.xtick { fill: #5c5c5c; font-size: 12px; font-family: var(--sans); }
+.bgrid { stroke: #e6e1d3; stroke-width: 1; }
+.entry-line { stroke: #3a3a3a; stroke-width: 1.5; stroke-dasharray: 2 3; }
+.entry-label { fill: #3a3a3a; font-size: 13px; font-family: var(--sans); }
+.halo { paint-order: stroke; stroke: var(--panel); stroke-width: 3px; stroke-linejoin: round; }
+.tip-entry { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+/* 手機：線的名稱改成圖下方的圖例（線型和圖上一樣），電腦不顯示（線尾直接寫名稱） */
+.chart-legend { display: none; margin: 0; flex-wrap: wrap; gap: 2px 14px; font-size: 0.8rem; flex-basis: 100%; }
+.chart-legend span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+@media (max-width: 600px), (max-height: 500px) { .chart-legend:not(:empty) { display: flex; } }
 .bars-name, .bars-max-n { fill: var(--muted); font-size: 11px; font-family: var(--sans); }
 .says-bars .shape { opacity: 1; }
 /* 滑鼠或手指在任一張圖上：同一條垂直虛線穿過股價圖（uPlot 的游標線）和柱狀圖（這一條） */
