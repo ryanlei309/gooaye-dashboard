@@ -11,6 +11,8 @@
   // 時間區間：還沒選股票時 1 週；選了 1 檔自動切到「首次提及」、2 檔以上切到「各自起算」（第二十一版），
   // 除非使用者自己選過區間（rangeSet：之後加減股票都不再自動切換）
   const state = { view: "bubbles", days: 5, rangeSet: false, picked: [], focus: null };
+  // 明細的分頁（2026-11-25）：「報酬」或「他怎麼說」；換股票時保留；他怎麼說先顯示 30 條
+  const tab = { name: "ret", shown: 30, ticker: null, filter: null };  // filter：點了柱狀圖的一格（2026-11-26）
   const prices = new Map();
   const bubbleOf = new Map(summary.bubbles.map((b) => [b.ticker, b]));
   const eventOf = new Map(events.filter((e) => e.kind === "個股").map((e) => [e.ticker, e]));
@@ -61,7 +63,9 @@
   // 明細：一次一檔，和 S&P 500、費半同一段期間左右對照（每檔的 12 個月期間不同，大盤同期數字也不同）
   function detail() {
     const box = $("detail"), t = state.focus;
+    loadSays(t);
     if (!t) { box.innerHTML = `<p class="empty">${T.empty}</p>`; return; }
+    if (tab.ticker !== t) { tab.ticker = t; tab.shown = 30; tab.filter = null; }
     const e = eventOf.get(t), b = bubbleOf.get(t), x = b.to_date.USD, p = b.paths.USD, win = b.window;
     const cols = [["stock", `${Chart.sample({ color: color(t) })} ${F.esc(t)}`],
                   ["spy", `${Chart.sample(Chart.BENCH[0])} ${T.spy}`], ["sox", `${Chart.sample(Chart.BENCH[1])} ${T.sox}`]];
@@ -78,7 +82,11 @@
       <h2>${F.esc(t)} ${F.esc(company)}${e.early ? ` <span class="early-tag">${T.early}</span>` : ""}</h2>
       <p class="meta">${T.firstMention(e.ep, F.date(e.date), T.segment[e.segment] || e.segment)}｜${T.laterEps(e.later_episodes)}｜<a href="https://finance.yahoo.com/quote/${encodeURIComponent(t)}/profile/" target="_blank" rel="noopener noreferrer">${T.profile}</a>
         ${e.url ? `｜<a href="${F.esc(e.url)}" target="_blank" rel="noopener noreferrer">${T.listen(e.ep)}</a>` : ""}</p>
-      ${quote}
+      <div class="textseg dtabs" role="group" aria-label="${T.says.tabsLabel}">
+        <button type="button" data-tab="ret" aria-pressed="${tab.name === "ret"}">${T.says.tabRet}</button>
+        <button type="button" data-tab="says" aria-pressed="${tab.name === "says"}">${T.says.tabSays}<span id="says-cnt"></span></button>
+      </div>
+      ${tab.name === "says" ? `<div id="says-list" class="says-box"><p class="empty">${T.says.loading}</p></div>` : `${quote}
       <div class="cmp-box"><table class="cmp">
         <thead><tr><th scope="col"><span class="visually-hidden">${T.item}</span></th>
           ${cols.map(([, n]) => `<th scope="col" class="n">${n}</th>`).join("")}</tr></thead>
@@ -91,7 +99,21 @@
           ${path(T.rowUp20, (m) => F.day(m.days_to_up))}
           ${path(T.rowMaxGain, (m) => at(m.max_gain, m.max_gain_day), (m) => F.cls(m.max_gain))}
           ${path(T.rowMaxLoss, (m) => at(m.max_loss, m.max_loss_day), (m) => F.cls(m.max_loss))}
-        </tbody></table></div>`;
+        </tbody></table></div>`}`;
+    Says.index().then((ix) => { if (state.focus === t && $("says-cnt")) $("says-cnt").textContent = T.says.tabCount(ix.counts[t] || 0); })
+      .catch(() => {});
+    if (tab.name === "says") saysList(t);
+  }
+
+  // 「他怎麼說」：點了股票才載入那一檔（首頁開啟時不載入）；走勢圖的 ▲▼● 也是這份資料
+  function loadSays(t) {
+    const foot = (on) => { $("says-foot").textContent = on ? T.says.barsNote : ""; };
+    if (!t) { Chart.setSays(null); foot(false); return; }
+    Says.stock(t).then((d) => { if (state.focus === t) { Chart.setSays(d ? { ticker: t, ...d } : null); foot(!!d); } }).catch(() => {});
+  }
+  function saysList(t) {
+    Says.stock(t).then((d) => { if (state.focus === t && $("says-list")) $("says-list").innerHTML = Says.listHtml(d, tab.shown, tab.filter); })
+      .catch(() => { if ($("says-list")) $("says-list").innerHTML = `<p class="empty">${T.says.fail}</p>`; });
   }
 
   function note(text) { $("chart-note").textContent = text; }
@@ -166,6 +188,13 @@
     syncRanges();
     drawChart();
   });
+  $("detail").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-tab], [data-more], [data-showall]");
+    if (!b) return;
+    if (b.dataset.tab) { tab.name = b.dataset.tab; detail(); }
+    else if (b.matches("[data-showall]")) { tab.filter = null; tab.shown = 30; saysList(state.focus); }  // 顯示全部：取消篩選
+    else { tab.shown = Number(b.dataset.more); saysList(state.focus); }
+  });
   $("chips").addEventListener("click", (e) => {
     const t = e.target.closest("button");
     if (!t) return;
@@ -200,6 +229,9 @@
   Table.init($("table-box"), { summary, bench, eventOf, prices, pick,
                                                             isPicked: (t) => state.picked.includes(t) });
   chips(); detail(); drawChart();
+  // 點了柱狀圖的一格：明細切到「他怎麼說」，只列那一格的條目
+  Chart.onPick((f) => { if (!state.focus) return; tab.filter = f; tab.shown = 30; tab.name = "says"; detail(); });
+  Says.init(summary);  // 第一章、數據觀察（滑到附近才載入、才畫）、章節列
   // 搜尋選了一檔（第十八版）：加進走勢圖、顯示明細；被年份篩掉的就切回「全部」；泡泡模式把時間捲到那一檔並亮起來，表格捲到那一列
   Search.init({
     reveal: (t) => {

@@ -8,7 +8,7 @@
 // 切過去後導覽停在同一頁（網址 #tour-頁數）。
 "use strict";
 const Tour = (() => {
-  const KEY_DONE = "gooaye.tour.done", KEY_LANG = "gooaye.lang.checked", PAGES = 7;
+  const KEY_DONE = "gooaye.tour.done", KEY_LANG = "gooaye.lang.checked", PAGES = 8;
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch { return null; } },
     set(k, v) { try { localStorage.setItem(k, v); return true; } catch { return false; } },
@@ -34,6 +34,8 @@ const Tour = (() => {
         { lines: ["右上角可以找到："], items: ["方法與限制：資料怎麼算、有哪些限制", "製作過程：這個網站怎麼做出來的",
           (f) => `數據觀察：為什麼只有 ${f.win}？更多統計`, "導覽：隨時再看一次", "中文｜English：切換語言"] },
         { title: "那，謝孟恭提到的股票，後來贏過大盤嗎？", note: ["此為非官方網站，與節目及主持人無關，內容不構成投資建議。"] },
+        // 第 8 頁（2026-11-25）：導覽只介紹工具區，最後指向「往下看」的引導
+        { lines: ["往下滑，還有他六年說過的話：", "他怎麼說每一檔股票、數據觀察，", "之後還有心法和大盤判斷。"] },
       ],
     },
     en: {
@@ -56,13 +58,15 @@ const Tour = (() => {
         { lines: ["In the top right:"], items: ["Method: how the numbers are made, and their limits", "How I built this: how this site was made",
           (f) => `Insights: why only ${f.win}? More statistics`, "Tour: replay this tour anytime", "中文｜English: switch language"] },
         { title: "So, did they beat the market?", note: ["Unofficial site, not affiliated with the show or its host.", "Not investment advice."] },
+        { lines: ["Scroll down for what he said over six years:", "what he said about each stock and the insights,", "with his principles and market calls to come."] },
       ],
     },
   }[LANG];
   // 挖亮的區域與卡片的位置（電腦；手機的卡片固定在畫面底部，見 style.css）。手機第 4 頁只挖亮明細的對照表（整個明細比畫面高）
   const AREA = { 3: { element: ".bubbles-panel", side: "right" }, 4: { element: ".chart-panel", side: "left" },
                  5: { element: "#detail", phone: "#detail .cmp-box", side: "left" },
-                 6: { element: ".controls", side: "bottom", align: "end" } };  // 第十八版：右上角那一排連結
+                 6: { element: ".controls", side: "bottom", align: "end" },  // 第十八版：右上角那一排連結
+                 8: { element: ".next-hint", side: "top", align: "center" } };  // 2026-11-25：最後指向「往下看」
   AREA[6].phone = "#menu-btn";  // 第二十一版：手機上連結收進 ☰，第 6 頁挖亮 ☰（文字不變）
   const phone = matchMedia("(max-width: 600px), (max-height: 500px)");
   let drv = null, ctx = null, saved = null, opener = null;
@@ -153,11 +157,12 @@ const Tour = (() => {
     ctx = context;
     const btn = document.getElementById("tour-open");
     btn.addEventListener("click", () => open(1, btn));
+    document.addEventListener("click", (e) => { const b = e.target.closest("[data-tour]"); if (b) open(1, b); });  // 章節列的 ☰
     // 手機轉向、視窗大小改變：亮的位置要重算（Driver.js 自己會跟著 resize 重算，手機另外要重新捲到亮的區域上方）
     addEventListener("orientationchange", () => setTimeout(() => { if (drv) { scrollAbove(drv.getActiveElement()); drv.refresh(); } }, 300));
     phone.addEventListener("change", () => { if (drv) { scrollAbove(drv.getActiveElement()); drv.refresh(); } });
 
-    const m = /^#tour-([1-7])$/.exec(location.hash);  // 從另一個語言的導覽切過來
+    const m = /^#tour-([1-8])$/.exec(location.hash);  // 從另一個語言的導覽切過來
     if (m) {
       history.replaceState(null, "", location.pathname + location.search);
       store.set(KEY_LANG, "1");

@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
+<div class="tool" id="tool">
 <header class="top">
   <h1>Stocks mentioned on the Gooaye podcast: <span class="nowrap">did they beat the market?</span></h1>
   <div class="controls">
@@ -92,11 +93,71 @@
     <div class="chart-foot">
       <p class="marks" id="marks"></p>
       <p class="note" id="chart-note" role="status"></p>
+      <p class="says-foot" id="says-foot"></p>
     </div>
   </section>
 
   <section class="detail" id="detail" aria-live="polite"></section>
 </main>
+<p class="next-hint"><a href="#ch1">Scroll down: what he said over six years ↓</a></p>
+</div>
+
+<div class="chapbar" id="chapbar">
+  <nav class="chapnav" id="chapnav" aria-label="Chapters">
+    <a href="#tool" data-ch="tool">Tool</a>
+    <a href="#ch1" data-ch="ch1">What he said</a>
+    <a href="#chd" data-ch="chd">Insights</a>
+    <a href="#ch2" data-ch="ch2">Principles</a>
+    <a href="#ch3" data-ch="ch3">Market calls</a>
+    <a href="#ch4" data-ch="ch4">Life lessons</a>
+  </nav>
+  <div class="chap-controls">
+    <nav class="lang lang-long" aria-label="Language"><a href="../" lang="zh-Hant" hreflang="zh-Hant" data-lang-link>中文</a><span aria-hidden="true">｜</span><a href="./" lang="en" hreflang="en" data-lang-link aria-current="page">English</a></nav>
+    <a class="lang-short" href="../" lang="zh-Hant" hreflang="zh-Hant" data-lang-link aria-label="中文">中</a>
+    <button type="button" id="menu-btn2" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="menu-items2">
+      <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <div class="menu-items" id="menu-items2">
+      <button type="button" class="link-btn" data-dialog="method">Method</button>
+      <button type="button" class="link-btn" data-dialog="build">How I built this</button>
+      <a href="insights/" class="link-btn">Insights</a>
+      <button type="button" class="link-btn" data-tour>Tour</button>
+    </div>
+  </div>
+</div>
+
+<div class="story">
+  <section class="ch" id="ch1" aria-labelledby="ch1-title">
+    <div class="ch-open">
+      <p class="ch-kicker">What he said</p>
+      <h2 id="ch1-title">When he talks about a stock, is he bullish or bearish?</h2>
+      <p class="ch-big" id="ch1-big"></p>
+      <p class="ch-sub" id="ch1-sub"></p>
+    </div>
+    <div class="ch-body" id="ch1-body"></div>
+  </section>
+  <section class="ch" id="chd" aria-labelledby="chd-title">
+    <div class="ch-open">
+      <p class="ch-kicker">Insights</p>
+      <h2 id="chd-title">How did the stocks he mentioned do a year later?</h2>
+      <div class="findings" id="chd-findings"></div>
+    </div>
+    <div class="ch-body ch-more"><p class="ch-note" id="chd-note"></p><p class="ch-try"><a href="insights/">See all the insights →</a></p></div>
+  </section>
+  <section class="ch wip" id="ch2" aria-labelledby="ch2-title">
+    <div class="ch-open"><p class="ch-kicker">Principles</p><h2 id="ch2-title">Which investing principles does he keep coming back to?</h2><p class="ch-wip">Coming soon</p></div>
+  </section>
+  <section class="ch wip" id="ch3" aria-labelledby="ch3-title">
+    <div class="ch-open"><p class="ch-kicker">Market calls</p><h2 id="ch3-title">How does he read the overall market?</h2><p class="ch-wip">Coming soon</p></div>
+  </section>
+  <section class="ch wip" id="ch4" aria-labelledby="ch4-title">
+    <div class="ch-open"><p class="ch-kicker">Life lessons</p><h2 id="ch4-title">Beyond investing, what does he talk about?</h2><p class="ch-wip">Coming soon</p></div>
+  </section>
+  <section class="about" aria-labelledby="about-title">
+    <h2 id="about-title">About these numbers</h2>
+    <p><button type="button" class="link-btn" data-dialog="method">Method</button><span class="sep" aria-hidden="true">｜</span><button type="button" class="link-btn" data-dialog="build">How I built this</button></p>
+  </section>
+</div>
 
 <footer class="foot">
   <span>Unofficial site, not affiliated with the show or its host. Not investment advice.</span>
@@ -142,6 +203,7 @@
 <script src="../assets/info.js"></script>
 <script src="../assets/search.js"></script>
 <script src="../assets/dialogs.js"></script>
+<script src="../assets/says.js"></script>
 <script src="../assets/chart.js"></script>
 <script src="../assets/bubbles.js"></script>
 <script src="../assets/table.js"></script>

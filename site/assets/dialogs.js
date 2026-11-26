@@ -129,7 +129,7 @@ const Dialogs = (() => {
       <h3>What counts as "mentioned"</h3>
       <p>The title says "mentioned", not "recommended". A mention is any time he talks about the company: naming it while discussing an industry, using it as an example or a comparison, or responding when a listener brings it up. It does not mean he recommended the stock, or even that he was talking about investing in it. This definition was set on Nov 9, 2026, before any returns were computed.</p>
 
-      <h3>The main result</h3>
+      <h3 id="m-main">The main result</h3>
       <ul>
         <li>Every individual stock first mentioned from 2022 on (${m.n_stocks} stocks). Buy at the open of the first trading day after the episode is released, hold 12 months (252 trading days), and compare with buying the S&amp;P 500 (SPY) on the same day. ${m.done} stocks have a full 12 months.</li>
         <li>${F.share(m.spy.win)} beat the S&amp;P 500. The median excess return is ${F.pct(m.spy.median)}.</li>
@@ -158,6 +158,16 @@ const Dialogs = (() => {
       <h3>The chart's "Since each mention" range</h3>
       <p>Each stock starts on the day it was mentioned and is compared with the S&amp;P 500 over the same period; the gray shows how mentioned stocks generally did.</p>
 
+      <h3 id="m-says">How “What he said” was compiled</h3>
+      <ul>
+        <li>An AI model (Claude Haiku) read the main segment and the Q&amp;A of each transcript and listed what the host said about individual stocks: the direction (bullish, bearish, neutral or wait-and-see, or no clear direction), a one-sentence summary, and where it was said. Small-talk segments are not included.</li>
+        <li>Only stocks whose ticker could be confirmed with the manually approved dictionary and that have prices on this site are shown. Taiwan stocks will be added later.</li>
+        <li>Accuracy: about 90% of the items the AI extracted are correct for episodes from 2024 on (graded against a listener’s notes on 17 episodes, with the grading spot-checked by a person), and about 80% for 2020–2023 (100 sampled items). A manual check of 20 directions found all of them correct.</li>
+        <li>Every one-sentence summary is written by the AI, and the English is translated by the AI (this is not repeated on each item). Quotes are taken from the transcript by a program, up to 80 characters, and stay in Chinese; when the AI could not point to the exact spot, no quote is shown.</li>
+        <li>Bar chart under the price chart: one bar per period on the same time axis, bullish calls going up (orange) and bearish calls going down (blue); neutral calls are not drawn but are listed when you hover or click. The period is a week when the chart covers a year or less and a month when it covers more, or a quarter when bars would be thinner than 3 pixels. Bar heights are scaled to the most calls this stock had in one period.</li>
+        <li>This shows only what he said. It does not tell you what he bought or sold, and it is not something to follow.</li>
+      </ul>
+
       <h3>What may make this look better than reality</h3>
       <ul>
         <li>Excluded stocks (${excluded.length}): ${excluded.map((x) => F.esc(x.ticker)).join(", ")} (no daily prices from two free sources, or not buyable when mentioned).</li>
@@ -184,7 +194,7 @@ const Dialogs = (() => {
       <h3>「提到」是什麼意思</h3>
       <p>網站標題寫的是「提到」，不是「推薦」。只要他談到這家公司就算：談產業時點名它、拿它舉例或類比、聽眾提到而他有接著回應。不代表他推薦這檔股票，也不一定是在談投資這家公司。這個定義在 2026-11-09 定下，當時還沒有算任何報酬。</p>
 
-      <h3>主結論怎麼算</h3>
+      <h3 id="m-main">主結論怎麼算</h3>
       <ul>
         <li>2022 年起 ${m.n_stocks} 檔個股的首次提及：節目發佈後第一個開盤的交易日用開盤價買，持有 12 個月（252 個交易日），和同一天買 S&amp;P 500（SPY）比；滿 12 個月的有 ${m.done} 檔。</li>
         <li>贏過 S&amp;P 500 的比例 ${F.share(m.spy.win)}；超額報酬中位數 ${F.pct(m.spy.median)}。</li>
@@ -212,6 +222,16 @@ const Dialogs = (() => {
 
       <h3>走勢圖的「各自起算」</h3>
       <p>每一檔都從自己被提到的那天開始，和同一段時間的 S&amp;P 500 比；灰色是所有被提到股票的一般表現。</p>
+
+      <h3 id="m-says">「他怎麼說」怎麼整理的</h3>
+      <ul>
+        <li>AI（Claude Haiku）讀每一集逐字稿的正題和 Q&amp;A，整理出他對個股說過的話：方向（看多、看空、中立或觀望、無明確方向）、一句話摘要、在哪裡說的。閒聊段落沒有收錄。</li>
+        <li>只放代號能用人工核准的字典確認、而且網站上有股價的股票；台股之後加入。</li>
+        <li>準確度：AI 抽出來的條目，2024 年以後約九成是對的（17 集，和聽眾整理的筆記對照閱卷，閱卷經人工抽查），2020–2023 年約八成（抽 100 條）。方向經人工抽查 20 條，全部正確。</li>
+        <li>每一條的一句話摘要都是 AI 整理的，英文是 AI 翻譯的（列表裡不再逐條標示）。原話由程式從逐字稿擷取，最多 80 字，維持中文；AI 指不出確切位置的不顯示原話。</li>
+        <li>走勢圖下方的柱狀圖：和股價圖共用時間軸，每個時間格一根柱子，看多往上（橘）、看空往下（藍）；觀望不畫柱子，滑過或點的時候會列出來。時間格：範圍一年以內用週、超過用月，柱子細到不到 3 像素時用季。柱子高度以這檔股票單一時間格的最多次數為刻度。</li>
+        <li>這裡只呈現他說過什麼，不代表他買了或賣了，也不是要照著做。</li>
+      </ul>
 
       <h3>哪裡可能偏樂觀</h3>
       <ul>
@@ -292,6 +312,7 @@ const Dialogs = (() => {
         <li><strong>Rules and pass marks set in advance.</strong> Before looking at any returns, I wrote down how the main result would be computed (first mentions from 2022, 12 months, win rate and median) and the bar the AI had to clear (at least 85% of accepted mentions correct).</li>
         <li><strong>The exam (holdout), published even though it failed.</strong> The first test failed (recall 82.6%, below 90%), so I allowed exactly one round of fixes, then froze the system and ran it on 20 locked episodes nobody had read. The result was 49/60 = 81.7%, below the 85% bar. I stopped tuning and put that number at the top of the site instead of moving the goalposts.</li>
         <li><strong>Returns.</strong> Buy at the first open after each episode, hold 252 trading days, and compare with the S&amp;P 500 over the same days. ${m.n_stocks} stocks were first mentioned from 2022 on; ${m.done} have a full 12 months. Stocks that could not be priced are listed, and a worst case counts them as −100%.</li>
+        <li><strong>What he said (2026-11-25).</strong> The same AI model also listed what he said about each stock and in which direction. To define what counts, I referred to the Gooaye notes by Instagram creator @ai_j_2026.12 and used them to grade the AI; the notes themselves are not on this site. The prompt was tuned on 8 episodes, checked on 7, and then tested once on 10 locked episodes, where about 90% of the items were correct.</li>
       </ol>`;
     return `
       <ol class="steps">
@@ -301,9 +322,11 @@ const Dialogs = (() => {
         <li><strong>事先定好規則和門檻。</strong>在看任何報酬之前，先寫下主結論怎麼算（2022 年起的首次提及、持有 12 個月、勝率和中位數），以及 AI 要過的門檻（收下的提及至少 85% 正確）。</li>
         <li><strong>考試（holdout），沒達標也照實公布。</strong>第一次考試沒過（召回率 82.6%，不到 90%），只允許修改一次，之後凍結系統，用 20 集沒有人看過的新考卷重考：49/60＝81.7%，沒達到 85%。不再修改，把這個數字放在網站最上面，不事後改門檻。</li>
         <li><strong>算報酬。</strong>節目發佈後第一個開盤日買進，持有 252 個交易日，和同一段期間的 S&amp;P 500 比。2022 年起首次提及的個股 ${m.n_stocks} 檔，滿 12 個月的 ${m.done} 檔。算不了的股票列出來，另外用「最壞情況」把它們算成 −100%。</li>
+        <li><strong>他怎麼說（2026-11-25）。</strong>同一個 AI 也整理出他對每檔股票說過的話和方向。定義「算不算」時，參考了 IG 作者 @ai_j_2026.12 的股癌筆記，也用它來替 AI 閱卷；筆記本身沒有放在網站上。提示詞在 8 集上調整、7 集上驗證，最後在 10 集沒看過的考卷上只考一次，約九成的條目是對的。</li>
       </ol>`;
   }
 
+  let lastOpener = null;  // 2026-11-25：章節列、頁底、「怎麼算的？」也能打開；關閉時焦點回到打開它的那個按鈕
   function setup(id, openerId, fill) {
     const dlg = document.getElementById(id), opener = document.getElementById(openerId), hash = "#" + id;
     const body = document.getElementById(id + "-body");
@@ -312,12 +335,14 @@ const Dialogs = (() => {
                   if (!dlg.open) dlg.showModal();
                   if (push && location.hash !== hash) history.pushState(null, "", hash);
                 } };
-    opener.addEventListener("click", () => d.open(true));
+    opener.addEventListener("click", () => { lastOpener = opener; d.open(true); });
     dlg.querySelector("[data-close]").addEventListener("click", () => dlg.close());
     dlg.addEventListener("close", () => {
       if (location.hash === hash) history.replaceState(null, "", location.pathname + location.search);
-      opener.focus();
-      if (document.activeElement !== opener) Menu.focus();  // 手機上按鈕收在 ☰ 選單裡、看不見：焦點回到 ☰（第二十一版）
+      const back = lastOpener || opener;
+      lastOpener = null;
+      back.focus();
+      if (document.activeElement !== back) Menu.focus();  // 手機上按鈕收在 ☰ 選單裡、看不見：焦點回到 ☰（第二十一版）
     });
     all.push(d);
     return d;
@@ -330,7 +355,23 @@ const Dialogs = (() => {
     const sync = () => all.forEach((d) => (location.hash === d.hash ? d.open(false) : d.dlg.open && d.dlg.close()));
     window.addEventListener("hashchange", sync);
     sync();
+    // data-dialog="method"（加 data-section＝段落的 id 就跳到那一段）：章節列的 ☰、頁底「關於這些數字」、每章的「怎麼算的？」
+    document.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-dialog]");
+      if (b) open(b.dataset.dialog, b.dataset.section, b);
+    });
   }
 
-  return { init };
+  function open(id, section, from) {
+    const d = all.find((x) => x.dlg.id === id);
+    if (!d) return;
+    lastOpener = from || null;
+    d.open(true);
+    const el = section && document.getElementById(section);
+    const body = d.dlg;
+    if (el) body.scrollTop = el.offsetTop - body.querySelector(".dialog-head").offsetHeight - 8;
+    else body.scrollTop = 0;
+  }
+
+  return { init, open };
 })();

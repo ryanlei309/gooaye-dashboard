@@ -19,9 +19,12 @@ const Chart = (() => {
   // 首次提及的標籤（第二十一版）：X 軸日期下方寫「代號 月/日」，一排的高度；放在 X 軸（預設 50px 高）下面
   const MARK_PX = 13, MARK_ROW = 18, X_AXIS = 50;
   const faded = (hex) => hex + "8c";  // 選了股票之後，大盤線變淡一點（約 55%）但不變細
-  const STOCK_COLORS = ["#1f4e8c", "#a0631c", "#6b3fa0", "#2f6f7e", "#7a5c3e"];
+  // 2026-11-25：個股線不用藍和橘（橘＝看多、藍＝看空，是「他怎麼說」標記的顏色；同一頁一個顏色只代表一件事）
+  const STOCK_COLORS = ["#6b3fa0", "#2f6f7e", "#7a5c3e", "#9d2f6b", "#5b6b2a"];
   const FONT = '-apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif';
   let u = null, el, marksEl, tip, view = null, focused = null, markRows = 0, placed = [], band = null;
+  // 「他怎麼說」（2026-11-25）：正在看明細的那檔 { ticker, items }；2026-11-26 起畫成走勢圖正下方的多空次數柱狀圖
+  let says = null, barsEl = null, guideEl = null, bars = null, onPick = null, lastTouch = 0;
 
   function rebase(vals, start, base = vals.slice(start).find((v) => v != null)) {
     return vals.slice(start).map((v) => (v == null || base == null ? null : (v / base - 1) * 100));
@@ -93,7 +96,7 @@ const Chart = (() => {
   // 游標旁的小視窗：日期，每條線的名稱、到那天的報酬率、一股的價格，依報酬率由高到低
   function showTip() {
     const { idx, left, top } = u.cursor;
-    if (!view || idx == null || left == null || left < 0) { tip.hidden = true; return; }
+    if (!view || idx == null || left == null || left < 0) { tip.hidden = true; guideAt(null); return; }
     if (view.each) tip.innerHTML = eachTip(idx);
     else {
     const rows = view.lines.map((l) => ({ l, y: l.ys[idx], p: l.prices[idx] }))
@@ -103,6 +106,9 @@ const Chart = (() => {
       `<td class="n">${F.price(p, l.priceCur)}</td></tr>`).join("") +
       `</tbody></table><p class="tip-note">${T.adjusted}</p>`;
     }
+    const sb = saysTip(idx);  // 那一格的多空次數：「2023 年 1 月・看多 N・看空 N・觀望 N」
+    if (sb) tip.insertAdjacentHTML("beforeend", `<p class="tip-says">${sb}</p>`);
+    guideAt(left);
     tip.hidden = false;
     const o = u.over.getBoundingClientRect(), r = el.getBoundingClientRect();
     const x0 = o.left - r.left + left, y0 = o.top - r.top + top, w = tip.offsetWidth, h = tip.offsetHeight;
@@ -334,8 +340,11 @@ const Chart = (() => {
     return Math.ceil(Math.max(0, ...view.lines.filter((l) => l.tailAt == null && !l.inside).map((l) => c.measureText(l.short).width))) + 12;
   }
 
+  // 「他怎麼說」的三列標記（2026-11-26）放在 uPlot 下面、走勢圖框裡的最下方，畫線的區域讓出這一段高度
+  const SAYS_PAD = 6;
+  const saysH = () => (says ? Says.BARS_TOTAL + SAYS_PAD + 4 : 0);
   function size() {
-    return { width: Math.max(200, el.clientWidth), height: Math.max(150, el.clientHeight) };
+    return { width: Math.max(200, el.clientWidth), height: Math.max(150, el.clientHeight - saysH()) };
   }
 
   // 圖下方：只列首次提及不在目前期間的（「（不在此期間）」）；在期間裡的，日期標在 X 軸下方（第二十一版，原本圖上方每檔一個）
@@ -379,7 +388,7 @@ const Chart = (() => {
       hooks: {
         setCursor: [showTip],
         drawAxes: [drawBand],
-        draw: [drawMarks],
+        draw: [drawMarks, placeSays],
         setSeries: [(p, i) => {  // 滑到的那條變粗
           focused = i;
           p.series.forEach((s, k) => { if (k) s.width = view.lines[k - 1].width * (k === i ? 2 : 1); });
@@ -393,6 +402,101 @@ const Chart = (() => {
     u = new uPlot(opts, data, el);
     el.appendChild(tip);
     tip.hidden = true;
+    barsEl = document.createElement("div");
+    barsEl.className = "says-bars";
+    el.appendChild(barsEl);  // 走勢圖框的最下方：多空次數柱狀圖，和股價圖共用同一條時間軸（左右邊界、座標一樣）
+    guideEl = document.createElement("div");  // 柱狀圖上的垂直虛線：獨立的元素，重畫柱狀圖時不會被清掉
+    guideEl.className = "bars-guide";
+    guideEl.hidden = true;
+    el.appendChild(guideEl);
+    placeSays(u);
+  }
+
+  // 多空次數柱狀圖（2026-11-26，見 says.js）：x 座標用 uPlot 的 valToPos，所以和股價圖的刻度、左右邊界完全對齊。
+  // 一般模式照日期；各自起算照「距離首次提及第幾個交易日」。時間格照目前範圍的天數自動選（週、月，太細換季）
+  function placeSays(plot) {
+    if (!barsEl) return;
+    if (!says || !view) { barsEl.innerHTML = ""; barsEl.style.display = "none"; barsEl.dataset.key = ""; bars = null; if (guideEl) guideEl.hidden = true; return; }
+    const line = view.lines.find((l) => l.name === says.ticker);
+    const tradeIdx = (d) => { const i = view.dates.findIndex((x) => x >= d); return i < 0 ? view.dates.length : i; };
+    const er = el.getBoundingClientRect(), or = plot.over.getBoundingClientRect();
+    const ox = or.left - er.left, uh = size().height, pw = plot.bbox.width / devicePixelRatio;
+    let lo, hi, val, spanDays;
+    if (view.each) {
+      if (!line || !line.own) { barsEl.innerHTML = ""; bars = null; return; }
+      lo = -EACH_PRE; hi = EACH_POST;
+      val = (d) => tradeIdx(d) - line.own.ai;
+      const d0 = view.dates[Math.max(0, line.own.ai - EACH_PRE)], d1 = view.dates[Math.min(view.dates.length - 1, line.own.ai + EACH_POST)];
+      spanDays = (Date.parse(d1) - Date.parse(d0)) / 864e5;
+    } else {
+      lo = view.xs[0]; hi = view.xs[view.xs.length - 1];
+      val = (d) => Date.parse(d + "T00:00:00Z") / 1000;
+      spanDays = (hi - lo) / 86400;
+    }
+    const x = (d) => ox + plot.valToPos(Math.min(Math.max(val(d), lo), hi), "x");  // 超出範圍的貼在邊上（柱子會被切掉）
+    const unit = Says.pickUnit(spanDays, pw), m = Says.buckets(says.items, unit), max = Says.maxOf(m);
+    // 滑過時 uPlot 會重畫（線變粗），範圍和大小沒變就不重畫柱狀圖
+    const key = [says.ticker, unit, lo, hi, el.clientWidth, ox.toFixed(1), pw.toFixed(1), uh].join("|");
+    if (barsEl.dataset.key !== key) {
+      const g = Says.barsSvg(m, unit, max, { left: ox, right: ox + pw, top: 2, x, compact: el.clientWidth < 520 });
+      barsEl.dataset.key = key;
+      barsEl.style.display = "";
+      barsEl.style.top = `${uh + SAYS_PAD}px`;
+      barsEl.style.height = `${Says.BARS_TOTAL + 4}px`;
+      barsEl.innerHTML = `<svg width="${el.clientWidth}" height="${Says.BARS_TOTAL + 4}" aria-hidden="true">${g.svg}</svg>`;
+      guideEl.style.top = `${uh + SAYS_PAD + 2}px`;
+      guideEl.style.height = `${Says.BARS_TOTAL + 2}px`;
+      bars = { hits: g.hits, unit, m, ox, line };
+    } else if (bars) bars.line = line;
+  }
+
+  // 滑鼠在走勢圖或柱狀圖上：同一條垂直虛線（uPlot 的游標線在股價圖，這條在柱狀圖）
+  function guideAt(left) {
+    const gd = guideEl;
+    if (!gd) return;
+    if (left == null || left < 0 || !bars) { gd.hidden = true; return; }
+    gd.hidden = false;
+    gd.style.left = `${(bars.ox + left).toFixed(1)}px`;
+  }
+
+  // 小視窗裡多一行：游標那一天所在時間格的多空次數（觀望不畫柱子，寫在這裡）
+  function saysTip(idx) {
+    if (!says || !bars) return "";
+    let d;
+    if (view.each) {
+      const i = bars.line && bars.line.own ? bars.line.own.ai + view.xs[idx] : -1;
+      d = view.dates[i];
+    } else d = view.dates[idx];
+    if (!d) return "";
+    const k = Says.bucketStart(d, bars.unit), b = bars.m.get(k) || { start: k, bull: 0, bear: 0, flat: 0 };
+    return Says.tipText(b, bars.unit);
+  }
+
+  // 柱狀圖上的滑鼠、手指：移動時游標跟著（兩張圖同一條虛線、小視窗）；點一下柱子，「他怎麼說」列表篩出那一格
+  function barsEvents() {
+    const xIn = (e) => (e.touches ? e.touches[0].clientX : e.clientX) - el.getBoundingClientRect().left;
+    const move = (e) => {
+      if (!u || !bars || !e.target.closest(".says-bars")) return;
+      u.setCursor({ left: xIn(e) - bars.ox, top: u.over.clientHeight / 2 });
+    };
+    el.addEventListener("mousemove", move);
+    el.addEventListener("click", (e) => {
+      if (!bars || !e.target.closest(".says-bars")) return;
+      const h = Says.hitAt(bars.hits, xIn(e));
+      if (h && onPick) onPick({ start: h.b.start, end: h.b.end, label: Says.label(h.b, bars.unit) });
+    });
+    return move;
+  }
+
+  function setSays(s) {
+    // 同一檔、同一份資料就不重設：明細每次重畫都會呼叫這裡，重設會改走勢圖大小、把剛點出來的游標線和小視窗清掉
+    // （手機點柱子＝同時移游標和篩選列表，篩選讓明細重畫）
+    if ((s && says && s.ticker === says.ticker && s.items === says.items) || (!s && !says)) return;
+    says = s;
+    el.style.setProperty("--says-h", `${saysH()}px`);  // 單欄（手機、平板直放）時走勢圖框加高這一段柱狀圖（style.css）
+    // 等下一個畫面再量高度：明細剛換成「讀取中…」時版面還沒定，當下量到的走勢圖框是暫時變高的；之後明細變長、框縮回去，
+    // ResizeObserver 不會通知（它沒看過那個暫時的高度），畫線的區域就會一直太高、超出框（2026-11-26 修）
+    requestAnimationFrame(() => { if (u) { u.setSize(size()); placeSays(u); } });
   }
 
   // ch2：數據觀察第 2 章已經算好的資料（各自起算的背景）
@@ -402,15 +506,22 @@ const Chart = (() => {
     tip.className = "tip";
     tip.hidden = true;
     new ResizeObserver(() => u && u.setSize(size())).observe(el);
-    const touch = (e) => {  // 手指按住或拖曳時顯示那一天，放開就收起
+    const onBars = barsEvents();
+    let barsTouch = false;
+    const touch = (e) => {  // 手指按住或拖曳時顯示那一天，放開就收起（點柱狀圖的不收起，小視窗和篩選留著）
       if (!u) return;
+      lastTouch = Date.now();
+      barsTouch = !!e.target.closest(".says-bars");
+      if (barsTouch) return onBars(e);
       const t = e.touches[0], r = u.over.getBoundingClientRect();
       u.setCursor({ left: t.clientX - r.left, top: t.clientY - r.top });
     };
     el.addEventListener("touchstart", touch, { passive: true });
     el.addEventListener("touchmove", touch, { passive: true });
-    el.addEventListener("touchend", () => u && u.setCursor({ left: -10, top: -10 }));
+    el.addEventListener("touchend", () => { if (u && !barsTouch) u.setCursor({ left: -10, top: -10 }); });
+    // 手機點一下之後，瀏覽器會補送模擬的滑鼠事件（包括 mouseleave），不能因此把剛點出來的游標線收掉
+    el.addEventListener("mouseleave", () => { if (u && Date.now() - lastTouch > 1000) u.setCursor({ left: -10, top: -10 }); });
   }
 
-  return { init, render, sample, RANGES, BENCH, STOCK_COLORS, placed: () => placed };
+  return { init, render, setSays, onPick: (fn) => { onPick = fn; }, sample, RANGES, BENCH, STOCK_COLORS, placed: () => placed };
 })();

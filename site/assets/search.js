@@ -102,5 +102,5 @@ const Search = (() => {
     list.addEventListener("click", (e) => { const li = e.target.closest("[role=option]"); if (li) choose(Number(li.dataset.i)); });
   }
 
-  return { init, find: (q) => (data ? find(q) : []) };
+  return { init, open, find: (q) => (data ? find(q) : []) };  // open：第一章「換成其他股票看看」也會打開搜尋
 })();
