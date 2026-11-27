@@ -230,7 +230,7 @@ const Says = (() => {
         `<text class="entry-label halo" x="${tx.toFixed(1)}" y="${pad.t - 7}">${F.esc(text)}</text>`;
     }
     const cap = document.getElementById("ex-cap");  // 柱狀圖的標題（跟著時間格改字）寫在圖下方，股價圖和柱狀圖之間不放字
-    if (cap) cap.textContent = `${T.says.barTitle[unit]}${T.says.sep}${T.says.barsNote}　${T.says.exCaption}`;
+    if (cap) cap.innerHTML = `<span class="foot-line">${T.says.lineEx}</span><span class="foot-line">${F.esc(T.says.barsNote(T.says.unitWord[unit]))}</span>`;
     box.innerHTML = `<svg width="${W}" height="${H}" role="img" aria-label="${F.esc(T.says.exChartLabel(data.ticker))}">` +
       yt.map((v) => `<line class="grid" x1="${pad.l}" x2="${W - pad.r}" y1="${Y(v)}" y2="${Y(v)}"/>` + (small
         ? `<text class="tick halo" x="${pad.l + 3}" y="${Y(v) - 3}">${F.price(v, "USD").replace(".00", "")}</text>`
@@ -267,6 +267,37 @@ const Says = (() => {
     });
   }
 
+  // 代表性的 3 條（2026-11-27 使用者定）：看多、看空都有時各至少一條；優先有原話的；其他依日期由新到舊。顯示時由新到舊
+  function pickThree(items, n = 3) {
+    const ord = [...items].sort((a, b) => (b.q ? 1 : 0) - (a.q ? 1 : 0) || b.d.localeCompare(a.d));
+    const out = [];
+    if (items.some((it) => it.dir === "bull") && items.some((it) => it.dir === "bear")) {
+      out.push(ord.find((it) => it.dir === "bull"), ord.find((it) => it.dir === "bear"));
+    }
+    for (const it of ord) { if (out.length >= n) break; if (!out.includes(it)) out.push(it); }
+    return out.slice(0, n).sort((a, b) => b.d.localeCompare(a.d));
+  }
+
+  // 「看全部 N 條」的彈窗：Esc 和關閉鈕都能關（原生 dialog），關掉後焦點回到按鈕
+  let allDlg = null, allFrom = null;
+  function showAll(title, items, from) {
+    if (!allDlg) {
+      allDlg = document.createElement("dialog");
+      allDlg.id = "says-all";
+      allDlg.setAttribute("aria-labelledby", "says-all-title");
+      allDlg.innerHTML = `<div class="dialog-head"><h2 id="says-all-title"></h2><button type="button" class="link-btn" data-close>${T.says.close}</button></div>` +
+        `<div class="dialog-body"></div>`;
+      document.body.appendChild(allDlg);
+      allDlg.querySelector("[data-close]").addEventListener("click", () => allDlg.close());
+      allDlg.addEventListener("close", () => { if (allFrom) allFrom.focus(); allFrom = null; });
+    }
+    allFrom = from;
+    allDlg.querySelector("h2").textContent = title;
+    allDlg.querySelector(".dialog-body").innerHTML = `<p class="says-note">${T.says.listNote(num(items.length))}</p><ol class="says">${items.map(row).join("")}</ol>`;
+    allDlg.showModal();
+    allDlg.querySelector(".dialog-body").scrollTop = 0;
+  }
+
   async function renderChapter() {
     const ix = await index();
     $("ch1-big").innerHTML = T.says.ch1Big(shape("bull", 22), num(ix.dirs.bull || 0), shape("bear", 22), num(ix.dirs.bear || 0));
@@ -279,10 +310,25 @@ const Says = (() => {
       `<figure class="says-fig"><div class="ex-chart" id="ex-chart"></div><figcaption id="ex-cap"></figcaption></figure>` +
       `<h3 id="ch1-list-title">${T.says.quotesTitle}</h3><div id="ch1-list"></div>` +
       `<p class="ch-try"><button type="button" class="link-btn" id="ch1-try">${T.says.ch1Try}</button></p>`;
-    const picks = () => { $("ch1-list").innerHTML = `<ol class="says picks">${ix.example_picks.map((i) => row(data.items[i])).join("")}</ol>`; };
+    // 列表最多 3 條（沒點柱子＝整檔、點了柱子＝那一格），超過 3 條時下面一個「看全部 N 條」打開彈窗
+    let cur = { items: data.items, what: t };
+    const show = (items, what, head = "") => {
+      cur = { items, what };
+      $("ch1-list").innerHTML = head + `<ol class="says picks">${pickThree(items).map(row).join("")}</ol>` +
+        (items.length > 3 ? `<p class="says-all"><button type="button" class="link-btn" data-all-ch1>${T.says.seeAll(num(items.length))}</button></p>` : "");
+    };
+    const picks = () => show(data.items, t);
     picks();
-    const pick = (f) => { $("ch1-list").innerHTML = listHtml(data, 999, f).replace("data-showall", "data-showall-ch1"); };
-    $("ch1-list").addEventListener("click", (e) => { if (e.target.closest("[data-showall-ch1]")) picks(); });
+    const pick = (f) => {
+      const items = data.items.filter((it) => it.d >= f.start && it.d < f.end);
+      show(items, f.label, `<p class="says-filter"><strong>${f.label}</strong>・${T.says.count(items.length)}` +
+        ` <button type="button" class="link-btn" data-showall-ch1>${T.says.clearPick}</button></p>`);
+    };
+    $("ch1-list").addEventListener("click", (e) => {
+      if (e.target.closest("[data-showall-ch1]")) picks();
+      const b = e.target.closest("[data-all-ch1]");
+      if (b) showAll(T.says.allTitle(cur.what, num(cur.items.length)), cur.items, b);
+    });
     const draw = () => drawExample($("ex-chart"), bench.dates, prices.c, data, pick);
     draw();
     new ResizeObserver(() => { const w = $("ex-chart").clientWidth; if (w && w !== draw.w) { draw.w = w; draw(); } }).observe($("ex-chart"));
@@ -299,12 +345,14 @@ const Says = (() => {
   // ── 數據觀察（2026-11-25）：從數據觀察頁挑 4 個重點，一句話加一個大數字（數字都由程式從 summary.insights 算）──
   function renderData(summary) {
     const I = summary.insights, t = I.ch1.tests, c2 = I.ch2, c3 = I.ch3;
-    const pct = (x) => `${Math.round(x * 100)}%`, pre = c2.median[0];
+    // 2026-11-27：大數字改成檔數（第二個仍是百分比）；數字都由程式從 summary.insights 算
+    const pre = c2.median[0], nw = (s) => `<span class="nowrap">${s}</span>`;
+    const stocks = (k) => `${k}<span class="f-unit">${T.says.unitStocks}</span>`;
     const facts = [
-      { big: pct(t.wins / t.n), text: T.says.fWin(t.wins, t.n) },
-      ...(pre != null ? [{ big: `${pre <= 0 ? "+" : "−"}${Math.abs(Math.round(pre * 100))}%`, text: T.says.fPre(Math.round(c2.pre / 21), pre <= 0) }] : []),
-      { big: pct(c3.down["20"][c3.days]), text: T.says.fFell(c3.n) },
-      { big: pct(c3.doubled / c3.n), text: T.says.fDoubled(c3.doubled, c3.n) },
+      { big: stocks(t.wins), text: T.says.fWin(t.wins, t.n, nw) },
+      ...(pre != null ? [{ big: `${pre <= 0 ? "+" : "−"}${Math.abs(Math.round(pre * 100))}%`, text: T.says.fPre(Math.round(c2.pre / 21), pre <= 0, nw) }] : []),
+      { big: stocks(c3.fell20), text: T.says.fFell(c3.n, nw) },
+      { big: stocks(c3.doubled), text: T.says.fDoubled(c3.n, nw) },
     ];
     $("chd-findings").innerHTML = facts.map((f) => `<div class="finding"><p class="f-big">${f.big}</p><p class="f-text">${f.text}</p></div>`).join("");
     $("chd-note").innerHTML = `${T.says.dataNote(I.ch1.n)} ${how("m-main")}`;
@@ -343,5 +391,8 @@ const Says = (() => {
 
   function init(summary) { SUMMARY = summary; initPop(); initChapters(summary); }
 
-  return { init, lazy, how, index, stock, listHtml, shape, hidePop, buckets, bucketStart, maxOf, pickUnit, barsSvg, hitAt, label, tipText, BARS_TOTAL };
+  // 有沒有看多或看空（只有觀望、無明確方向的，柱狀圖是空的）
+  const hasCalls = (d) => !!d && d.items.some((it) => it.dir === "bull" || it.dir === "bear");
+
+  return { init, hasCalls, pickThree, lazy, how, index, stock, listHtml, shape, hidePop, buckets, bucketStart, maxOf, pickUnit, barsSvg, hitAt, label, tipText, BARS_TOTAL };
 })();

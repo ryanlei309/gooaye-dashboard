@@ -515,6 +515,13 @@ a.link-btn { display: inline-flex; align-items: center; color: var(--ink); }
             margin: 28px auto 0; min-height: 8rem; }
 .finding .f-big { margin: 0; font-size: 3.2rem; line-height: 1.1; font-weight: 700; }
 .finding .f-text { margin: 6px 0 0; color: var(--muted); font-size: 0.95rem; line-height: 1.5; }
+.finding .f-unit { font-size: 0.45em; margin-left: 0.15em; font-weight: 700; }  /* 「35 檔」的「檔」（2026-11-27） */
+@media (max-width: 600px) { .pc-br { display: none; } }
+/* 寬螢幕：四欄照內容寬度排，每行照使用者的斷句、不再自動折（窄一點的電腦照舊自動換行） */
+@media (min-width: 1240px) {
+  .findings { grid-template-columns: repeat(4, auto); justify-content: center; max-width: none; column-gap: 56px; }
+  .finding .f-text { white-space: nowrap; }
+}  /* 照使用者的斷句換行只在電腦；手機自然換行 */
 .ch-more { text-align: center; }
 .ch-more .ch-note { max-width: 46em; margin: 0 auto; }
 /* 頁面最底部：關於這些數字（方法與限制、製作過程維持彈窗） */
@@ -525,6 +532,11 @@ a.link-btn { display: inline-flex; align-items: center; color: var(--ink); }
 
 /* 「他怎麼說」列表：明細的分頁、第一章的代表性原話、篩選後的條目共用 */
 .dtabs { margin: 4px 0 6px -14px; }
+.says-all { margin: 8px 0 0; }  /* 第一章「看全部 N 條」（2026-11-27） */
+/* 2026-11-27：分頁按鈕和標題同一行、靠右；放不下時換到標題下方（靠左，和原本一樣） */
+.d-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px; }
+.d-head .dtabs { margin: 0 0 0 auto; }
+@media (max-width: 600px) { .d-head .dtabs { flex-basis: 100%; margin: 4px 0 2px -14px; } }
 .says-note { margin: 0 0 4px; color: var(--muted); font-size: 0.78rem; }
 .says { list-style: none; margin: 0; padding: 0; }
 .says .say { padding: 8px 0; border-bottom: 1px solid var(--rule); }
@@ -574,6 +586,8 @@ a.link-btn { display: inline-flex; align-items: center; color: var(--ink); }
 .tip-says { margin: 4px 0 0; padding-top: 4px; border-top: 1px solid var(--rule); font-size: 14px; }
 .says-foot { margin: 0; font-size: 0.75rem; color: var(--muted); flex-basis: 100%; }
 .says-foot:empty { display: none; }
+.foot-line { display: block; }  /* 圖下方說明：線一行、柱子一行（2026-11-27） */
+.bars-none { fill: #767676; font-size: 12px; font-family: var(--sans); }
 .says-filter { margin: 0 0 4px; font-size: 0.85rem; }
 .says-filter .link-btn { min-height: 0; padding: 0 0 0 6px; font-size: inherit; }
 /* 第一章範例圖：滑過的垂直虛線、股價線上當天的點、說明框 */
@@ -631,3 +645,37 @@ a.link-btn { display: inline-flex; align-items: center; color: var(--ink); }
   .bk-meta > * { white-space: nowrap; }
   .bk-body { padding: 0 0 12px; }
 }
+
+/* 彩蛋「孟恭版投資心路歷程」（2026-11-27）：生活建議之後。圖畫在固定座標（1100×640）裡照寬度縮放；手機點一下放大 */
+.egg { max-width: 1180px; margin: 0 auto; padding: 56px 24px 40px; border-bottom: 1px solid var(--rule); }
+.egg-head { text-align: center; }
+.egg h2 { font-family: var(--serif); font-size: 2rem; line-height: 1.25; margin: 0; }
+.egg-sub { color: var(--muted); margin: 6px 0 0; font-size: 0.9rem; }
+.egg-chart { margin-top: 16px; }
+.egg-svg { display: block; width: 100%; height: auto; }
+.egg-curve { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.egg-curve2 { fill: none; stroke: var(--muted); stroke-width: 1; opacity: 0.45; }
+.egg-yr-line { stroke: var(--rule); stroke-dasharray: 2 4; }
+.egg-yr { fill: var(--muted); font-size: 12px; font-family: var(--sans); }
+.egg-lead { fill: none; stroke: #a9a395; stroke-width: 1.1; }
+.egg-dot { fill: var(--panel); stroke: #5c5c5c; stroke-width: 2; }  /* 轉折點都同一種中性顏色 */
+.egg-date { fill: var(--muted); font-size: 11.5px; font-family: var(--sans); }
+.egg-text { fill: var(--ink); font-size: 15px; font-weight: 600; font-family: var(--serif); }
+:root[lang="en"] .egg-text { font-size: 13px; }  /* 英文句子長（cycle.js 的 FS 同步） */
+.egg-lab[role="button"] { cursor: pointer; }
+.egg-hit { fill: transparent; }
+.egg-lab[role="button"]:hover .egg-text { text-decoration: underline; }
+.egg-lab:focus { outline: none; }
+.egg-lab:focus-visible .egg-text { text-decoration: underline; text-decoration-thickness: 2px; }
+.egg-joke rect { fill: var(--bg); stroke: #a9a395; stroke-dasharray: 4 3; }
+.egg-joke text { fill: var(--muted); font-size: 12.5px; font-family: var(--sans); }
+.egg-small { cursor: zoom-in; }
+.egg-hint, .egg-note { text-align: center; color: var(--muted); font-size: 0.8rem; margin: 8px auto 0; max-width: 46em; text-wrap: balance; }
+.egg-pop { max-width: 460px; }
+.egg-pop-s { font-family: var(--serif); font-weight: 600; margin: 12px 0 8px; }
+.egg-pop .say-q { margin: 0; }
+.egg-pop-src { color: var(--muted); font-size: 0.8rem; }
+.egg-pop-far { color: var(--muted); font-size: 0.8rem; margin: 8px 0 2px; }
+.egg-zoom { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0; }
+.egg-zoom .dialog-body { overflow: auto; height: calc(100% - 52px); padding: 8px; touch-action: pan-x pan-y pinch-zoom; }
+.egg-zoom-box, .egg-zoom-box .egg-svg { width: 1100px; }

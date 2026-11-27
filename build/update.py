@@ -465,7 +465,8 @@ def insights(stocks: list[dict], series: dict, spy: Series, last_ep_date: str | 
            "down": {key(th): hit_curve([r["down"][th] for r in rows], n) for th in DOWN_TH} if n else {},
            "spy_up": {key(th): hit_curve([r["spy_up"][th] for r in rows], n) for th in SPY_TH} if n else {},
            "spy_down": {key(th): hit_curve([r["spy_down"][th] for r in rows], n) for th in SPY_TH} if n else {},
-           "doubled": sum(r["up"][1.00] is not None for r in rows), "halved": sum(r["down"][0.50] is not None for r in rows)}
+           "doubled": sum(r["up"][1.00] is not None for r in rows), "halved": sum(r["down"][0.50] is not None for r in rows),
+           "fell20": sum(r["down"][0.20] is not None for r in rows)}  # 一年內曾經跌 20% 以上的檔數（2026-11-27，數據觀察章寫檔數）
     dates = sorted(st["date"] for st in stocks)
     steps = [{"date": d, "n": i + 1} for i, d in enumerate(dates) if i + 1 == len(dates) or dates[i + 1] != d]
     since = sum(d >= "2022-01-01" for d in dates)

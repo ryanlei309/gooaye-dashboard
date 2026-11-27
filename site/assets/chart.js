@@ -338,7 +338,9 @@ const Chart = (() => {
   }
 
   // 走勢圖框的最下方（uPlot 下面）：柱狀圖（有「他怎麼說」的資料時）＋日期，畫線的區域讓出這一段高度
-  const barsH = () => (says ? Says.BARS_TOTAL + BELOW_GAP : 0);
+  // 那檔沒有看多、看空（2026-11-27）：只留一行字的高度，寫「這檔沒有孟恭的多空判斷」，不留白讓人以為壞了
+  const NONE_H = 22;
+  const barsH = () => (says ? (says.none ? NONE_H : Says.BARS_TOTAL + BELOW_GAP) : 0);
   const eachRows = () => (phoneMQ.matches ? 3 : 2);  // 各自起算的 6 個刻度文字比較長：電腦留兩排、手機三排錯開
   const axisH = () => (view && view.each ? AXIS_H + 16 * (eachRows() - 1) : AXIS_H);
   const belowH = () => barsH() + axisH();
@@ -376,7 +378,9 @@ const Chart = (() => {
     const hasEntry = !view.each && view.lines.some((l) => l.entry && view.dates.indexOf(l.entry) >= 0);
     const opts = {
       ...size(),
-      padding: [view.each ? 30 : hasEntry ? ENTRY_TOP : 12, labelRoom(), 0, 0],  // 上面：各自起算的縱軸標題、首次提及的標籤
+      // 上面：各自起算的縱軸標題、首次提及的標籤。下面（電腦）：半個字高——最下面一條格線剛好在圖的底邊時，
+      // 刻度文字是對著格線置中的，下半截會超出畫布被切掉（2026-11-27 修，例如 TEAM 的 −50%）；手機的字寫在格線上方，不用留
+      padding: [view.each ? 30 : hasEntry ? ENTRY_TOP : 12, labelRoom(), phoneMQ.matches ? 0 : Math.ceil(FONT_PX / 2) + 2, 0],
       tzDate: (ts) => uPlot.tzDate(new Date(ts * 1e3), "Etc/UTC"),
       legend: { show: false },
       focus: { alpha: 0.3 },
@@ -412,10 +416,12 @@ const Chart = (() => {
     u = new uPlot(opts, data, el);
     el.appendChild(tip);
     tip.hidden = true;
-    belowEl = document.createElement("div");
+    // 重畫時沿用同一個元素（2026-11-27）：導覽第 5 頁挖亮柱狀圖，換成新元素的話挖亮的會是已經不在畫面上的舊元素
+    belowEl = belowEl || document.createElement("div");
     belowEl.className = "says-bars";
+    delete belowEl.dataset.key;
     el.appendChild(belowEl);  // 走勢圖框的最下方：柱狀圖＋日期，和股價圖共用同一條時間軸（左右邊界、座標一樣）
-    guideEl = document.createElement("div");  // 柱狀圖上的垂直虛線：獨立的元素，重畫時不會被清掉
+    guideEl = guideEl || document.createElement("div");  // 柱狀圖上的垂直虛線：獨立的元素，重畫時不會被清掉
     guideEl.className = "bars-guide";
     guideEl.hidden = true;
     el.appendChild(guideEl);
@@ -438,7 +444,9 @@ const Chart = (() => {
     const px = (v) => ox + plot.valToPos(v, "x");
     let body = "", unit = null;
     bars = null;
-    if (bh) {
+    if (bh && says.none) {
+      body += `<text class="bars-none" x="${(ox + 2).toFixed(1)}" y="15">${F.esc(T.says.noCalls)}</text>`;
+    } else if (bh) {
       const tradeIdx = (d) => { const i = view.dates.findIndex((x) => x >= d); return i < 0 ? view.dates.length : i; };
       let lo, hi, val, spanDays;
       if (view.each) {
@@ -481,7 +489,9 @@ const Chart = (() => {
     guideEl.style.top = `${uh + BELOW_GAP}px`;
     guideEl.style.height = `${Math.max(0, bh - BELOW_GAP)}px`;
     // 柱狀圖只畫明細正在看的那一檔（不是把選了的幾檔合在一起）：說明寫出代號，例如「TSLA：孟恭每月談到幾次」
-    if (footEl) footEl.textContent = bars ? `${T.says.barFor(says.ticker, T.says.barTitle[unit])}${T.says.sep}${T.says.barsNote}` : "";
+    // 圖下方兩行（2026-11-27）：線是什麼；柱子是什麼（開頭寫代號，「每月」跟著時間格改字）
+    if (footEl) footEl.innerHTML = says ? `<span class="foot-line">${T.says.lineTool}</span>` +
+      (bars ? `<span class="foot-line">${F.esc(T.says.barFor(says.ticker, T.says.barsNote(T.says.unitWord[unit])))}</span>` : "") : "";
   }
 
   // 滑鼠在走勢圖或柱狀圖上：同一條垂直虛線（uPlot 的游標線在股價圖，這條在柱狀圖）
@@ -525,7 +535,7 @@ const Chart = (() => {
   function setSays(s) {
     // 同一檔、同一份資料就不重設：明細每次重畫都會呼叫這裡，重設會改走勢圖大小、把剛點出來的游標線和小視窗清掉
     // （手機點柱子＝同時移游標和篩選列表，篩選讓明細重畫）
-    if ((s && says && s.ticker === says.ticker && s.items === says.items) || (!s && !says)) return;
+    if ((s && says && s.ticker === says.ticker && (s.items === says.items || (s.none && says.none))) || (!s && !says)) return;
     says = s;
     el.style.setProperty("--says-h", `${barsH()}px`);  // 單欄（手機、平板直放）時走勢圖框加高這一段柱狀圖（style.css）
     // 等下一個畫面再量高度：明細剛換成「讀取中…」時版面還沒定，當下量到的走勢圖框是暫時變高的；之後明細變長、框縮回去，
@@ -559,5 +569,10 @@ const Chart = (() => {
     el.addEventListener("mouseleave", () => { if (u && Date.now() - lastTouch > 1000) u.setCursor({ left: -10, top: -10 }); });
   }
 
-  return { init, render, setSays, onPick: (fn) => { onPick = fn; }, sample, RANGES, BENCH, STOCK_COLORS, placed: () => placed, ends: () => endsPlaced };
+  // 瀏覽器檢查用（2026-11-27）：每個縱軸刻度文字的上下緣有沒有在畫布裡（電腦是對著格線置中）
+  const yLabels = () => (!u ? [] : ySplits.map((v) => { const y = u.valToPos(v, "y") + u.bbox.top / devicePixelRatio;
+    return { v, top: phoneMQ.matches ? y - 3 - FONT_PX : y - FONT_PX / 2, bottom: phoneMQ.matches ? y - 3 : y + FONT_PX / 2,
+             height: u.height }; }));  // u.height：整個畫布的高度（含上下留白）
+
+  return { init, render, setSays, yLabels, onPick: (fn) => { onPick = fn; }, sample, RANGES, BENCH, STOCK_COLORS, placed: () => placed, ends: () => endsPlaced };
 })();

@@ -78,14 +78,15 @@
     const company = LANG === "en" ? e.company_en || e.company : e.company;
     const quote = `<blockquote><p lang="zh-Hant">${F.esc(e.quote)}</p>` + (LANG === "en" && e.quote_en
       ? `<p class="tr">${F.esc(e.quote_en)} <span class="tag">${T.aiTranslation}</span></p>` : "") + "</blockquote>";
+    // 分頁按鈕「報酬｜孟恭怎麼說」和標題同一行、靠右（2026-11-27）；手機放不下時換到標題下方
     box.innerHTML = `
-      <h2>${F.esc(t)} ${F.esc(company)}${e.early ? ` <span class="early-tag">${T.early}</span>` : ""}</h2>
-      <p class="meta">${T.firstMention(e.url ? `<a href="${F.esc(e.url)}" target="_blank" rel="noopener noreferrer">EP${e.ep}</a>` : `EP${e.ep}`,
-        F.date(e.date), T.segment[e.segment] || e.segment)}｜${T.laterEps(e.later_episodes)}｜<a href="https://finance.yahoo.com/quote/${encodeURIComponent(t)}/profile/" target="_blank" rel="noopener noreferrer">${T.profile}</a></p>
+      <div class="d-head"><h2>${F.esc(t)} ${F.esc(company)}${e.early ? ` <span class="early-tag">${T.early}</span>` : ""}</h2>
       <div class="textseg dtabs" role="group" aria-label="${T.says.tabsLabel}">
         <button type="button" data-tab="ret" aria-pressed="${tab.name === "ret"}">${T.says.tabRet}</button>
         <button type="button" data-tab="says" aria-pressed="${tab.name === "says"}">${T.says.tabSays}<span id="says-cnt"></span></button>
-      </div>
+      </div></div>
+      <p class="meta">${T.firstMention(e.url ? `<a href="${F.esc(e.url)}" target="_blank" rel="noopener noreferrer">EP${e.ep}</a>` : `EP${e.ep}`,
+        F.date(e.date), T.segment[e.segment] || e.segment)}｜${T.laterEps(e.later_episodes)}｜<a href="https://finance.yahoo.com/quote/${encodeURIComponent(t)}/profile/" target="_blank" rel="noopener noreferrer">${T.profile}</a></p>
       ${tab.name === "says" ? `<div id="says-list" class="says-box"><p class="empty">${T.says.loading}</p></div>` : `${quote}
       <div class="cmp-box"><table class="cmp">
         <thead><tr><th scope="col"><span class="visually-hidden">${T.item}</span></th>
@@ -108,7 +109,9 @@
   // 「他怎麼說」：點了股票才載入那一檔（首頁開啟時不載入）；走勢圖的 ▲▼● 也是這份資料
   function loadSays(t) {  // 柱狀圖下方的說明（含跟著時間格改字的標題）由 Chart 寫
     if (!t) { Chart.setSays(null); return; }
-    Says.stock(t).then((d) => { if (state.focus === t) Chart.setSays(d ? { ticker: t, ...d } : null); }).catch(() => {});
+    // 沒有看多、看空的（沒有資料、或只有觀望）：柱狀圖的位置寫一行「這檔沒有孟恭的多空判斷」（2026-11-27）
+    Says.stock(t).then((d) => { if (state.focus === t) Chart.setSays(Says.hasCalls(d) ? { ticker: t, ...d } : { ticker: t, items: [], none: true }); })
+      .catch(() => {});
   }
   function saysList(t) {
     Says.stock(t).then((d) => { if (state.focus === t && $("says-list")) $("says-list").innerHTML = Says.listHtml(d, tab.shown, tab.filter); })
@@ -232,6 +235,7 @@
   Chart.onPick((f) => { if (!state.focus) return; tab.filter = f; tab.shown = 30; tab.name = "says"; detail(); });
   Says.init(summary);  // 第一章、數據觀察（滑到附近才載入、才畫）、章節列
   Book.init();  // 心法百科、生活建議（滑到附近才載入）
+  Cycle.init();  // 彩蛋：孟恭版投資心路歷程（生活建議之後，滑到附近才載入）
   // 搜尋選了一檔（第十八版）：加進走勢圖、顯示明細；被年份篩掉的就切回「全部」；泡泡模式把時間捲到那一檔並亮起來，表格捲到那一列
   Search.init({
     reveal: (t) => {
@@ -243,7 +247,7 @@
       if (state.view === "bubbles") Bubbles.reveal(t); else Table.reveal(t);
     },
   });
-  // 導覽（第十四版聚光燈）：開始時暫時選 SMTC 和 TEAM（明細顯示 TEAM），結束或關掉後恢復訪客原本的狀態
+  // 導覽（第十四版聚光燈）：開始時暫時選 SMTC 和 VRT（明細顯示 VRT；2026-11-27 從 TEAM 換成看多、看空都有的 VRT），結束或關掉後恢復訪客原本的狀態
   // （已選的股票、正在看的那檔、泡泡／表格、報酬／本益比、年份、時間區間）
   Tour.init({
     facts: { days: m.up10?.median_days ?? null, win: F.share(m.spy.win) },  // 導覽第 2 頁的數字（和主結論同一組）
@@ -251,7 +255,7 @@
                    mode: document.querySelector('[data-mode][aria-pressed="true"]')?.dataset.mode || "ret", year: $("year").value }),
     demo: () => {
       setYear("all"); setView("bubbles");
-      state.picked = ["SMTC", "TEAM"].filter((t) => eventOf.has(t));
+      state.picked = ["SMTC", "VRT"].filter((t) => eventOf.has(t));
       Object.assign(state, { focus: state.picked[state.picked.length - 1] || null, days: "mention", rangeSet: false });
       note(""); refresh();
     },

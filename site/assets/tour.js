@@ -2,13 +2,15 @@
 // 旁邊放說明卡片（Driver.js 1.3.1，MIT，放在 assets/vendor/，不向其他網站發請求）。
 // 第 1、2、7 頁：畫面中間的卡片、不挖亮；第 3 頁左欄（泡泡和表格）、第 4 頁走勢圖、第 5 頁明細表、第 6 頁右上角的連結
 // （2026-11-17 插入第 2 頁，原本的第 2～5 頁變成第 3～6 頁；第十七版標題改成「為什麼分析「第一次」？」）。
-// 導覽開始時暫時選 SMTC 和 TEAM（明細顯示 TEAM），結束或關掉後恢復訪客原本的狀態（app.js 提供 save／demo／restore）。
+// （2026-11-27 第 4 頁後插入第 5 頁：挖亮柱狀圖，原本的第 5～8 頁變成第 6～9 頁）
+// 導覽開始時暫時選 SMTC 和 VRT（明細顯示 VRT；2026-11-27 從 TEAM 換成 VRT：TEAM 沒有多空判斷，柱狀圖那頁會是空的；VRT 看多、看空都有），
+// 結束或關掉後恢復訪客原本的狀態（app.js 提供 save／demo／restore）。
 // 只在第一次自動打開，看完或關掉後記在瀏覽器裡（localStorage，只存兩個「看過了」的記號，不送出任何資料；瀏覽器不讓存時照樣能用，
 // 只是每次都會打開）。語言：第一次進中文版首頁、瀏覽器語言不是中文時，自動轉到英文版（只轉一次）。導覽裡切換語言＝整個網站切換，
 // 切過去後導覽停在同一頁（網址 #tour-頁數）。
 "use strict";
 const Tour = (() => {
-  const KEY_DONE = "gooaye.tour.done", KEY_LANG = "gooaye.lang.checked", PAGES = 8;
+  const KEY_DONE = "gooaye.tour.done", KEY_LANG = "gooaye.lang.checked", PAGES = 9;
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch { return null; } },
     set(k, v) { try { localStorage.setItem(k, v); return true; } catch { return false; } },
@@ -29,6 +31,8 @@ const Tour = (() => {
         { lines: ["每個泡泡是一檔股票：代號、第一次提到的日期，", "以及從那天到今天贏或輸 S&amp;P 500 多少。", "實心紅色是贏，空心綠色是輸。",
                   "切換到『表格』可以看完整清單、排序，", "也可以切換看報酬或本益比。"], keep: ["多少", "也可以"] },
         { lines: ["點一下股票，走勢圖會加上它的線，", "和 S&amp;P 500、費半一起比較。", "虛線是第一次提到的那天。"], keep: ["和 S&amp;P 500"] },
+        // 第 5 頁（2026-11-27）：挖亮柱狀圖
+        { lines: ["線下方的柱子是孟恭每月談到這檔股票幾次：", "往上是看多、往下是看空，方向由 AI 判讀。", "點柱子可以看那段時間的節目片段。"] },
         { lines: ["走勢圖下方是這檔股票的成績單："], items: ["第一次提到後買進至今日的報酬", "一年內，多久漲到 +10%，以及最大漲跌幅"] },
         // 第 6 頁（第十八版）：挖亮右上角那一排連結，卡片在它下方；勝率由程式帶入
         { lines: ["右上角可以找到："], items: ["方法與限制：資料怎麼算、有哪些限制", "製作過程：這個網站怎麼做出來的",
@@ -53,6 +57,7 @@ const Tour = (() => {
         { lines: ["Each bubble is one stock: its ticker, the date it was first mentioned,", "and how far it is ahead of or behind the S&amp;P 500 since then.",
                   "Solid green beat the index; outlined red trailed it.", "Switch to Table for the full, sortable list,", "with returns or P/E."] },
         { lines: ["Click a stock to add its line to the chart,", "alongside the S&amp;P 500 and the semiconductor index.", "The dotted line marks the day it was first mentioned."] },
+        { lines: ["The bars below the line show how many times MK talked about the stock each month:", "up for bullish, down for bearish, as read by the AI.", "Click a bar to see the show clips from that period."] },
         { lines: ["Below the chart is the stock’s report card:"],
           items: ["Its return from the first mention to today", "Within a year: how fast it rose 10%, and its biggest gain and drop"] },
         { lines: ["In the top right:"], items: ["Method: how the numbers are made, and their limits", "How I built this: how this site was made",
@@ -64,10 +69,11 @@ const Tour = (() => {
   }[LANG];
   // 挖亮的區域與卡片的位置（電腦；手機的卡片固定在畫面底部，見 style.css）。手機第 4 頁只挖亮明細的對照表（整個明細比畫面高）
   const AREA = { 3: { element: ".bubbles-panel", side: "right" }, 4: { element: ".chart-panel", side: "left" },
-                 5: { element: "#detail", phone: "#detail .cmp-box", side: "left" },
-                 6: { element: ".controls", side: "bottom", align: "end" },  // 第十八版：右上角那一排連結
-                 8: { element: ".next-hint", side: "top", align: "center" } };  // 2026-11-25：最後指向「往下看」
-  AREA[6].phone = "#menu-btn";  // 第二十一版：手機上連結收進 ☰，第 6 頁挖亮 ☰（文字不變）
+                 5: { element: ".says-bars", side: "left" },  // 2026-11-27：柱狀圖
+                 6: { element: "#detail", phone: "#detail .cmp-box", side: "left" },
+                 7: { element: ".controls", side: "bottom", align: "end" },  // 第十八版：右上角那一排連結
+                 9: { element: ".next-hint", side: "top", align: "center" } };  // 2026-11-25：最後指向「往下看」
+  AREA[7].phone = "#menu-btn";  // 第二十一版：手機上連結收進 ☰，第 6 頁挖亮 ☰（文字不變）
   const phone = matchMedia("(max-width: 600px), (max-height: 500px)");
   let drv = null, ctx = null, saved = null, opener = null;
 
@@ -140,7 +146,7 @@ const Tour = (() => {
     if (drv) return;
     opener = from;
     saved = ctx.save();
-    ctx.demo();  // 暫時選 SMTC 和 TEAM（明細顯示 TEAM）
+    ctx.demo();  // 暫時選 SMTC 和 VRT（明細顯示 VRT）
     drv = window.driver.js.driver({
       steps: steps(), animate: !matchMedia("(prefers-reduced-motion: reduce)").matches, smoothScroll: false,
       overlayColor: "#000", overlayOpacity: 0.6, stagePadding: 6, stageRadius: 4, popoverOffset: 14,
@@ -162,7 +168,7 @@ const Tour = (() => {
     addEventListener("orientationchange", () => setTimeout(() => { if (drv) { scrollAbove(drv.getActiveElement()); drv.refresh(); } }, 300));
     phone.addEventListener("change", () => { if (drv) { scrollAbove(drv.getActiveElement()); drv.refresh(); } });
 
-    const m = /^#tour-([1-8])$/.exec(location.hash);  // 從另一個語言的導覽切過來
+    const m = /^#tour-([1-9])$/.exec(location.hash);  // 從另一個語言的導覽切過來
     if (m) {
       history.replaceState(null, "", location.pathname + location.search);
       store.set(KEY_LANG, "1");
