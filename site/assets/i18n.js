@@ -105,7 +105,7 @@ const I18N = {
       lineTool: "線是用調整後股價（美元）算的報酬率。",  // 工具區的線是報酬率（縱軸是 %），不是股價
       lineEx: "線是調整後股價（美元）。",
       tip: (when, b, r, f) => `${when}・看多 ${b}・看空 ${r}・觀望 ${f}`,
-      barsNote: (u) => `柱子是孟恭每${u}談到幾次，往上是看多、往下是看空，方向由 AI 判讀，觀望沒有畫出來；左邊的數字是單${u}最多次數。點柱子看那段時間的節目片段。`,
+      barsNote: (u, click = true) => `柱子是孟恭每${u}談到幾次，往上是看多、往下是看空，方向由 AI 判讀，觀望沒有畫出來；左邊的數字是單${u}最多次數。${click ? "點柱子看那段時間的節目片段。" : ""}`,  // 第一章的提示改寫在「節目片段」標題（2026-11-27）
       noCalls: "這檔沒有孟恭的多空判斷",
       showAll: "顯示全部",
       barFor: (t, note) => `${t}：${note}`,
@@ -114,19 +114,22 @@ const I18N = {
       // 手機自然換行但數字、「S&P 500」不拆開（nw）
       unitStocks: "檔",
       fWin: (w, n, nw) => `第一次提到後抱一年，<br class="pc-br">${nw(`${n} 檔`)}裡 ${nw(`${w} 檔`)}贏過 ${nw("S&amp;P 500")} 的報酬率`,
-      fPre: (m, more, nw) => `孟恭提到之前 ${nw(`${m} 個月`)}，<br class="pc-br">排在中間的那一檔<br class="pc-br">已經比大盤${more ? "多" : "少"}漲了這麼多`,
-      fFell: (n, nw) => `一年內曾經跌 ${nw("20%")} 以上（${nw(`${n} 檔`)}裡）`,
-      fDoubled: (n, nw) => `一年內曾經報酬率達 ${nw("100%")}（${nw(`${n} 檔`)}裡）`,
+      fPre: (m, more, p, nw) => `孟恭第一次提到之前的 ${nw(`${m} 個月`)}，<br class="pc-br">這些股票通常已經比大盤<br class="pc-br">${more ? "多" : "少"}漲了${nw(`約 ${p}%`)}`,
+      fFell: (n, nw) => `一年內曾經跌 ${nw("20%")} 以上`,
+      fDoubled: (n, nw) => `一年內曾經報酬率達 ${nw("100%")}`,
       dataNote: (n) => `只算 2022 年起第一次提到、已經滿一年的 ${n} 檔：每一檔各自從第一次提到後買進、抱一年，和同一段時間的 <span class="nowrap">S&amp;P 500</span> 比。`,
-      ch1Big: (up, bull, down, bear) => `<span class="pair">${up}<span>看多 <strong>${bull}</strong> 次</span></span>` +
+      // 2026-11-27：加上觀望（灰色 ●），三個數字都由程式從 says/index.json 算；順序看多、觀望、看空（使用者定）
+      ch1Big: (up, bull, down, bear, mid, flat) => `<span class="pair">${up}<span>看多 <strong>${bull}</strong> 次</span></span>` +
+        `<span class="pair">${mid}<span>觀望 <strong>${flat}</strong> 次</span></span>` +
         `<span class="pair">${down}<span>看空 <strong>${bear}</strong> 次</span></span>`,
-      ch1Sub: (n, k) => `孟恭對網站上 ${k} 檔股票說過的 ${n} 次看法`,
+      // 看多＋觀望＋看空＋沒有明確方向＝總數（2026-11-27 使用者定，測試檢查）
+      ch1Sub: (n, k, none) => `孟恭對網站上 ${k} 檔股票說過的 ${n} 次看法（另有 ${none} 次沒有明確方向）`,
       ch1Note: (all, n) => `孟恭一共對個股說過 ${all} 次，其中代號能確認、而且網站上有股價的是 ${n} 次；台股會在之後加入。` +
         `方向經人工抽查 20 條，全部正確。2020–2023 年的條目標「早期」：AI 抽取的正確率在 2024 年後約九成、2020–2023 年約八成；閒聊段落沒有收錄。`,
-      ch1Example: (t, n) => `以孟恭談最多的 ${t} 為例：${n} 次`,
+      ch1Example: (t, n) => `以談最多的 ${t} 為例：${n} 次`,
       exChartLabel: (t) => `${t} 的調整後股價，下方是孟恭談到這檔的時間`,
-      // 第一章的列表（2026-11-27）：「節目片段」最多 3 條，其他用「看全部」彈窗
-      quotesTitle: "節目片段",
+      // 第一章的列表（2026-11-27）：「節目片段」最多 2 條，其他用「看全部」彈窗；點柱子的提示寫在標題裡
+      quotesTitle: "節目片段（點上方柱子，看那段時間的內容）",
       seeAll: (n) => `看全部 ${n} 條`,
       allTitle: (what, n) => `${what}${/[A-Za-z0-9]$/.test(what) ? " " : ""}的節目片段（${n} 條）`,
       clearPick: "回到整檔",
@@ -137,7 +140,7 @@ const I18N = {
     // 彩蛋「孟恭版投資心路歷程」（2026-11-27）：放在生活建議之後，章節列沒有它
     cycle: {
       kicker: "彩蛋", title: "孟恭版投資心路歷程", sub: "S&amp;P 500 2020 年至今（月線）",
-      joke: ["雷哥的幽默：每個點是孟恭那一週節目裡說的話，由站長挑選", "僅供參考"],
+      joke: ["雷哥的幽默：每個點是孟恭那一週節目裡說的話，", "由站長挑選，僅供參考"],
       note: "轉折點是 S&amp;P 500 的真實日期；每個點旁邊是孟恭在那一週節目裡說的話（AI 摘要），原話以原音為準。",
       zh: "", label: "S&amp;P 500 2020 年至今的走勢，9 個轉折點各配一句孟恭那一週說的話",
       zoomHint: "點圖放大看", zoomTitle: "放大檢視：可以雙指縮放、左右拖動", close: "關閉",
@@ -157,9 +160,8 @@ const I18N = {
       allGroups: "全部", groupLabel: "原則的分組",
       showAll: (n) => `顯示全部 ${n} 條`, showTop: (n) => `只顯示前 ${n} 條`,
       sparkLabel: (ys) => "每年在幾集裡說過：" + ys.map(([y, v]) => `${y} 年 ${v} 集`).join("、"),
-      lifeBig: (n) => `<span class="pair"><span>孟恭反覆說的 <strong>${n}</strong> 件事</span></span>`,
-      lifeSub: "和投資心法一起整理，分出投資以外的話題",
-      lifeNote: "依「約在幾集裡說過」由多到少，同一集說很多次只算一集，次數有誤差。點一條看一句話說明和孟恭說過的三句話。這裡只呈現孟恭說過什麼，不是要照著做。",
+      lifeBig: (n) => `<span class="pair"><span>一直提點的 <strong>${n}</strong> 件事</span></span>`,
+      lifeNote: "依「約在幾集裡說過」由多到少，同一集說很多次只算一集，次數有誤差。<br>點一條看一句話說明和孟恭說過的三句話。這裡只呈現孟恭說過什麼，不是要照著做。",
     },
   },
   en: {
@@ -256,25 +258,26 @@ const I18N = {
       lineTool: "Lines are returns calculated from adjusted share prices (US$).",
       lineEx: "The line is the adjusted share price (US$).",
       tip: (when, b, r, f) => `${when} · Bullish ${b} · Bearish ${r} · Neutral ${f}`,
-      barsNote: (u) => `Bars show how many times MK talked about it each ${u}: up for bullish, down for bearish, as read by the AI; neutral calls are not drawn. The number on the left is the most in a single ${u}. Click a bar to see the show clips from that period.`,
+      barsNote: (u, click = true) => `Bars show how many times MK talked about it each ${u}: up for bullish, down for bearish, as read by the AI; neutral calls are not drawn. The number on the left is the most in a single ${u}.${click ? " Click a bar to see the show clips from that period." : ""}`,
       noCalls: "No bullish or bearish calls from MK for this stock",
       showAll: "Show all",
       barFor: (t, note) => `${t}: ${note}`,
       how: "How is this calculated?",
       unitStocks: "stocks",
       fWin: (w, n, nw) => `held for a year after the first mention,<br class="pc-br"> ${nw(`${w} of ${n}`)} stocks beat the ${nw("S&amp;P 500")}’s return`,
-      fPre: (m, more, nw) => `in the ${nw(`${m} months`)} before MK mentioned them,<br class="pc-br"> the median stock had already<br class="pc-br"> ${more ? "outrun" : "lagged"} the market by this much`,
-      fFell: (n, nw) => `fell ${nw("20%")} or more<br class="pc-br"> at some point within a year<br class="pc-br"> ${nw(`(of ${n} stocks)`)}`,
-      fDoubled: (n, nw) => `returned ${nw("100%")} or more<br class="pc-br"> at some point within a year<br class="pc-br"> ${nw(`(of ${n} stocks)`)}`,
+      fPre: (m, more, p, nw) => `in the ${nw(`${m} months`)} before MK first mentioned them,<br class="pc-br"> these stocks had usually already<br class="pc-br"> ${more ? "outrun" : "lagged"} the market by ${nw(`about ${p}%`)}`,
+      fFell: (n, nw) => `fell ${nw("20%")} or more<br class="pc-br"> at some point within a year`,
+      fDoubled: (n, nw) => `returned ${nw("100%")} or more<br class="pc-br"> at some point within a year`,
       dataNote: (n) => `Only the ${n} stocks first mentioned from 2022 on whose year is complete: each one is bought after its first mention, held for a year, and compared with the <span class="nowrap">S&amp;P 500</span> over the same days.`,
-      ch1Big: (up, bull, down, bear) => `<span class="pair">${up}<span>Bullish <strong>${bull}</strong> times</span></span>` +
+      ch1Big: (up, bull, down, bear, mid, flat) => `<span class="pair">${up}<span>Bullish <strong>${bull}</strong> times</span></span>` +
+        `<span class="pair">${mid}<span>Wait-and-see <strong>${flat}</strong> times</span></span>` +
         `<span class="pair">${down}<span>Bearish <strong>${bear}</strong> times</span></span>`,
-      ch1Sub: (n, k) => `${n} calls on ${k} stocks on this site`,
+      ch1Sub: (n, k, none) => `${n} calls on ${k} stocks on this site (${none} of them with no clear direction)`,
       ch1Note: (all, n) => `MK talked about individual stocks ${all} times; ${n} of those are about stocks whose ticker could be confirmed and that have prices on this site. Taiwan stocks will be added later. ` +
         `A manual check of 20 directions found all of them correct. Items from 2020–2023 are marked “Early”: the AI extraction is about 90% accurate from 2024 on and about 80% for 2020–2023. Small-talk segments are not included.`,
-      ch1Example: (t, n) => `The stock MK talked about most, ${t}: ${n} times`,
+      ch1Example: (t, n) => `The most-discussed stock, ${t}: ${n} times`,
       exChartLabel: (t) => `${t} adjusted share price, with when MK talked about it marked below`,
-      quotesTitle: "Show clips",
+      quotesTitle: "Show clips (click a bar above to see that period)",
       seeAll: (n) => `See all ${n}`,
       allTitle: (what, n) => `Show clips: ${what} (${n})`,
       clearPick: "Back to all periods",
@@ -304,9 +307,8 @@ const I18N = {
       allGroups: "All", groupLabel: "Groups of principles",
       showAll: (n) => `Show all ${n}`, showTop: (n) => `Show only the top ${n}`,
       sparkLabel: (ys) => "Episodes per year: " + ys.map(([y, v]) => `${y}: ${v}`).join(", "),
-      lifeBig: (n) => `<span class="pair"><span><strong>${n}</strong> things MK keeps saying</span></span>`,
-      lifeSub: "Sorted out from the same set of principles: the topics beyond investing",
-      lifeNote: "Sorted by roughly how many episodes each came up in; several times in one episode counts once, and the counts are approximate. Click one for a one-sentence explanation and three things MK said. This shows only what MK said; it is not something to follow.",
+      lifeBig: (n) => `<span class="pair"><span><strong>${n}</strong> things MK keeps reminding listeners of</span></span>`,
+      lifeNote: "Sorted by roughly how many episodes each came up in; several times in one episode counts once, and the counts are approximate.<br>Click one for a one-sentence explanation and three things MK said. This shows only what MK said; it is not something to follow.",
     },
   },
 };

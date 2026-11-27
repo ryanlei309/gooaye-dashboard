@@ -135,6 +135,7 @@ const Dialogs = (() => {
         <li>${F.share(m.spy.win)} beat the S&amp;P 500. The median excess return is ${F.pct(m.spy.median)}.</li>
         <li><strong>Excess return</strong> = the stock's return minus the index's return over the same period, in %. That is why it can be below −100% (for example, the stock at −80% while the index is at +110% gives −190%). The bubble numbers use the same definition.</li>
         <li>All figures are in US dollars, using adjusted prices (splits and dividends included).</li>
+        <li>In the Insights section, “usually” means the median: half of the stocks are above it and half below.</li>
         <li>ETFs and funds are not in the main result (${summary.etfs.length}): ${summary.etfs.join(", ")}.</li>
         ${reclassified(summary.reclassified)}
       </ul>
@@ -210,6 +211,7 @@ const Dialogs = (() => {
         <li>贏過 S&amp;P 500 的比例 ${F.share(m.spy.win)}；超額報酬中位數 ${F.pct(m.spy.median)}。</li>
         <li><strong>超額報酬</strong>＝個股報酬減大盤同期報酬，用 % 表示，所以可能小於 −100%（例如個股 −80%、大盤 +110%，就是 −190%）。泡泡上的數字是同一個定義。</li>
         <li>全部用美元計算；股價是調整後股價（含分割、配息調整），所以和券商看到的當年股價不一樣。</li>
+        <li>數據觀察說的「通常」指中位數，一半的股票比這多、一半比這少。</li>
         <li>ETF 與基金不在主結論（${summary.etfs.length} 檔）：${summary.etfs.join("、")}。</li>
         ${reclassified(summary.reclassified)}
       </ul>

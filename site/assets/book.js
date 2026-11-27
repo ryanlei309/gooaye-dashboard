@@ -1,9 +1,9 @@
 // 心法百科和生活建議（2026-11-27，抽查通過後）：孟恭反覆說的投資原則、投資以外的生活建議。
 // 只呈現孟恭說過什麼：不用「建議」「推薦」「買進訊號」這類字。資料在 book/：principles.json、life.json，
-// 章節捲到附近才載入（Says.lazy）。預設只列「約在最多集裡說過」的前 12 條，其他「顯示全部」。
+// 章節捲到附近才載入（Says.lazy）。預設只列「約在最多集裡說過」的前 5 條（2026-11-27 使用者定，原本 12 條），其他「顯示全部」；切換分組時每組也是前 5 條。
 "use strict";
 const Book = (() => {
-  const TOP = 12;
+  const TOP = 5;
   const $ = (id) => document.getElementById(id);
   const get = (p) => fetch(ROOT + p).then((r) => { if (!r.ok) throw new Error(p); return r.json(); });
   const num = (n) => Number(n).toLocaleString("en-US");
@@ -40,7 +40,7 @@ const Book = (() => {
       `<div class="bk-body"><p class="bk-desc">${tr(e.desc, e.desc_en)}</p><ol class="says">${e.quotes.map(quote).join("")}</ol></div></details></li>`;
   }
 
-  // 一章的列表：（原則才有）四組切換、前 12 條、「顯示全部」
+  // 一章的列表：（原則才有）四組切換、前 5 條、「顯示全部」
   function list(box, entries, years, groups) {
     let g = "all", all = false;
     const draw = () => {
@@ -77,14 +77,13 @@ const Book = (() => {
   async function renderLife() {
     const d = await get("book/life.json");
     $("ch4-big").innerHTML = T.book.lifeBig(num(d.entries.length));
-    $("ch4-sub").textContent = T.book.lifeSub;
     $("ch4-body").innerHTML = `<p class="ch-note">${T.book.lifeNote} ${Says.how("m-book")}</p><div id="ch4-list"></div>`;
     list($("ch4-list"), d.entries, null, null);
   }
 
   function init() {
     Says.lazy("ch2", () => renderPrinciples().catch(() => { $("ch2-sub").textContent = T.says.fail; }));
-    Says.lazy("ch4", () => renderLife().catch(() => { $("ch4-sub").textContent = T.says.fail; }));
+    Says.lazy("ch4", () => renderLife().catch(() => { $("ch4-body").textContent = T.says.fail; }));
   }
 
   return { init, spark };

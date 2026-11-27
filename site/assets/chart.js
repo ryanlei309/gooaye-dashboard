@@ -20,7 +20,8 @@ const Chart = (() => {
   const faded = (hex) => hex + "8c";  // 選了股票之後，大盤線變淡一點（約 55%）但不變細
   // 2026-11-25：個股線不用藍和橘（橘＝看多、藍＝看空，是「他怎麼說」標記的顏色；同一頁一個顏色只代表一件事）
   const STOCK_COLORS = ["#6b3fa0", "#2f6f7e", "#7a5c3e", "#9d2f6b", "#5b6b2a"];
-  const FONT = '-apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+  // 畫布上的字和量字寬用的字型，和 CSS 的 --sans 同一份（2026-11-27：CSS 加了 BlinkMacSystemFont 後兩邊不一樣，量出來的寬度和畫出來的不同，刻度超出圖）
+  const FONT = getComputedStyle(document.documentElement).getPropertyValue("--sans").trim() || "sans-serif";
   let u = null, el, marksEl, tip, view = null, focused = null, placed = [], band = null, endsPlaced = null;
   // 「他怎麼說」（2026-11-25）：正在看明細的那檔 { ticker, items }；2026-11-26 起畫成走勢圖正下方的多空次數柱狀圖
   let says = null, guideEl = null, bars = null, onPick = null, lastTouch = 0;

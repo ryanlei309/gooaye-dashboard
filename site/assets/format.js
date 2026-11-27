@@ -23,9 +23,11 @@ const F = {
   },
   // 標題、圖說的最後一段不拆開（第二十一版）：最後一行不會只剩一兩個字。中文是最後一個標點之後那一小句（7 個字以內），
   // 英文是最後三個字；不碰 HTML 標籤
+  // 中文整句沒有標點時（例如「為什麼只有 42% 贏過大盤？」），改成最後 3 個字加句尾標點不拆開（2026-11-27：改無襯線字後 320 寬只剩「盤？」）
   tail(s) {
     const re = LANG === "en" ? /([^\s<>]+ [^\s<>]+ [^\s<>]+)$/ : /(?<=[，？。：；、])([^，？。：；、<>]{1,7}[？。！）]*)$/;
-    return s.replace(re, '<span class="nowrap">$1</span>');
+    if (re.test(s) || LANG === "en") return s.replace(re, '<span class="nowrap">$1</span>');
+    return s.replace(/([^\s<>，？。：；、]{3}[？。！）]*)$/, '<span class="nowrap">$1</span>');
   },
   esc(s) {
     return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
