@@ -41,7 +41,7 @@ const Insights = (() => {
       },
       ch2: {
         q: "孟恭提到之前，股價已經漲了嗎？",
-        note: (n, pre, post) => `主結論那組裡，第 −${pre} 天就有股價的 ${n} 檔。第 0 天是首次提及後的進場日；每一天的超額報酬＝（當天收盤 ÷ 進場日開盤 − 1）減去 S&amp;P 500 同樣算法，看第 −${pre} 到<span class="nowrap">第 +${post} 個交易日。</span>`,  // 2026-11-27 改無襯線字後，手機 390 寬最後一行只剩「易日。」：句尾不拆開
+        note: (n, pre, post) => `主結論那組裡，第 −${pre} 天就有股價的 ${n} 檔。第 0 天是首次提及後的進場日；每一天的超額報酬＝（當天收盤 ÷ 進場日開盤 − 1）減去 S&amp;P 500 同樣算法，看第 −${pre} 到<span class="nowrap">第 +${post} 個交易日。</span>第 0 天是進場日收盤相對當天開盤的報酬，所以<span class="nowrap">不一定是 0%。</span>`,  // 2026-11-27 改無襯線字後，手機 390 寬最後一行只剩「易日。」：句尾不拆開
         median: "中位數", mean: "平均數", band: "中間 50% 的股票", mention: "首次提及", day: (d) => `第 ${d} 天`,
         before: "提到前", after: "提到後",
         yAxis: "和 S&amp;P 500 比，多漲或少漲（%），買進那天＝0%", xAxis: "距離提到的交易日（0＝買進那天）",
@@ -118,7 +118,7 @@ const Insights = (() => {
       },
       ch2: {
         q: "Had the price already moved before MK mentioned it?",
-        note: (n, pre, post) => `The ${n} stocks in the main result with a price on day −${pre}. Day 0 is the entry day after the first mention; each day’s excess return = (that day’s close ÷ the entry-day open − 1) minus the same for the S&amp;P 500, from trading day −${pre} to +${post}.`,
+        note: (n, pre, post) => `The ${n} stocks in the main result with a price on day −${pre}. Day 0 is the entry day after the first mention; each day’s excess return = (that day’s close ÷ the entry-day open − 1) minus the same for the S&amp;P 500, from trading day −${pre} to +${post}. Day 0 is the entry day’s close against that day’s open, so it isn’t necessarily 0%.`,
         median: "Median", mean: "Mean", band: "Middle 50% of stocks", mention: "First mention", day: (d) => `Day ${d}`,
         before: "Before", after: "After",
         yAxis: "Rose more (+) or less (−) than the S&amp;P 500 (%), entry day = 0%", xAxis: "Trading days from the mention (0 = entry day)",

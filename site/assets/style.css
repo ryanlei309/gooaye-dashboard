@@ -216,6 +216,9 @@ a { color: var(--ink); text-underline-offset: 3px; }
 .tip td:first-child { padding-left: 0; }
 .tip-day { font-weight: 700; margin: 0 0 2px; }
 .tip-note { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+/* 說明框裡的長句可以換行、框不超過走勢圖（2026-11-27：說明加了「第 0 天…」一句後，手機上框比畫面寬，整頁被撐寬、縮小） */
+.tip { max-width: 100%; }
+.tip-note, .tip-entry { white-space: normal; max-width: 21em; }
 
 /* 點選後的明細：該檔和三個大盤左右對照 */
 .detail h2 { font-size: 1.1rem; }

@@ -62,7 +62,7 @@ const I18N = {
     each: { ticks: ["提到前 1 個月", "提到（第 0 天）", "3 個月", "半年", "9 個月", "1 年"], y: "和 S&P 500 同期比，多漲或少漲",
             spy: "S&P 500 同期", all: "所有被提到的股票（排在中間的那一檔）", band: (n) => `中間 50% 的範圍（${n} 檔）`,
             day: (n) => (n === 0 ? "提到（第 0 天）" : `第 ${n < 0 ? "−" + -n : n} 天`), tail: (t, n) => `${t}（第 ${n} 天）`,
-            vs: "和 S&amp;P 500 比", date: "日期", own: "個股報酬", note: "股價為調整後股價（含分割、配息調整）" },
+            vs: "和 S&amp;P 500 比", date: "日期", own: "個股報酬", note: "股價為調整後股價（含分割、配息調整）。第 0 天是進場日收盤相對當天開盤的報酬，所以不一定是 0%。" },
     bubbleLabel: (t, d, x, early) => `${t}，${d} 首次提及${early ? "（早期提及）" : ""}，至今贏輸 S&P 500 ${x}`,
     colTicker: "標的",
     colDate: "首次提及",
@@ -80,7 +80,7 @@ const I18N = {
     peInfo: {
       mention: "首次提及時本益比\n公式：首次提及後進場日的股價 ÷ 當時最近 4 季 EPS 總和\n和現在的本益比比較，可以看出股價變化是來自獲利，還是市場給的評價變了。",
       now: "現在本益比\n公式：股價 ÷ 最近 4 季 EPS 總和\n衡量股價相對獲利的高低：越高代表股價相對獲利越貴，越低越便宜。但獲利成長越快，市場願意給的本益比也越高，所以要配合產業和成長性一起看。虧損的公司沒有本益比。",
-      fwd: "預估本益比\n公式：股價 ÷ 分析師預估的下一個會計年度 EPS\n預估可能落空，而且通常用調整後的獲利，常比正式財報好看，所以常低於現在本益比，兩者不能直接比較。分析師預估下一個會計年度虧損時寫「預估虧損」。",
+      fwd: "預估本益比\n公式：股價 ÷ 分析師預估的下一個會計年度 EPS\n預估可能落空。分析師預估通常是調整後的盈餘（non-GAAP），和前兩欄的正式財報（GAAP）口徑不同；科技股常出現財報虧損、但預估本益比是正數的情況，兩欄不宜直接比較。分析師預估下一個會計年度虧損時寫「預估虧損」。",
     },
     peLoss: "虧損",
     peEstLoss: "預估虧損",
@@ -126,7 +126,7 @@ const I18N = {
       ch1Sub: (n, k, none) => `孟恭對網站上 ${k} 檔股票說過的 ${n} 次看法（另有 ${none} 次沒有明確方向）`,
       ch1Note: (all, n) => `孟恭一共對個股說過 ${all} 次，其中代號能確認、而且網站上有股價的是 ${n} 次；台股會在之後加入。` +
         `方向經人工抽查 20 條，全部正確。2020–2023 年的條目標「早期」：AI 抽取的正確率在 2024 年後約九成、2020–2023 年約八成；閒聊段落沒有收錄。`,
-      ch1Example: (t, n) => `以談最多的 ${t} 為例：${n} 次`,
+      ch1Example: (t, n) => `以談最多的 ${t} 為例：${n} 條看法`,  // 「條看法」：和明細的「之後共有 N 集又提到」（集數）分開
       exChartLabel: (t) => `${t} 的調整後股價，下方是孟恭談到這檔的時間`,
       // 第一章的列表（2026-11-27）：「節目片段」最多 2 條，其他用「看全部」彈窗；點柱子的提示寫在標題裡
       quotesTitle: "節目片段（點上方柱子，看那段時間的內容）",
@@ -141,8 +141,8 @@ const I18N = {
     cycle: {
       kicker: "彩蛋", title: "孟恭版投資心路歷程", sub: "S&amp;P 500 2020 年至今（月線）",
       joke: ["雷哥的幽默：每個點是孟恭那一週節目裡說的話，", "由站長挑選，僅供參考"],
-      note: "轉折點是 S&amp;P 500 的真實日期；每個點旁邊是孟恭在那一週節目裡說的話（AI 摘要），原話以原音為準。只有日期的圓點，是 S&amp;P 500 每次跌超過 8% 之後開始反彈的那一天，點一下看那一週說的話。",
-      zh: "", label: "S&amp;P 500 2020 年至今的走勢，每個轉折點和每次跌超過 8% 後開始反彈的那一天，各配一句孟恭那一週說的話",
+      note: "轉折點是 S&amp;P 500 的真實日期；每個點旁邊是孟恭在那一週節目裡說的話（AI 摘要），原話以原音為準。只有日期的圓點，是 S&amp;P 500 跌超過 8% 之後開始反彈的日子，點一下看那一週說的話；2020/9/23 那一次離 2020/8/10 太近，圖上放不下，沒有畫。",
+      zh: "", label: "S&amp;P 500 2020 年至今的走勢，轉折點和跌超過 8% 後開始反彈的日子，各配一句孟恭那一週說的話",
       tipMore: "點一下看原話",
       zoomHint: "點圖放大看", zoomTitle: "放大檢視：可以雙指縮放、左右拖動", close: "關閉",
       date: (d) => { const [y, m, dd] = d.split("-").map(Number); return `${y}/${m}/${dd}`; },
@@ -219,7 +219,7 @@ const I18N = {
             y: "Ahead of or behind the S&P 500 over the same period", spy: "S&P 500 (same period)",
             all: "All mentioned stocks (the one in the middle)", band: (n) => `Middle 50% (${n} stocks)`,
             day: (n) => (n === 0 ? "Mention (day 0)" : `Day ${n < 0 ? "−" + -n : n}`), tail: (t, n) => `${t} (day ${n})`,
-            vs: "vs S&amp;P 500", date: "Date", own: "Stock return", note: "Adjusted prices (splits and dividends)" },
+            vs: "vs S&amp;P 500", date: "Date", own: "Stock return", note: "Adjusted prices (splits and dividends). Day 0 is the entry day’s close against that day’s open, so it isn’t necessarily 0%." },
     bubbleLabel: (t, d, x, early) => `${t}, first mentioned ${d}${early ? " (early mention)" : ""}, vs S&P 500 to date ${x}`,
     colTicker: "Stock",
     colDate: "First<br>mention",
@@ -236,7 +236,7 @@ const I18N = {
     peInfo: {
       mention: "P/E at first mention\nFormula: share price on the entry day after the first mention ÷ sum of EPS over the latest 4 quarters at the time\nComparing it with today’s P/E shows whether the price moved because of earnings or because the market’s valuation changed.",
       now: "P/E now\nFormula: share price ÷ sum of EPS over the latest 4 quarters\nMeasures how high the price is relative to earnings: higher means pricier relative to earnings, lower means cheaper. But the faster earnings grow, the higher the P/E the market is willing to pay, so read it alongside the industry and growth. Loss-making companies have no P/E.",
-      fwd: "Forward P/E\nFormula: share price ÷ analysts’ EPS estimate for the next fiscal year\nEstimates can miss, and they usually use adjusted earnings, which tend to look better than official figures, so it is often lower than today’s P/E; the two aren’t directly comparable. If analysts expect a loss for the next fiscal year, it shows “Est. loss”.",
+      fwd: "Forward P/E\nFormula: share price ÷ analysts’ EPS estimate for the next fiscal year\nEstimates can miss. Analyst estimates are usually adjusted (non-GAAP) earnings, a different basis from the official (GAAP) figures in the first two columns; tech stocks often show a loss on their filings but a positive forward P/E, so the columns aren’t directly comparable. If analysts expect a loss for the next fiscal year, it shows “Est. loss”.",
     },
     peLoss: "Loss",
     peEstLoss: "Est. loss",
@@ -276,7 +276,7 @@ const I18N = {
       ch1Sub: (n, k, none) => `${n} calls on ${k} stocks on this site (${none} of them with no clear direction)`,
       ch1Note: (all, n) => `MK talked about individual stocks ${all} times; ${n} of those are about stocks whose ticker could be confirmed and that have prices on this site. Taiwan stocks will be added later. ` +
         `A manual check of 20 directions found all of them correct. Items from 2020–2023 are marked “Early”: the AI extraction is about 90% accurate from 2024 on and about 80% for 2020–2023. Small-talk segments are not included.`,
-      ch1Example: (t, n) => `The most-discussed stock, ${t}: ${n} times`,
+      ch1Example: (t, n) => `The most-discussed stock, ${t}: ${n} calls`,
       exChartLabel: (t) => `${t} adjusted share price, with when MK talked about it marked below`,
       quotesTitle: "Show clips (click a bar above to see that period)",
       seeAll: (n) => `See all ${n}`,
@@ -288,9 +288,9 @@ const I18N = {
     cycle: {
       kicker: "Easter egg", title: "MK’s Investing Journey", sub: "S&amp;P 500 since 2020 (monthly)",
       joke: ["Lei’s joke: what MK said on the show that week, picked by the site author", "For fun only"],
-      note: "The turning points are real S&amp;P 500 dates; next to each is what MK said on the show that week (AI summary). The audio is the authority for quotes. Dots with only a date mark each day the S&amp;P 500 turned back up after falling more than 8%; tap one to see what was said that week.",
+      note: "The turning points are real S&amp;P 500 dates; next to each is what MK said on the show that week (AI summary). The audio is the authority for quotes. Dots with only a date mark days the S&amp;P 500 turned back up after falling more than 8%; tap one to see what was said that week. The one on Sep 23, 2020 is too close to Aug 10, 2020 to fit, so it isn’t drawn.",
       zh: " Summaries without an English translation are shown in Chinese.",
-      label: "S&amp;P 500 since 2020, with turning points and each day it turned back up after falling more than 8%, each paired with something MK said that week",
+      label: "S&amp;P 500 since 2020, with turning points and days it turned back up after falling more than 8%, each paired with something MK said that week",
       tipMore: "Click for the quote",
       zoomHint: "Tap the chart to zoom", zoomTitle: "Zoomed view: pinch to zoom, drag to move", close: "Close",
       date: (d) => { const [y, m, dd] = d.split("-").map(Number); return `${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m - 1]} ${dd}, ${y}`; },
