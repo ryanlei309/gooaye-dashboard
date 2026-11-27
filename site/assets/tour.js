@@ -39,7 +39,7 @@ const Tour = (() => {
           (f) => `數據觀察：為什麼只有 ${f.win}？更多統計`, "導覽：隨時再看一次", "中文｜English：切換語言"] },
         { title: "那，謝孟恭提到的股票，後來贏過大盤嗎？", note: ["此為非官方網站，與節目及主持人無關，內容不構成投資建議。"] },
         // 第 8 頁（2026-11-25）：導覽只介紹工具區，最後指向「往下看」的引導
-        { lines: ["往下滑，還有孟恭六年說過的話：", "每一檔股票說了什麼、數據觀察，", "之後還有心法和大盤判斷。"] },
+        { lines: ["往下滑，還有孟恭六年說過的話：", "每一檔股票說了什麼、數據觀察，", "還有心法百科和生活建議。"] },
       ],
     },
     en: {
@@ -63,7 +63,7 @@ const Tour = (() => {
         { lines: ["In the top right:"], items: ["Method: how the numbers are made, and their limits", "How I built this: how this site was made",
           (f) => `Insights: why only ${f.win}? More statistics`, "Tour: replay this tour anytime", "中文｜English: switch language"] },
         { title: "So, did they beat the market?", note: ["Unofficial site, not affiliated with the show or its host.", "Not investment advice."] },
-        { lines: ["Scroll down for what MK said over six years:", "what was said about each stock and the insights,", "with the principles and market calls to come."] },
+        { lines: ["Scroll down for what MK said over six years:", "what was said about each stock and the insights,", "plus the principles and life lessons."] },
       ],
     },
   }[LANG];

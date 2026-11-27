@@ -498,7 +498,6 @@ a.link-btn { display: inline-flex; align-items: center; color: var(--ink); }
 .ch-big strong { font-size: 3.2rem; line-height: 1.1; font-weight: 700; }
 .ch-big .shape { flex: none; }
 .ch-sub { margin: 0; color: var(--muted); font-size: 1.05rem; min-height: 1.5em; }
-.ch-wip { margin: 18px 0 0; color: var(--muted); font-size: 0.95rem; }
 .ch-body { max-width: 960px; margin: 0 auto; padding: 20px 24px 36px; }
 .ch-body:empty { padding: 0; }
 .ch-body h3 { font-family: var(--sans); font-size: 1.15rem; margin: 22px 0 8px; }
@@ -654,7 +653,7 @@ a.link-btn { display: inline-flex; align-items: center; color: var(--ink); }
 .egg-head { text-align: center; }
 .egg h2 { font-family: var(--sans); font-size: 2rem; line-height: 1.25; margin: 0; }
 .egg-sub { color: var(--muted); margin: 6px 0 0; font-size: 0.9rem; }
-.egg-chart { margin: 14px auto 0; }
+.egg-chart { margin: 14px auto 0; position: relative; }
 /* 電腦：標題、圖和時間軸一個畫面看得完（1440×900、1280×800；2026-11-27）——圖的寬度不超過「畫面高度扣掉章節列和標題」換算的寬度
    （1100 是圖的座標寬度，595／731 是中文／英文的座標高度，和 cycle.js 同步）；最少 720px，不會變成手機的縮小模式 */
 @media (min-width: 900px) {
@@ -676,6 +675,18 @@ a.link-btn { display: inline-flex; align-items: center; color: var(--ink); }
 .egg-lab[role="button"]:hover .egg-text { text-decoration: underline; }
 .egg-lab:focus { outline: none; }
 .egg-lab:focus-visible .egg-text { text-decoration: underline; text-decoration-thickness: 2px; }
+/* 只畫圓點的低點（2026-11-27 使用者定）：實心深灰點＋淡外圈，滑過變大；透明大圓是可以點的範圍 */
+.egg-pt { cursor: pointer; }
+.egg-pt-hit { fill: transparent; }
+.egg-pt-ring { fill: none; stroke: #5c5c5c; stroke-width: 1.2; stroke-dasharray: 2 2; opacity: 0.7; }
+.egg-pt-dot { fill: #5c5c5c; stroke: var(--bg); stroke-width: 1.5; }
+.egg-pt:hover .egg-pt-ring, .egg-pt:focus-visible .egg-pt-ring { stroke: var(--ink); opacity: 1; stroke-dasharray: none; }
+.egg-pt:hover .egg-pt-dot, .egg-pt:focus-visible .egg-pt-dot { fill: var(--ink); }
+.egg-pt:focus { outline: none; }
+.egg-tip { position: absolute; z-index: 5; max-width: 300px; padding: 8px 10px; background: var(--bg); border: 1px solid var(--ink);
+           font-size: 0.85rem; line-height: 1.5; pointer-events: none; }
+.egg-tip span { display: block; }
+.egg-tip-d, .egg-tip-more { color: var(--muted); font-size: 0.8rem; }
 .egg-joke rect { fill: var(--bg); stroke: #a9a395; stroke-dasharray: 4 3; }
 .egg-joke text { fill: var(--muted); font-size: 12.5px; font-family: var(--sans); }
 .egg-small { cursor: zoom-in; }

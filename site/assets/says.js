@@ -359,7 +359,17 @@ const Says = (() => {
     ];
     $("chd-findings").innerHTML = facts.map((f) => `<div class="finding"><p class="f-big">${f.big}</p><p class="f-text">${f.text}</p></div>`).join("");
     $("chd-note").innerHTML = `${T.says.dataNote(I.ch1.n)} ${how("m-main")}`;
+    // 數據觀察頁第 2 章「提到之前，股價已經漲了嗎？」的圖和說明（2026-11-27 使用者定）：同一份 summary.json、同一段畫圖程式
+    // （insights.js）；這一章快到畫面裡才下載那段程式、才畫，首頁開啟時不載入
+    loadScript(ROOT + "assets/insights.js").then(() => Insights.ch2Block($("chd-fig"), I))
+      .catch(() => { $("chd-fig").textContent = T.says.fail; });
   }
+  const loadScript = (src) => new Promise((ok, no) => {
+    if (typeof Insights !== "undefined") return ok();
+    const el = document.createElement("script");
+    el.src = src; el.onload = ok; el.onerror = no;
+    document.head.appendChild(el);
+  });
 
   // 章節快到畫面裡才載入、才畫（rootMargin 往下多看 600px）；章節列標出目前在哪一章。
   // 首頁開啟時不載入：工具區剛好一個畫面，第一章就在畫面下緣，所以要「使用者捲動過」而且那一章在附近才開始

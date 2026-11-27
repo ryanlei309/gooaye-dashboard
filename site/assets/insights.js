@@ -2,7 +2,9 @@
 // 數字全部來自 data/summary.json 的 insights（和主結論同一段程式、每天重算；第 4 章跟著每月同步），結論裡的數字由程式帶入。
 // 圖是自己畫的 SVG（照容器的實際寬度畫，手機上字不會縮小），不載入外部套件、不向其他網站發請求。顏色照各語言（中文紅贏綠輸、英文綠贏紅輸）。
 "use strict";
-(async () => {
+const Insights = (() => {
+  let I = null;  // summary.json 的 insights：數據觀察頁自己讀；首頁第 2 章的圖由 Says 傳進來（同一個資料來源）
+  const $ = (id) => document.getElementById(id);
   const pct = (x, d = 1) => F.pct(x, d), share = (x) => F.share(x);
   const abs = (x, d = 1) => F.pct(Math.abs(x), d).replace("+", "");  // 沒有正負號的百分比（「輸大盤 10.2%」）
   const ZH_NUM = ["零", "一", "兩", "三", "四", "五", "六", "七", "八", "九", "十", "十一", "十二"];
@@ -226,27 +228,7 @@
       head: ["Column", "Meaning"],
     },
   }[LANG];
-  const colDlg = document.getElementById("columns"), colOpen = document.getElementById("columns-open");
-  document.getElementById("columns-body").innerHTML = COLUMNS.intro.map((p) => `<p>${p}</p>`).join("") +
-    `<dl class="cols">${COLUMNS.cols.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl><p>${COLUMNS.end}</p>`;
-  const openCols = (push) => { if (!colDlg.open) colDlg.showModal(); if (push && location.hash !== "#columns") history.pushState(null, "", "#columns"); };
-  colOpen.addEventListener("click", () => openCols(true));
-  colDlg.querySelector("[data-close]").addEventListener("click", () => colDlg.close());
-  colDlg.addEventListener("close", () => {
-    if (location.hash === "#columns") history.replaceState(null, "", location.pathname + location.search);
-    colOpen.focus();
-  });
-  const syncCols = () => (location.hash === "#columns" ? openCols(false) : colDlg.open && colDlg.close());
-  window.addEventListener("hashchange", syncCols);
-  syncCols();
 
-  const s = await fetch(ROOT + "data/summary.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
-  const $ = (id) => document.getElementById(id);
-  $("headline").innerHTML = T.headline(F.share(s.main.spy.win), s.main.done);
-  $("price-date").textContent = T.priceDate(F.date(s.price_date));
-  $("last-ep").textContent = T.lastEp(s.last_ep);
-  const I = s.insights;
-  $("ins-intro").innerHTML = TEXT.intro(s, I.ch1);
 
   // ---- SVG 小工具 ----
   const svg = (w, h, body, label) => `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${body}</svg>`;
@@ -367,36 +349,76 @@
     return svg(w, h, body, TEXT.ch4.q);
   }
 
-  // 第 2 章的結論用的幾個數字（都從資料算，不寫死；最高點是哪一天由 update.py 算，和匯出時的提醒同一個判斷）
-  const c2 = I.ch2, at = (d) => c2.median[d + c2.pre];
-  const m2 = { pre: at(-c2.pre), peakDay: c2.peak_day, peak: at(c2.peak_day), end: at(c2.post) };
   // 一句一行；{ aside } 是較小的補充說明；空字串（條件不成立）不顯示
   const lines = (xs) => xs.filter(Boolean).map((x) => (typeof x === "string" ? `<span class="ln">${x}</span>` : `<span class="ln aside">${x.aside}</span>`)).join("");
+  // 第 2 章的結論用的幾個數字（都從資料算，不寫死；最高點是哪一天由 update.py 算，和匯出時的提醒同一個判斷）
+  const m2Of = () => {
+    const c2 = I.ch2, at = (d) => c2.median[d + c2.pre];
+    return { pre: at(-c2.pre), peakDay: c2.peak_day, peak: at(c2.peak_day), end: at(c2.post) };
+  };
+  // 數據觀察頁：只有這一頁有 #chapters
+  async function page() {
+    const colDlg = document.getElementById("columns"), colOpen = document.getElementById("columns-open");
+    document.getElementById("columns-body").innerHTML = COLUMNS.intro.map((p) => `<p>${p}</p>`).join("") +
+      `<dl class="cols">${COLUMNS.cols.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl><p>${COLUMNS.end}</p>`;
+    const openCols = (push) => { if (!colDlg.open) colDlg.showModal(); if (push && location.hash !== "#columns") history.pushState(null, "", "#columns"); };
+    colOpen.addEventListener("click", () => openCols(true));
+    colDlg.querySelector("[data-close]").addEventListener("click", () => colDlg.close());
+    colDlg.addEventListener("close", () => {
+      if (location.hash === "#columns") history.replaceState(null, "", location.pathname + location.search);
+      colOpen.focus();
+    });
+    const syncCols = () => (location.hash === "#columns" ? openCols(false) : colDlg.open && colDlg.close());
+    window.addEventListener("hashchange", syncCols);
+    syncCols();
+    const s = await fetch(ROOT + "data/summary.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    $("headline").innerHTML = T.headline(F.share(s.main.spy.win), s.main.done);
+    $("price-date").textContent = T.priceDate(F.date(s.price_date));
+    $("last-ep").textContent = T.lastEp(s.last_ep);
+    I = s.insights;
+    $("ins-intro").innerHTML = TEXT.intro(s, I.ch1);
+    const c2 = I.ch2, m2 = m2Of();
+    const chapters = [
+      { id: "ch1", q: TEXT.ch1.qf(share(I.ch1.tests.wins / I.ch1.tests.n)), n: I.ch1.n, note: TEXT.ch1.note(I.ch1.n), draw: ch1,
+        text: lines(TEXT.ch1.text(I.ch1, I.ch1.tests, TEXT.name)), xAxis: TEXT.ch1.axis },
+      { id: "ch2", q: TEXT.ch2.q, n: c2.n, note: TEXT.ch2.note(c2.n, c2.pre, c2.post), draw: ch2, text: lines(TEXT.ch2.text(c2, m2, TEXT.ch2)),
+        yAxis: TEXT.ch2.yAxis, xAxis: TEXT.ch2.xAxis,
+        legend: [["median", TEXT.ch2.median], ["mean", TEXT.ch2.mean], ["band", TEXT.ch2.band]] },
+      { id: "ch3", q: TEXT.ch3.q, n: I.ch3.n, note: TEXT.ch3.note(I.ch3.n), draw: ch3, text: TEXT.ch3.text(I.ch3) },
+      { id: "ch4", q: TEXT.ch4.q, n: I.ch4.n, note: TEXT.ch4.note, draw: ch4, text: TEXT.ch4.text(I.ch4) },
+    ];
+    $("chapters").innerHTML = chapters.map((c, i) => `<section class="chapter" id="${c.id}" aria-labelledby="${c.id}-q">
+        <h2 id="${c.id}-q"><span class="no">${i + 1}</span>${F.tail(c.q)}</h2>
+        <figure>${c.yAxis ? `<p class="axis-title y">${c.yAxis}</p>` : ""}<div class="fig" data-ch="${i}"></div>${c.xAxis ? `<p class="axis-title x">${c.xAxis}</p>` : ""}
+          <figcaption><span class="n">${TEXT.n(c.n)}</span>${c.legend ? c.legend.map(([k, v]) => `<span class="key key-${k}">${v}</span>`).join("") : ""}
+            <span class="note">${F.tail(c.note)}</span></figcaption></figure>
+        <p class="takeaway">${c.text}</p></section>`).join("") +
+      // 總結（第 4 章之後、下載檔之前）
+      `<section class="chapter summary" id="summary" aria-labelledby="summary-q"><h2 id="summary-q">${TEXT.sum.title}</h2>
+        <p class="takeaway">${lines(TEXT.sum.points(I.takeaways))}</p><p class="takeaway end">${TEXT.sum.end}</p></section>`;
+    const figs = [...document.querySelectorAll(".fig")];
+    const draw = () => figs.forEach((f) => { const w = Math.round(f.clientWidth); if (w && Number(f.dataset.w) !== w) { f.dataset.w = w; f.innerHTML = chapters[f.dataset.ch].draw(w); } });
+    draw();
+    new ResizeObserver(draw).observe(document.getElementById("chapters"));
+    if (location.hash && location.hash !== "#columns") document.querySelector(location.hash)?.scrollIntoView();
+  }
 
-  const chapters = [
-    { id: "ch1", q: TEXT.ch1.qf(share(I.ch1.tests.wins / I.ch1.tests.n)), n: I.ch1.n, note: TEXT.ch1.note(I.ch1.n), draw: ch1,
-      text: lines(TEXT.ch1.text(I.ch1, I.ch1.tests, TEXT.name)), xAxis: TEXT.ch1.axis },
-    { id: "ch2", q: TEXT.ch2.q, n: c2.n, note: TEXT.ch2.note(c2.n, c2.pre, c2.post), draw: ch2, text: lines(TEXT.ch2.text(c2, m2, TEXT.ch2)),
-      yAxis: TEXT.ch2.yAxis, xAxis: TEXT.ch2.xAxis,
-      legend: [["median", TEXT.ch2.median], ["mean", TEXT.ch2.mean], ["band", TEXT.ch2.band]] },
-    { id: "ch3", q: TEXT.ch3.q, n: I.ch3.n, note: TEXT.ch3.note(I.ch3.n), draw: ch3, text: TEXT.ch3.text(I.ch3) },
-    { id: "ch4", q: TEXT.ch4.q, n: I.ch4.n, note: TEXT.ch4.note, draw: ch4, text: TEXT.ch4.text(I.ch4) },
-  ];
-  $("chapters").innerHTML = chapters.map((c, i) => `<section class="chapter" id="${c.id}" aria-labelledby="${c.id}-q">
-      <h2 id="${c.id}-q"><span class="no">${i + 1}</span>${F.tail(c.q)}</h2>
-      <figure>${c.yAxis ? `<p class="axis-title y">${c.yAxis}</p>` : ""}<div class="fig" data-ch="${i}"></div>${c.xAxis ? `<p class="axis-title x">${c.xAxis}</p>` : ""}
-        <figcaption><span class="n">${TEXT.n(c.n)}</span>${c.legend ? c.legend.map(([k, v]) => `<span class="key key-${k}">${v}</span>`).join("") : ""}
-          <span class="note">${F.tail(c.note)}</span></figcaption></figure>
-      <p class="takeaway">${c.text}</p></section>`).join("") +
-    // 總結（第 4 章之後、下載檔之前）
-    `<section class="chapter summary" id="summary" aria-labelledby="summary-q"><h2 id="summary-q">${TEXT.sum.title}</h2>
-      <p class="takeaway">${lines(TEXT.sum.points(I.takeaways))}</p><p class="takeaway end">${TEXT.sum.end}</p></section>`;
-  const figs = [...document.querySelectorAll(".fig")];
-  const draw = () => figs.forEach((f) => { const w = Math.round(f.clientWidth); if (w && Number(f.dataset.w) !== w) { f.dataset.w = w; f.innerHTML = chapters[f.dataset.ch].draw(w); } });
-  draw();
-  new ResizeObserver(draw).observe(document.getElementById("chapters"));
-  if (location.hash && location.hash !== "#columns") document.querySelector(location.hash)?.scrollIntoView();
-})().catch((err) => {
-  document.getElementById("chapters").textContent = T.loadFail;
-  console.error(err);
-});
+  // 首頁「數據觀察」一章（2026-11-27 使用者定）：把數據觀察頁第 2 章的圖和說明搬過去，放在「看完整的數據觀察 →」上面。
+  // 同一份 summary.json、同一段畫圖程式和文字；照容器寬度畫（手機也看得清楚），寬度變了重畫
+  function ch2Block(el, insights) {
+    I = insights;
+    const c2 = I.ch2;
+    el.innerHTML = `<div class="chapter ins-embed"><h3>${F.tail(TEXT.ch2.q)}</h3>
+      <figure><p class="axis-title y">${TEXT.ch2.yAxis}</p><div class="fig"></div><p class="axis-title x">${TEXT.ch2.xAxis}</p>
+        <figcaption><span class="n">${TEXT.n(c2.n)}</span>${[["median", TEXT.ch2.median], ["mean", TEXT.ch2.mean], ["band", TEXT.ch2.band]]
+          .map(([k, v]) => `<span class="key key-${k}">${v}</span>`).join("")}<span class="note">${F.tail(TEXT.ch2.note(c2.n, c2.pre, c2.post))}</span></figcaption></figure>
+      <p class="takeaway">${lines(TEXT.ch2.text(c2, m2Of(), TEXT.ch2))}</p></div>`;
+    const fig = el.querySelector(".fig");
+    const draw = () => { const w = Math.round(fig.clientWidth); if (w && Number(fig.dataset.w) !== w) { fig.dataset.w = w; fig.innerHTML = ch2(w); } };
+    draw();
+    new ResizeObserver(draw).observe(el);
+  }
+
+  if (document.getElementById("chapters")) page().catch((err) => { $("chapters").textContent = T.loadFail; console.error(err); });
+  return { ch2Block };
+})();

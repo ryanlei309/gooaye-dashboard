@@ -68,32 +68,62 @@ const Cycle = (() => {
   // 每個點的文字放哪裡：試很多個角度和長度，挑分數最低、而且不壓到任何東西的；排不下就回頭換前一個（深度優先，有上限）
   function layout(pts, curve, obstacles) {
     const segs = curve.slice(1).map((q, i) => [curve[i], q]);
-    const cands = pts.map((pt) => {
+    // 只畫圓點的低點（2026-11-27 使用者選 B）：日期直接寫在圓點旁邊，不拉引線。候選位置是下面、左下、右下、上面、右邊、左邊，
+    // 和有文字的點一起排（一起找所有點都不重疊的組合）；圓點本身（可以點的範圍）也不能被別的文字、引線壓到
+    const dotCands = (pt) => {
+      const { r, w, h } = pt, sq = { x: pt.x - r, y: pt.y - r, w: 2 * r, h: 2 * r }, out = [];
+      const spots = [[-w / 2, r + 1], [-w + 6, r - 2], [-6, r - 2], [-w / 2, -r - h - 1], [r + 1, -h / 2], [-r - w - 1, -h / 2],
+        [-w - r + 2, r - 4], [r - 2, r - 4], [-w - r + 2, -r - h + 4], [r - 2, -r - h + 4],  // 斜角
+        [-w / 2, r + 12], [-w / 2, -r - h - 12], [r + 12, -h / 2], [-r - w - 12, -h / 2]];  // 稍微遠一點
+      spots.forEach(([dx, dy], k) => {
+        const box = { x: pt.x + dx, y: pt.y + dy, w, h };
+        if (box.x < 4 || box.x + w > W - 4 || box.y < 4 || box.y + h > AXIS_Y - 16) return;
+        if (curve.some(([cx, cy]) => cx > box.x - 3 && cx < box.x + w + 3 && cy > box.y - 3 && cy < box.y + h + 3)) return;
+        if (obstacles.some((o) => boxHit(box, o, 4) || boxHit(sq, o, 2))) return;
+        if (pts.some((o) => o !== pt && segBox([o.x - (o.r || 8), o.y - (o.r || 8)], [o.x + (o.r || 8), o.y + (o.r || 8)], box))) return;
+        out.push({ deg: null, e: [pt.x, pt.y], s0: [pt.x, pt.y], box, sq, score: k * 10 });
+      });
+      return out;
+    };
+    // 有引線的位置：每個角度、每個長度試一次。只畫圓點的低點在旁邊都放不下時，也可以用短引線（100 以內）把日期拉開
+    const leadCands = (pt, maxLen) => {
       const out = [];
       for (let deg = -165; deg <= 165; deg += 7.5) {
         if (Math.abs(deg) < 15 || Math.abs(deg) > 165) continue;  // 不要水平
-        for (let len = 38; len <= 360; len += 14) {
+        for (let len = 38; len <= maxLen; len += 14) {
           const a = (deg * Math.PI) / 180, dx = Math.cos(a), dy = Math.sin(a);
           const e = [pt.x + dx * len, pt.y + dy * len];
           const bx = dx < -0.34 ? e[0] - pt.w + 3 : dx > 0.34 ? e[0] - 3 : e[0] - pt.w / 2;
           const box = { x: bx, y: dy < 0 ? e[1] - pt.h - 2 : e[1] + 2, w: pt.w, h: pt.h };
           if (box.x < 4 || box.x + box.w > W - 4 || box.y < 4 || box.y + box.h > AXIS_Y - 16) continue;
-          const s0 = [pt.x + dx * 7, pt.y + dy * 7];  // 引線從圓圈外面開始
+          const s0 = [pt.x + dx * (pt.p.dot ? 12 : 7), pt.y + dy * (pt.p.dot ? 12 : 7)];  // 引線從圓圈外面開始
           if (obstacles.some((o) => boxHit(box, o, 4) || segBox(s0, e, o))) continue;
           if (curve.some(([cx, cy]) => cx > box.x - 5 && cx < box.x + box.w + 5 && cy > box.y - 5 && cy < box.y + box.h + 5)) continue;
           if (segs.some(([c1, c2]) => segHit(s0, e, c1, c2))) continue;
-          if (pts.some((o) => o !== pt && (Math.hypot(o.x - e[0], o.y - e[1]) < 9 || segBox([o.x - 8, o.y - 8], [o.x + 8, o.y + 8], box)))) continue;
+          if (pts.some((o) => o !== pt && (Math.hypot(o.x - e[0], o.y - e[1]) < (o.r || 8) + 1 ||
+              segBox([o.x - (o.r || 8), o.y - (o.r || 8)], [o.x + (o.r || 8), o.y + (o.r || 8)], box)))) continue;
           const wrongSide = (pt.up && dy > 0) || (!pt.up && dy < 0) ? 70 : 0;
           const steep = Math.abs(Math.abs(deg) - 90) < 12 ? 30 : 0;  // 斜的：不要垂直
           out.push({ deg, e, s0, box, score: len + wrongSide + steep });
         }
       }
       return out.sort((a, b) => a.score - b.score).slice(0, 900);
+    };
+    const cands = pts.map((pt) => {
+      if (!pt.p.dot) return leadCands(pt, 360);
+      const sq = { x: pt.x - pt.r, y: pt.y - pt.r, w: 2 * pt.r, h: 2 * pt.r };
+      return [...dotCands(pt), ...leadCands(pt, 94).map((c) => ({ ...c, sq, score: c.score + 300 }))];
     });
     const chosen = [];
     let steps = 0;
-    const ok = (c) => chosen.every((o) => !boxHit(c.box, o.box, 6) && !segBox(c.s0, c.e, o.box) && !segBox(o.s0, o.e, c.box) && !segHit(c.s0, c.e, o.s0, o.e));
-    const order = pts.map((_, i) => i).sort((a, b) => cands[a].length - cands[b].length);  // 選擇少的先排
+    const lead = (c) => c.deg !== null;  // 只畫圓點的低點沒有引線
+    const ok = (c) => chosen.every((o) => !boxHit(c.box, o.box, 6) &&
+      !(lead(c) && (segBox(c.s0, c.e, o.box) || (o.sq && segBox(c.s0, c.e, o.sq)))) &&
+      !(lead(o) && (segBox(o.s0, o.e, c.box) || (c.sq && segBox(o.s0, o.e, c.sq)))) &&
+      !(lead(c) && lead(o) && segHit(c.s0, c.e, o.s0, o.e)) && !(c.sq && boxHit(c.sq, o.box, 2)) && !(o.sq && boxHit(o.sq, c.box, 2)));
+    // 擠在一起的點先排（離最近的點不到 60 的，例如 2020-08-10 和 2020-09-23 只差約 20），其餘照選擇少的先排
+    const crowd = (i) => Math.min(...pts.map((o, j) => (j === i ? 1e9 : Math.hypot(o.x - pts[i].x, o.y - pts[i].y)))) < 60 ? 0 : 1;
+    const order = pts.map((_, i) => i).sort((a, b) => crowd(a) - crowd(b) || cands[a].length - cands[b].length);
     function dfs(k) {
       if (k === order.length) return true;
       const i = order[k];
@@ -108,7 +138,7 @@ const Cycle = (() => {
       chosen.length = k;
       return false;
     }
-    const near = (c) => (chosen.some((o) => o && Math.abs(o.deg - c.deg) < 9) ? 45 : 0);
+    const near = (c) => (c.deg !== null && chosen.some((o) => o && o.deg !== null && Math.abs(o.deg - c.deg) < 9) ? 45 : 0);
     const found = dfs(0);
     info = { counts: cands.map((c) => c.length), steps, found };  // 給瀏覽器檢查看：每個點有幾個位置可以選、試了幾次
     if (!found) return null;
@@ -129,7 +159,7 @@ const Cycle = (() => {
     dense.push(curve[curve.length - 1]);
     // 用標記建 SVG（瀏覽器自己給 SVG 的命名空間），程式裡不放任何網址
     const wrap = document.createElement("div");
-    wrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="egg-svg" role="group" aria-label="${esc(T.cycle.label.replace("&amp;", "&"))}"></svg>`;
+    wrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="egg-svg" role="group" aria-label="${esc(T.cycle.label.replace(/&amp;/g, "&"))}"></svg>`;
     const svg = wrap.firstChild;
     let years = "";
     for (let y = new Date(t0).getUTCFullYear() + 1; Date.parse(`${y}-01-01`) <= t1; y++) {
@@ -146,7 +176,8 @@ const Cycle = (() => {
     return { svg, curve: dense, X, Y, joke };
   }
 
-  function draw(box, interactive) {
+  // hitR：只畫圓點的低點，可以點的範圍（座標單位）。畫面上至少 22 像素：圖縮小時放大（2026-11-27 使用者定）
+  function draw(box, interactive, hitR = 12) {
     const { svg, curve, X, Y, joke } = svgFor(interactive);
     box.innerHTML = "";
     box.appendChild(svg);
@@ -160,7 +191,7 @@ const Cycle = (() => {
     // 每個點：日期一行（小字），摘要照逗號換行
     const labels = (max) => data.points.map((p, i) => {
       const x = X(Date.parse(p.date)), y = Y(p.c);
-      const ls = p.s ? linesOf(p, max) : [];
+      const ls = p.s && !p.dot ? linesOf(p, max) : [];  // 只畫圓點的低點：只寫日期，摘要點了或滑過才看
       const zhOnly = LANG === "en" && p.s && !p.s_en;
       svg.insertAdjacentHTML("beforeend", `<g class="egg-lab"><text class="egg-date" x="0" y="${DFS}">${esc(T.cycle.date(p.date) + (p.first ? `・${T.cycle.first}` : ""))}</text>` +
         ls.map((l, k) => `<text class="egg-text" x="0" y="${DLH + 4 + FS + k * LH}"${zhOnly ? ' lang="zh-Hant"' : ""}>${esc(l)}</text>`).join("") + "</g>");
@@ -169,7 +200,8 @@ const Cycle = (() => {
       // 附近的高點寫在上面、其他寫在下面（前後約一個半月的月底收盤都不比它高＝高點）；只是偏好，排不下會換邊
       const near = data.series.filter((s) => Math.abs(Date.parse(s.m + "-15") - Date.parse(p.date)) < 50 * 864e5).map((s) => s.c);
       const up = !near.length || p.c >= Math.max(...near) * 0.985;
-      return { p, i, x, y, g, w: Math.max(b.width, 10) + 6, h: b.height + 4, up };
+      // r：排版時要避開的圓點範圍＝看得到的外圈（半徑 9）；可以點的透明大圓（hitR）可以和引線重疊，不影響看
+      return { p, i, x, y, g, w: Math.max(b.width, 10) + 6, h: b.height + 4, up, r: p.dot ? 10 : 8 };
     });
     let pts, res = null;
     for (const max of WRAPS) {
@@ -188,12 +220,25 @@ const Cycle = (() => {
         t.setAttribute("text-anchor", "end"); t.setAttribute("x", pt.w - 6); });
       else if (c && Math.abs(Math.cos((c.deg * Math.PI) / 180)) <= 0.34) pt.g.querySelectorAll("text").forEach((t) => {
         t.setAttribute("text-anchor", "middle"); t.setAttribute("x", (pt.w - 6) / 2); });
-      if (c) {
+      if (c && c.deg !== null) {  // 只畫圓點的低點沒有引線
         const mx = (c.s0[0] + c.e[0]) / 2 + (k % 2 ? 4 : -4), my = (c.s0[1] + c.e[1]) / 2 + (k % 2 ? -3 : 3);
         pt.g.insertAdjacentHTML("beforebegin", `<path class="egg-lead" data-i="${k}" d="M${c.s0[0].toFixed(1)},${c.s0[1].toFixed(1)} ` +
           `Q${mx.toFixed(1)},${my.toFixed(1)} ${c.e[0].toFixed(1)},${c.e[1].toFixed(1)}"/>`);
       }
-      svg.insertAdjacentHTML("beforeend", `<circle class="egg-dot" cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="5"/>`);
+      if (pt.p.dot && pt.p.s) {
+        // 只畫圓點的低點：實心圓點加一圈淡淡的外圈，看得出可以點；透明的大圓是可以點的範圍（畫面上至少 22 像素）
+        svg.insertAdjacentHTML("beforeend", `<g class="egg-pt" data-i="${k}"><circle class="egg-pt-hit" cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="${hitR.toFixed(1)}"/>` +
+          `<circle class="egg-pt-ring" cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="9"/>` +
+          `<circle class="egg-pt-dot" cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="5.5"/></g>`);
+        if (interactive) {
+          const d = svg.lastElementChild;
+          d.setAttribute("tabindex", "0");
+          d.setAttribute("role", "button");
+          d.setAttribute("aria-label", `${T.cycle.date(pt.p.date)}：${textOf(pt.p)}`);
+        }
+      } else {
+        svg.insertAdjacentHTML("beforeend", `<circle class="egg-dot" cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="5"/>`);
+      }
       // 整個文字框都點得到（行和行之間的空白也算）：透明的底
       pt.g.insertAdjacentHTML("afterbegin", `<rect class="egg-hit" x="-3" y="-2" width="${pt.w.toFixed(1)}" height="${pt.h.toFixed(1)}"/>`);
       pt.g.dataset.i = k;
@@ -205,16 +250,37 @@ const Cycle = (() => {
       }
     });
     if (interactive) {
-      svg.addEventListener("click", (e) => { const g = e.target.closest(".egg-lab[role=button]"); if (g) openPop(data.points[g.dataset.i], g); });
+      const hit = (e) => e.target.closest(".egg-lab[role=button], .egg-pt[role=button]");
+      svg.addEventListener("click", (e) => { const g = hit(e); if (g) { hideTip(); openPop(data.points[g.dataset.i], g); } });
       svg.addEventListener("keydown", (e) => {
-        const g = e.target.closest(".egg-lab[role=button]");
+        const g = hit(e);
         if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openPop(data.points[g.dataset.i], g); }
       });
+      // 滑鼠停在只畫圓點的低點（或它的日期）上：小框寫那一週孟恭說的話（摘要），點下去才是完整的彈窗（原話、集數）
+      svg.addEventListener("mouseover", (e) => {
+        const g = hit(e), p = g && data.points[g.dataset.i];
+        if (p && p.dot) showTip(box, g, p); else hideTip();
+      });
+      svg.addEventListener("mouseleave", hideTip);
     }
     return svg;
   }
 
-  // ── 原話（彈窗）、放大檢視 ──────────────────────────────────────
+  // ── 滑過的小框、原話（彈窗）、放大檢視 ──────────────────────────────
+  let tip = null;
+  function showTip(box, g, p) {
+    if (!tip) { tip = document.createElement("div"); tip.className = "egg-tip"; tip.setAttribute("aria-hidden", "true"); }
+    if (tip.parentNode !== box) box.appendChild(tip);
+    tip.innerHTML = `<span class="egg-tip-d">${esc(T.cycle.date(p.date))}</span>` +
+      `<span${LANG === "en" && !p.s_en ? ' lang="zh-Hant"' : ""}>${esc(textOf(p))}</span><span class="egg-tip-more">${T.cycle.tipMore}</span>`;
+    const b = box.getBoundingClientRect(), r = g.getBoundingClientRect();
+    tip.hidden = false;
+    const left = Math.min(Math.max(r.left + r.width / 2 - b.left - tip.offsetWidth / 2, 0), b.width - tip.offsetWidth);
+    const top = r.top - b.top - tip.offsetHeight - 8;
+    tip.style.left = `${left}px`;
+    tip.style.top = `${top < 0 ? r.bottom - b.top + 8 : top}px`;
+  }
+  function hideTip() { if (tip) tip.hidden = true; }
   function dialog(cls) {
     const d = document.createElement("dialog");
     d.className = cls;
@@ -251,7 +317,7 @@ const Cycle = (() => {
     const body = zoom.querySelector(".dialog-body");
     body.innerHTML = '<div class="egg-zoom-box"></div>';
     zoom.showModal();
-    draw(body.firstChild, true);
+    draw(body.firstChild, true, 12);  // 放大檢視是 1:1，半徑 12＝24 像素
     body.scrollLeft = 0;
   }
 
@@ -262,7 +328,7 @@ const Cycle = (() => {
     } catch { box.textContent = T.cycle.fail; return; }
     const phone = () => box.clientWidth < PHONE;
     const redraw = () => {
-      draw(box, !phone());
+      draw(box, !phone(), Math.max(12, (11.5 * W) / box.clientWidth));
       box.classList.toggle("egg-small", phone());
       $("egg-hint").hidden = !phone();
       box.setAttribute("tabindex", phone() ? "0" : "-1");
@@ -274,7 +340,7 @@ const Cycle = (() => {
     new ResizeObserver(() => { if (box.clientWidth && box.clientWidth !== w) { w = box.clientWidth; redraw(); } }).observe(box);
     box.addEventListener("click", () => { if (phone()) openZoom(box); });
     box.addEventListener("keydown", (e) => { if (phone() && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openZoom(box); } });
-    $("egg-note").textContent = T.cycle.note.replace("&amp;", "&") +
+    $("egg-note").textContent = T.cycle.note.replace(/&amp;/g, "&") +
       (LANG === "en" && data.points.some((p) => p.s && !p.s_en) ? T.cycle.zh : "");
   }
 
