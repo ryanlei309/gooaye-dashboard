@@ -473,7 +473,8 @@ a.link-btn { display: inline-flex; align-items: center; color: var(--ink); }
 .chap-controls { position: relative; flex: none; display: flex; align-items: center; gap: 4px; font-family: var(--serif); }
 .chap-controls .lang-short { display: none; }
 .chap-controls .menu-btn { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: 0;
-                           background: transparent; color: var(--ink); padding: 0; border-radius: 4px; }
+                           background: transparent; color: var(--ink); padding: 0; border-radius: 4px;
+                           margin-right: 0; }  /* 不用頁首 ☰ 的 -8px：章節列右邊只留 4px，手機上會凸出 4px、整頁可以橫向捲動（2026-11-27 修） */
 .chap-controls .menu-btn:hover, .chap-controls .menu-btn[aria-expanded="true"] { background: var(--hover); }
 .chap-controls .menu-items { display: none; }
 .chap-controls .menu-items.open { display: flex; flex-direction: column; align-items: stretch; position: absolute; top: 100%; right: 0; z-index: 50;
@@ -589,6 +590,24 @@ a.link-btn { display: inline-flex; align-items: center; color: var(--ink); }
 @media (max-width: 1023px), (max-height: 599px) {
   .next-hint { padding: 10px 16px 12px; }
 }
+/* 心法百科、生活建議（2026-11-27）：一條一張卡片，點開看說明和三句原話；小圖是每年在幾集裡說過 */
+.bk-groups { flex-wrap: wrap; margin: 14px 0 6px -14px; }
+.bk-count { color: var(--muted); font-weight: 400; font-size: 0.8rem; }
+.bk-list { list-style: none; margin: 8px 0 0; padding: 0; border-top: 1px solid var(--rule); }
+.bk { border-bottom: 1px solid var(--rule); }
+.bk summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; padding: 12px 4px;
+              cursor: pointer; list-style: none; min-height: 44px; }
+.bk summary::-webkit-details-marker { display: none; }
+.bk summary::before { content: "＋" / ""; flex: none; width: 1.2em; color: var(--muted); }
+.bk details[open] summary::before { content: "－" / ""; }
+.bk-name { flex: 1 1 14em; font-family: var(--serif); font-size: 1.05rem; font-weight: 700; }
+.bk-meta { display: inline-flex; align-items: center; gap: 12px; color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
+.bk-group { font-size: 0.75rem; }
+.bk-spark rect { fill: #6b6b6b; }
+.bk-spark line { stroke: var(--rule); }
+.bk-body { padding: 0 4px 14px calc(1.2em + 20px); }
+.bk-desc { margin: 0 0 6px; font-size: 0.95rem; line-height: 1.6; }
+.bk .says .say:last-child { border-bottom: 0; }
 @media (max-width: 600px), (max-height: 500px) {
   /* 手機：章節列一行，放不下就在自己的那一行左右滑（整頁不會橫向捲動）；右邊只留「EN／中」和 ☰ */
   .chapbar { padding: 2px 4px 2px 10px; gap: 0 6px; }
@@ -606,4 +625,9 @@ a.link-btn { display: inline-flex; align-items: center; color: var(--ink); }
   .ch-sub { font-size: 0.9rem; }
   .ch-body { padding: 14px 12px 26px; }
   .says-fig { padding: 8px; }
+  .bk summary { padding: 10px 0; gap: 4px 10px; }
+  .bk-name { font-size: 0.98rem; flex-basis: calc(100% - 2em); }
+  .bk-meta { margin-left: calc(1.2em + 10px); gap: 2px 10px; font-size: 0.8rem; flex-wrap: wrap; white-space: normal; }  /* 英文分組名稱長，放不下就換行 */
+  .bk-meta > * { white-space: nowrap; }
+  .bk-body { padding: 0 0 12px; }
 }

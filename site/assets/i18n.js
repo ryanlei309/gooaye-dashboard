@@ -123,6 +123,21 @@ const I18N = {
       quotesTitle: "孟恭說過的幾句話",
       ch1Try: "換成其他股票看看 ↑",
     },
+    // 心法百科、生活建議（2026-11-27）：次數寫「約在 N 集裡說過」；自己寫的字不用「建議」「推薦」
+    book: {
+      big: (n) => `<span class="pair"><span><strong>${n}</strong> 條投資原則</span></span>`,
+      sub: (eps, n) => `從 ${eps} 集裡、孟恭說過的 ${n} 句心法歸納出來`,
+      note: (y0, y1) => `依「約在幾集裡說過」由多到少：同一集說很多次只算一集；次數來自 AI 抽取和分群，有誤差。歸類經人工抽查 20 條，19 條正確。` +
+        `點一條看一句話說明和孟恭說過的三句話。小圖是每年在幾集裡說過（${y0}–${y1}，${y1} 年還沒過完）。`,
+      eps: (n) => `約在 ${n} 集裡說過`,
+      groups: { op: "操作原則", risk: "資金與風險管理", market: "看市場與選股", review: "覆盤與修正" },
+      allGroups: "全部", groupLabel: "原則的分組",
+      showAll: (n) => `顯示全部 ${n} 條`, showTop: (n) => `只顯示前 ${n} 條`,
+      sparkLabel: (ys) => "每年在幾集裡說過：" + ys.map(([y, v]) => `${y} 年 ${v} 集`).join("、"),
+      lifeBig: (n) => `<span class="pair"><span>孟恭反覆說的 <strong>${n}</strong> 件事</span></span>`,
+      lifeSub: "和投資心法一起整理，分出投資以外的話題",
+      lifeNote: "依「約在幾集裡說過」由多到少，同一集說很多次只算一集，次數有誤差。點一條看一句話說明和孟恭說過的三句話。這裡只呈現孟恭說過什麼，不是要照著做。",
+    },
   },
   en: {
     headline: (pct, n) => `<span class="num">${pct}</span><span class="label">beat the <span class="nowrap">S&amp;P 500</span> (${n} stocks, <span class="nowrap">held 12 months)</span></span>`,
@@ -236,6 +251,21 @@ const I18N = {
       exCaption: "The line is the adjusted share price (US$). Bars below go up for bullish calls and down for bearish ones; the number on the left is the most this stock had in one period.",
       quotesTitle: "A few things MK said",
       ch1Try: "Try another stock ↑",
+    },
+    book: {
+      big: (n) => `<span class="pair"><span><strong>${n}</strong> investing principles</span></span>`,
+      sub: (eps, n) => `distilled from ${n} things MK said in ${eps} episodes`,
+      note: (y0, y1) => `Sorted by roughly how many episodes each came up in; saying it several times in one episode counts once. ` +
+        `The counts come from AI extraction and grouping, so they are approximate. A manual check of 20 groupings found 19 correct. ` +
+        `Click one for a one-sentence explanation and three things MK said. The small chart shows episodes per year (${y0}–${y1}; ${y1} is not over yet).`,
+      eps: (n) => `in about ${n} episodes`,
+      groups: { op: "Trading rules", risk: "Money and risk", market: "Reading markets and stocks", review: "Reviewing mistakes" },
+      allGroups: "All", groupLabel: "Groups of principles",
+      showAll: (n) => `Show all ${n}`, showTop: (n) => `Show only the top ${n}`,
+      sparkLabel: (ys) => "Episodes per year: " + ys.map(([y, v]) => `${y}: ${v}`).join(", "),
+      lifeBig: (n) => `<span class="pair"><span><strong>${n}</strong> things MK keeps saying</span></span>`,
+      lifeSub: "Sorted out from the same set of principles: the topics beyond investing",
+      lifeNote: "Sorted by roughly how many episodes each came up in; several times in one episode counts once, and the counts are approximate. Click one for a one-sentence explanation and three things MK said. This shows only what MK said; it is not something to follow.",
     },
   },
 };

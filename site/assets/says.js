@@ -343,5 +343,5 @@ const Says = (() => {
 
   function init(summary) { SUMMARY = summary; initPop(); initChapters(summary); }
 
-  return { init, index, stock, listHtml, shape, hidePop, buckets, bucketStart, maxOf, pickUnit, barsSvg, hitAt, label, tipText, BARS_TOTAL };
+  return { init, lazy, how, index, stock, listHtml, shape, hidePop, buckets, bucketStart, maxOf, pickUnit, barsSvg, hitAt, label, tipText, BARS_TOTAL };
 })();

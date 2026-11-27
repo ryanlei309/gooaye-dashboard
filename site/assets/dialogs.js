@@ -168,6 +168,16 @@ const Dialogs = (() => {
         <li>This shows only what MK said. It does not show any trades, and it is not something to follow.</li>
       </ul>
 
+      <h3 id="m-book">How “Principles” and “Life lessons” were compiled</h3>
+      <ul>
+        <li>From the same AI extraction, the items about investing in general (not about the market, a sector or a stock) were collected: 9,135 sentences.</li>
+        <li>A language model running on this computer grouped sentences with similar meaning; an AI (Claude Haiku) marked each sentence as an investing principle, life lesson or noise (left out); another AI (Claude Sonnet) merged the groups into principles and wrote each name and one-sentence explanation. A program checks that any number in an explanation appears in one of MK’s quotes for that principle.</li>
+        <li>“In about N episodes”: the number of episodes with at least one sentence in that principle; several times in one episode counts once. It depends on the AI extraction (about 90% correct from 2024 on, about 80% for 2020–2023) and the grouping, so it is approximate.</li>
+        <li>A manual check of 20 sentences and the principle each was placed under found 19 correct; the names and explanations of the top 20 were also read by a person.</li>
+        <li>The three quotes are the sentences closest to the center of the principle, from different periods where possible, and only from sentences whose location in the transcript was confirmed (up to 80 characters, in Chinese). The names, explanations and summaries are written by the AI and translated by the AI.</li>
+        <li>This shows only what MK said; it is not something to follow.</li>
+      </ul>
+
       <h3>What may make this look better than reality</h3>
       <ul>
         <li>Excluded stocks (${excluded.length}): ${excluded.map((x) => F.esc(x.ticker)).join(", ")} (no daily prices from two free sources, or not buyable when mentioned).</li>
@@ -231,6 +241,16 @@ const Dialogs = (() => {
         <li>每一條的一句話摘要都是 AI 整理的，英文是 AI 翻譯的（列表裡不再逐條標示）。原話由程式從逐字稿擷取，最多 80 字，維持中文；AI 指不出確切位置的不顯示原話。</li>
         <li>走勢圖下方的柱狀圖：和股價圖共用時間軸，每個時間格一根柱子，看多往上（橘）、看空往下（藍）；觀望不畫柱子，滑過或點的時候會列出來。時間格：範圍一年以內用週、超過用月，柱子細到不到 3 像素時用季。柱子高度以這檔股票單一時間格的最多次數為刻度。</li>
         <li>這裡只呈現孟恭說過什麼，不代表買了或賣了，也不是要照著做。</li>
+      </ul>
+
+      <h3 id="m-book">「心法百科」「生活建議」怎麼整理的</h3>
+      <ul>
+        <li>從同一批 AI 抽取的結果裡，取出對象是「通用」的心法（不是針對大盤、產業或個股的判斷），共 9,135 句。</li>
+        <li>電腦裡的語意模型把意思相近的句子分成小群；AI（Claude Haiku）判斷每一句是投資心法、生活建議或雜訊（不放）；另一個 AI（Claude Sonnet）把小群合併成原則，寫名稱和一句話說明。說明裡的數字，程式檢查過都出現在那條原則的原話裡。</li>
+        <li>「約在 N 集裡說過」：有幾集至少有一句歸到這條；同一集說很多次只算一集。次數取決於 AI 抽取（2024 年以後約九成正確、2020–2023 年約八成）和分群，所以寫「約」。</li>
+        <li>人工抽查 20 句和它被歸到的原則，19 句正確；說最多的前 20 條原則，名稱和說明也經人工看過。</li>
+        <li>三句原話：離那條原則的中心最近、盡量不同時期，而且只從原話位置有對上的句子挑（最多 80 字、中文原文）。名稱、說明、一句話摘要是 AI 寫的，英文是 AI 翻譯的。</li>
+        <li>這裡只呈現孟恭說過什麼，不是要照著做。</li>
       </ul>
 
       <h3>哪裡可能偏樂觀</h3>

@@ -231,6 +231,7 @@
   // 點了柱狀圖的一格：明細切到「他怎麼說」，只列那一格的條目
   Chart.onPick((f) => { if (!state.focus) return; tab.filter = f; tab.shown = 30; tab.name = "says"; detail(); });
   Says.init(summary);  // 第一章、數據觀察（滑到附近才載入、才畫）、章節列
+  Book.init();  // 心法百科、生活建議（滑到附近才載入）
   // 搜尋選了一檔（第十八版）：加進走勢圖、顯示明細；被年份篩掉的就切回「全部」；泡泡模式把時間捲到那一檔並亮起來，表格捲到那一列
   Search.init({
     reveal: (t) => {
