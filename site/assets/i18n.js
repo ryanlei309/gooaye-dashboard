@@ -60,7 +60,7 @@ const I18N = {
     ranges: ["各自起算", "首次提及", "1 週", "4 週", "12 週", "半年", "1 年", "3 年", "5 年", "全部"],
     // 「各自起算」（第二十一版）：橫軸是距離首次提及的交易日，縱軸是和 S&P 500 同期比的報酬差
     each: { ticks: ["提到前 1 個月", "提到（第 0 天）", "3 個月", "半年", "9 個月", "1 年"], y: "和 S&P 500 同期比，多漲或少漲",
-            spy: "S&P 500 同期", all: "所有被提到的股票（排在中間的那一檔）", band: (n) => `中間 50% 的範圍（${n} 檔）`,
+            spy: "S&P 500 同期", all: "所有被提到的股票的中位數（一半股票比它好、一半比它差）", band: (n) => `四分位距（中間一半股票的範圍，${n} 檔）`,
             day: (n) => (n === 0 ? "提到（第 0 天）" : `第 ${n < 0 ? "−" + -n : n} 天`), tail: (t, n) => `${t}（第 ${n} 天）`,
             vs: "和 S&amp;P 500 比", date: "日期", own: "個股報酬", note: "股價為調整後股價（含分割、配息調整）。第 0 天是進場日收盤相對當天開盤的報酬，所以不一定是 0%。" },
     bubbleLabel: (t, d, x, early) => `${t}，${d} 首次提及${early ? "（早期提及）" : ""}，至今贏輸 S&P 500 ${x}`,
@@ -125,7 +125,7 @@ const I18N = {
       // 看多＋觀望＋看空＋沒有明確方向＝總數（2026-11-27 使用者定，測試檢查）
       ch1Sub: (n, k, none) => `孟恭對網站上 ${k} 檔股票說過的 ${n} 次看法（另有 ${none} 次沒有明確方向）`,
       ch1Note: (all, n) => `孟恭一共對個股說過 ${all} 次，其中代號能確認、而且網站上有股價的是 ${n} 次；台股會在之後加入。` +
-        `方向經人工抽查 20 條，全部正確。2020–2023 年的條目標「早期」：AI 抽取的正確率在 2024 年後約九成、2020–2023 年約八成；閒聊段落沒有收錄。`,
+        `方向經人工抽查 20 條，全部正確；看空另外抽查 20 條，19 條正確。2020–2023 年的條目標「早期」：AI 抽取的正確率在 2024 年後約九成、2020–2023 年約八成；閒聊段落沒有收錄。`,
       ch1Example: (t, n) => `以談最多的 ${t} 為例：${n} 條看法`,  // 「條看法」：和明細的「之後共有 N 集又提到」（集數）分開
       exChartLabel: (t) => `${t} 的調整後股價，下方是孟恭談到這檔的時間`,
       // 第一章的列表（2026-11-27）：「節目片段」最多 2 條，其他用「看全部」彈窗；點柱子的提示寫在標題裡
@@ -217,7 +217,7 @@ const I18N = {
     ranges: ["Since each mention", "Since mention", "1W", "4W", "12W", "6M", "1Y", "3Y", "5Y", "All"],
     each: { ticks: ["1 month before", "Mention (day 0)", "3 months", "6 months", "9 months", "1 year"],
             y: "Ahead of or behind the S&P 500 over the same period", spy: "S&P 500 (same period)",
-            all: "All mentioned stocks (the one in the middle)", band: (n) => `Middle 50% (${n} stocks)`,
+            all: "Median of all mentioned stocks (half did better, half did worse)", band: (n) => `Interquartile range (middle half of ${n} stocks)`,
             day: (n) => (n === 0 ? "Mention (day 0)" : `Day ${n < 0 ? "−" + -n : n}`), tail: (t, n) => `${t} (day ${n})`,
             vs: "vs S&amp;P 500", date: "Date", own: "Stock return", note: "Adjusted prices (splits and dividends). Day 0 is the entry day’s close against that day’s open, so it isn’t necessarily 0%." },
     bubbleLabel: (t, d, x, early) => `${t}, first mentioned ${d}${early ? " (early mention)" : ""}, vs S&P 500 to date ${x}`,
@@ -275,7 +275,7 @@ const I18N = {
         `<span class="pair">${down}<span>Bearish <strong>${bear}</strong> times</span></span>`,
       ch1Sub: (n, k, none) => `${n} calls on ${k} stocks on this site (${none} of them with no clear direction)`,
       ch1Note: (all, n) => `MK talked about individual stocks ${all} times; ${n} of those are about stocks whose ticker could be confirmed and that have prices on this site. Taiwan stocks will be added later. ` +
-        `A manual check of 20 directions found all of them correct. Items from 2020–2023 are marked “Early”: the AI extraction is about 90% accurate from 2024 on and about 80% for 2020–2023. Small-talk segments are not included.`,
+        `A manual check of 20 directions found all of them correct; a separate check of 20 bearish calls found 19 correct. Items from 2020–2023 are marked “Early”: the AI extraction is about 90% accurate from 2024 on and about 80% for 2020–2023. Small-talk segments are not included.`,
       ch1Example: (t, n) => `The most-discussed stock, ${t}: ${n} calls`,
       exChartLabel: (t) => `${t} adjusted share price, with when MK talked about it marked below`,
       quotesTitle: "Show clips (click a bar above to see that period)",

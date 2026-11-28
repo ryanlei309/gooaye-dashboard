@@ -11,6 +11,18 @@ const Insights = (() => {
   const EN_NUM = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
   // 交易日 → 大約幾個月（約 21 個交易日一個月，取到半個月）：50 天 → 兩個半月
   const halfMonths = (days) => Math.round((days / 21) * 2) / 2;
+  // 第 2 章結論句（2026-11-28 使用者定）：前半看提到前有沒有比大盤多漲（pre_median > 0），後半照 update.py 的 ch2_after：
+  // 最高點是正的而且一年後輸大盤 → 3 個月以內 brief、超過 more；最高點是正的但一年後沒輸 kept；最高點不是正的 fell／flat。
+  const MORAL = {
+    zh: { brief: (up) => `提到後短暫${up ? "續" : "多"}漲，之後慢慢落後`, more: (up) => `提到後還會再${up ? "" : "多"}漲一段，之後慢慢落後`,
+          kept: () => "提到後繼續多漲，一年後仍然贏大盤", fell: () => "提到後就沒有再多漲，之後慢慢落後",
+          flat: () => "提到後就沒有再多漲，但一年後也沒有落後大盤" },
+    en: { brief: () => "kept rising briefly, then slowly fell behind", more: () => "kept rising for a good while, then slowly fell behind",
+          kept: () => "kept rising and was still ahead of the market a year later", fell: () => "never got further ahead, then slowly fell behind",
+          flat: () => "never got further ahead, but wasn’t behind the market a year later" },
+  };
+  const moralZh = (c) => (MORAL.zh[c.after] ? `也就是說，${c.pre_median > 0 ? "常常是股票先漲了一段，孟恭才提到" : "提到前股票並沒有比大盤多漲"}；${MORAL.zh[c.after](c.pre_median > 0)}。` : "");
+  const moralEn = (c) => (MORAL.en[c.after] ? `In other words, ${c.pre_median > 0 ? "the stock often rose for a while before MK mentioned it" : "the stock hadn’t outrun the market before the mention"}; after the mention, it ${MORAL.en[c.after]()}.` : "");
   const TEXT = {
     zh: {
       n: (n) => `n = ${n} 檔`,
@@ -28,8 +40,8 @@ const Insights = (() => {
         text: (c, t, name) => [
           `我們把 ${c.n} 檔股票，各自從第一次被提到後買進、抱一年，和同一段時間買 S&amp;P 500 比。`,
           `結果 ${t.wins} 檔贏、${t.n - t.wins} 檔輸。`,
-          `把 ${c.n} 檔照成績排隊，排在中間的那一檔，一年下來${t.median < 0 ? "輸" : "贏"}大盤 ${abs(t.median)}。`,
-          { aside: "中位數：把所有股票照成績排隊，站在最中間的那一檔，比平均更能代表一般情況，因為不會被少數漲翻天的股票拉高。" },
+          `${c.n} 檔的中位數（一半股票比它好、一半比它差），一年下來${t.median < 0 ? "輸" : "贏"}大盤 ${abs(t.median)}。`,
+          { aside: "中位數比平均更能代表一般情況，因為不會被少數漲翻天的股票拉高。" },
           t.mean > t.median
             ? `但如果算平均，${t.mean > 0 ? (t.median < 0 ? "反而是贏" : "是贏") : "也是輸"} ${abs(t.mean)}，因為少數幾檔漲翻天：${name(c.best)} 一檔就贏了 ${abs(c.best.x, 0)}。`
             : `如果算平均，是${t.mean > 0 ? "贏" : "輸"} ${abs(t.mean)}。`,
@@ -41,24 +53,26 @@ const Insights = (() => {
       },
       ch2: {
         q: "孟恭提到之前，股價已經漲了嗎？",
-        note: (n, pre, post) => `主結論那組裡，第 −${pre} 天就有股價的 ${n} 檔。第 0 天是首次提及後的進場日；每一天的超額報酬＝（當天收盤 ÷ 進場日開盤 − 1）減去 S&amp;P 500 同樣算法，看第 −${pre} 到<span class="nowrap">第 +${post} 個交易日。</span>第 0 天是進場日收盤相對當天開盤的報酬，所以<span class="nowrap">不一定是 0%。</span>`,  // 2026-11-27 改無襯線字後，手機 390 寬最後一行只剩「易日。」：句尾不拆開
-        median: "中位數", mean: "平均數", band: "中間 50% 的股票", mention: "首次提及", day: (d) => `第 ${d} 天`,
+        note: (n, pre, post) => `主結論那組裡，第 −${pre} 天就有股價的 ${n} 檔。第 0 天是首次提及後的進場日；每一天的超額報酬＝（當天收盤 ÷ 進場日開盤 − 1）減去 S&amp;P 500 同樣算法，看第 −${pre} 到<span class="nowrap">第 +${post} 個交易日。</span>第 0 天是進場日收盤相對當天開盤的報酬，所以<span class="nowrap">不一定是 0%。</span>` +
+          `曲線是<strong>相對進場價</strong>：第 −${pre} 天的值是那天的價格比進場價低或高多少，不是提到前的漲幅；提到前的漲幅寫在下面，` +
+          `是節目發佈前最後一個收盤，和它往前第 ${pre} 個交易日的收盤<span class="nowrap">相比。</span>`,  // 2026-11-27 改無襯線字後，手機 390 寬最後一行只剩「易日。」：句尾不拆開
+        median: "中位數", mean: "平均數", band: "四分位距（中間一半股票的範圍）", mention: "首次提及", day: (d) => `第 ${d} 天`,
         before: "提到前", after: "提到後",
         yAxis: "和 S&amp;P 500 比，多漲或少漲（%），買進那天＝0%", xAxis: "距離提到的交易日（0＝買進那天）",
         months: (h) => (h === 0.5 ? "半個月" : Number.isInteger(h) ? `${ZH_NUM[h] ?? h} 個月`.replace(/^(\D+) /, "$1") : `${ZH_NUM[Math.floor(h)] ?? Math.floor(h)}個半月`),
-        // 2026-11-19 使用者給的文字；方向改變時改寫，「也就是說…」只在「先漲、短暫續漲、之後落後」時顯示（匯出時會提醒）
+        // 2026-11-28 使用者給的文字：四段、靠左、照這個位置分段，最後一句粗體；數字和「多漲／少漲」「贏／輸」跟著資料改。
+        // 「也就是說…」那句依數字選（2026-11-28 使用者定，見 moralZh）
         text: (c, m, T2) => {
-          const pre = `${Math.round(c.pre / 21)} 個月`, post = c.post >= 240 ? "1 年" : `${Math.round(c.post / 21)} 個月`;
-          const h = halfMonths(m.peakDay), when = h >= 0.5 ? `提到後約${T2.months(h)}` : `提到後第 ${m.peakDay} 個交易日`;
+          const k = Math.round(c.pre / 21), pre = `${k} 個月`, post = c.post >= 240 ? "1 年" : `${Math.round(c.post / 21)} 個月`;
+          const h = halfMonths(m.peakDay), when = h >= 0.5 ? `被提到後的${T2.months(h)}` : `被提到後第 ${m.peakDay} 個交易日`;
           return [
-            `這張圖看每一檔股票，從孟恭提到前 ${pre}，到提到後 ${post}，比大盤多漲或少漲多少。`,
-            "買進那天是 0%。",
-            `把 ${c.n} 檔排隊，看排在中間的那一檔：`,
-            `提到前 ${pre}，它已經比大盤${m.pre <= 0 ? "多" : "少"}漲了約 ${abs(m.pre)}；`,
-            m.peak > 0 ? `${when}，${m.pre <= 0 ? "再" : ""}多漲到 ${pct(m.peak, 0)}，是最高點；` : "提到後一直沒有比買進那天多漲；",
-            m.end < 0 ? `一年後，${m.peak > 0 ? "反而" : ""}輸大盤 ${abs(m.end, 0)}。` : `一年後，贏大盤 ${abs(m.end, 0)}。`,
-            c.story ? "也就是說，常常是股票先漲了一段，孟恭才提到；提到後短暫續漲，之後慢慢落後。" : "",
-            "這只能說明前後股價怎麼走，不代表是因為孟恭提到才漲或才跌。",
+            `這張圖看孟恭提到的每一檔股票，從提到前 ${pre}到提到後 ${post}，比大盤多漲或少漲多少。`,
+            `買進那天報酬率是 0%。粗線是 ${c.n} 檔的中位數（一半股票比它好、一半比它差）：` +
+              `被提到前的${ZH_NUM[k] ?? k}個月，已經比大盤${m.pre <= 0 ? "多" : "少"}漲了約 ${abs(m.pre)}；` +
+              (m.peak > 0 ? `${when}，${m.pre <= 0 ? "再" : ""}多漲到 ${pct(m.peak, 0)}，是報酬率的最高點；` : "被提到後一直沒有比買進那天多漲；"),
+            (m.end < 0 ? `一年後，報酬率${m.peak > 0 ? "反而" : ""}輸大盤 ${abs(m.end, 0)}。` : `一年後，報酬率贏大盤 ${abs(m.end, 0)}。`) +
+              moralZh(c),
+            { strong: "這只能說明前後股價怎麼走，不代表是因為孟恭提到才漲或才跌。" },
           ];
         },
       },
@@ -105,8 +119,8 @@ const Insights = (() => {
         text: (c, t, name) => [
           `We took the ${c.n} stocks, bought each one after its first mention, held it for a year, and compared that with buying the S&amp;P 500 over the same days.`,
           `${t.wins} beat the market and ${t.n - t.wins} lost.`,
-          `Line up the ${c.n} by result, and the stock in the middle (the median) ${t.median < 0 ? "trailed" : "beat"} the market by ${abs(t.median)} over the year.`,
-          { aside: "The median: line up all the stocks by result, and the one standing in the very middle shows the usual case better than the average does, because a few stocks that soared can’t pull it up." },
+          `The median of the ${c.n} stocks (half did better, half did worse) ${t.median < 0 ? "trailed" : "beat"} the market by ${abs(t.median)} over the year.`,
+          { aside: "The median shows the usual case better than the average does, because a few stocks that soared can’t pull it up." },
           t.mean > t.median
             ? `But the average ${t.mean > 0 ? "beat" : "still trailed"} the market by ${abs(t.mean)}, because a few stocks soared: ${name(c.best)} alone beat it by ${abs(c.best.x, 0)}.`
             : `The average ${t.mean > 0 ? "beat" : "trailed"} the market by ${abs(t.mean)}.`,
@@ -118,24 +132,25 @@ const Insights = (() => {
       },
       ch2: {
         q: "Had the price already moved before MK mentioned it?",
-        note: (n, pre, post) => `The ${n} stocks in the main result with a price on day −${pre}. Day 0 is the entry day after the first mention; each day’s excess return = (that day’s close ÷ the entry-day open − 1) minus the same for the S&amp;P 500, from trading day −${pre} to +${post}. Day 0 is the entry day’s close against that day’s open, so it isn’t necessarily 0%.`,
-        median: "Median", mean: "Mean", band: "Middle 50% of stocks", mention: "First mention", day: (d) => `Day ${d}`,
+        note: (n, pre, post) => `The ${n} stocks in the main result with a price on day −${pre}. Day 0 is the entry day after the first mention; each day’s excess return = (that day’s close ÷ the entry-day open − 1) minus the same for the S&amp;P 500, from trading day −${pre} to +${post}. Day 0 is the entry day’s close against that day’s open, so it isn’t necessarily 0%. ` +
+          `The curve is <strong>relative to the entry price</strong>: the day −${pre} value is how far that day’s price was below or above the entry price, not the rise before the mention; ` +
+          `the rise before the mention is in the text below: the last close before the episode aired against the close ${pre} trading days before that.`,
+        median: "Median", mean: "Mean", band: 'Interquartile range (middle <span class="nowrap">half of stocks)</span>', mention: "First mention", day: (d) => `Day ${d}`,  // band：320 寬時最後一行不只剩一個字
         before: "Before", after: "After",
         yAxis: "Rose more (+) or less (−) than the S&amp;P 500 (%), entry day = 0%", xAxis: "Trading days from the mention (0 = entry day)",
         months: (h) => (h === 0.5 ? "half a month" : Number.isInteger(h) ? `${EN_NUM[h] ?? h} month${h === 1 ? "" : "s"}`
           : `${EN_NUM[Math.floor(h)] ?? Math.floor(h)} and a half months`),
         text: (c, m, T2) => {
           const n = Math.round(c.pre / 21), pre = `${n} month${n === 1 ? "" : "s"}`, post = c.post >= 240 ? "1 year" : `${Math.round(c.post / 21)} months`;
-          const h = halfMonths(m.peakDay), when = h >= 0.5 ? `about ${T2.months(h)} after the mention` : `on trading day ${m.peakDay} after the mention`;
+          const h = halfMonths(m.peakDay), when = h >= 0.5 ? `${T2.months(h)} after the mention` : `on trading day ${m.peakDay} after the mention`;
           return [
-            `This chart follows each stock from ${pre} before MK mentioned it to ${post} after, and how much more or less it rose than the market.`,
-            "The entry day is 0%.",
-            `Line up the ${c.n} stocks and look at the one in the middle (the median):`,
-            `in the ${pre} before the mention, it had already ${m.pre <= 0 ? "outrun" : "lagged"} the market by about ${abs(m.pre)};`,
-            m.peak > 0 ? `${when}, it ${m.pre <= 0 ? "pulled further ahead" : "got ahead"} to ${pct(m.peak, 0)}, its high point;` : "after the mention it never got ahead of the entry day;",
-            m.end < 0 ? `a year later, it ${m.peak > 0 ? "instead " : ""}trailed the market by ${abs(m.end, 0)}.` : `a year later, it beat the market by ${abs(m.end, 0)}.`,
-            c.story ? "In other words, the stock often rose for a while before MK mentioned it, kept rising briefly afterward, then slowly fell behind." : "",
-            "This only shows how prices moved around the mention; it doesn’t mean they rose or fell because MK mentioned them.",
+            `This chart follows each stock MK mentioned, from ${pre} before the mention to ${post} after, and how much more or less it rose than the market.`,
+            `The entry day’s return is 0%. The thick line is the median of the ${c.n} stocks (half did better, half did worse): ` +
+              `in the ${pre} before the mention, they had already ${m.pre <= 0 ? "outrun" : "lagged"} the market by about ${abs(m.pre)}; ` +
+              (m.peak > 0 ? `${when}, they ${m.pre <= 0 ? "pulled further ahead" : "got ahead"} to ${pct(m.peak, 0)}, the return’s high point;` : "after the mention they never got ahead of the entry day;"),
+            (m.end < 0 ? `A year later, the return ${m.peak > 0 ? "instead " : ""}trailed the market by ${abs(m.end, 0)}. ` : `A year later, the return beat the market by ${abs(m.end, 0)}. `) +
+              moralEn(c),
+            { strong: "This only shows how prices moved around the mention; it doesn’t mean they rose or fell because MK mentioned them." },
           ];
         },
       },
@@ -189,7 +204,7 @@ const Insights = (() => {
         ["S&amp;P 500 同期報酬（%）", "SPY 用同一個買進日的開盤價、同一個出場日的收盤價，同樣算法。"],
         ["一年後比大盤多漲（%）", "個股一年報酬減 S&amp;P 500 同期報酬（也叫超額報酬），負的是少漲。可能小於 −100%。"],
         ["是否贏過大盤", "上一欄大於 0 是「是」，其他是「否」。網頁上的勝率＝「是」的檔數 ÷ 全部檔數。"],
-        ["提到前 60 個交易日比大盤多漲（%）", "買進日前 60 個交易日到買進日，個股比 S&amp;P 500 多漲多少（負的是少漲）。算法和第 2 章一樣：以買進價為基準，（1 − 第 −60 天收盤 ÷ 買進價）減去 S&amp;P 500 同樣算法，也就是第 2 章圖上第 −60 天那個數字的相反數。那一天還沒有股價（例如剛上市）的留空。"],
+        ["提到前 60 個交易日比大盤多漲（%）", "節目發佈前最後一個收盤（終點）往前第 60 個交易日的收盤（起點）到終點，個股比 S&amp;P 500 多漲多少（負的是少漲）：（終點收盤 ÷ 起點收盤 − 1）減去 S&amp;P 500 同樣算法。和第 2 章的曲線不同：曲線是相對進場價。起點那天還沒有股價（例如剛上市）的留空。（2026-11-27 改正：原本誤用進場價當分母）"],
         ["第幾個交易日首次漲到 +10%", "從買進日（第 0 天）起，收盤價第一次比買進價高 10% 是第幾個交易日；一年內沒碰到的留空。"],
         ["第幾個交易日首次漲到 +20%", "同上，門檻是高 20%。"],
         ["第幾個交易日首次漲到 +100%（翻倍）", "同上，門檻是高 100%（變 2 倍）。"],
@@ -216,7 +231,7 @@ const Insights = (() => {
         ["S&amp;P 500 return, same days (%)", "The same calculation for SPY, entry-day open to exit-day close."],
         ["1-year return above the market (%)", "Stock 1-year return minus the S&amp;P 500 return (the excess return); negative means it rose less. Can be below −100%."],
         ["Beat the market", "“yes” if the previous column is above 0, otherwise “no”. The page’s win rate = yes ÷ all rows."],
-        ["Rise above the market in the 60 trading days before the mention (%)", "How much more the stock rose than the S&amp;P 500 from 60 trading days before the entry day to the entry day (negative = rose less). Same as chapter 2: based on the entry price, (1 − close on day −60 ÷ entry price) minus the same for the S&amp;P 500, i.e. minus the chapter 2 chart’s day −60 value. Blank if there was no price yet (for example, a recent IPO)."],
+        ["Rise above the market in the 60 trading days before the mention (%)", "How much more the stock rose than the S&amp;P 500 from the close 60 trading days before (start) to the last close before the episode aired (end), negative = rose less: (end close ÷ start close − 1) minus the same for the S&amp;P 500. Different from the chapter 2 curve, which is relative to the entry price. Blank if there was no price at the start (for example, a recent IPO). (Corrected Nov 27, 2026: it previously divided by the entry price.)"],
         ["Trading day it first rose +10%", "Counting the entry day as day 0, the trading day on which the close first reached 10% above the entry price; blank if it never did within the year."],
         ["Trading day it first rose +20%", "Same, 20% above."],
         ["Trading day it first rose +100% (doubled)", "Same, 100% above (2×)."],
@@ -279,7 +294,7 @@ const Insights = (() => {
     return svg(w, h, body, TEXT.ch1.qf(share(c.tests.wins / c.tests.n)));
   }
 
-  // 第 2 章：中位數（主線）、平均數（細線）、中間 50%（淺色帶）；第 0 天畫直線
+  // 第 2 章：中位數（主線）、平均數（細線）、四分位距（淺色帶）；第 0 天畫直線
   function ch2(w) {
     const c = I.ch2, n = c.median.length, h = Math.round(Math.min(420, Math.max(300, w * 0.55))), m = { l: 52, r: 16, t: 26, b: 34 };
     const days = Array.from({ length: n }, (_, i) => i - c.pre);
@@ -351,10 +366,14 @@ const Insights = (() => {
 
   // 一句一行；{ aside } 是較小的補充說明；空字串（條件不成立）不顯示
   const lines = (xs) => xs.filter(Boolean).map((x) => (typeof x === "string" ? `<span class="ln">${x}</span>` : `<span class="ln aside">${x.aside}</span>`)).join("");
+  // 第 2 章（2026-11-28 使用者定）：分段、靠左，{ strong } 是粗體的一段；手機照自然換行
+  const paras = (xs) => `<div class="takeaway paras">${xs.filter(Boolean).map((x) => (typeof x === "string" ? `<p>${x}</p>` : `<p><strong>${x.strong}</strong></p>`)).join("")}</div>`;
   // 第 2 章的結論用的幾個數字（都從資料算，不寫死；最高點是哪一天由 update.py 算，和匯出時的提醒同一個判斷）
   const m2Of = () => {
+    // pre：提到前 60 個交易日的真正超額報酬取負號（2026-11-27 改定義：終點＝節目發佈前最後收盤、分母＝起點價；
+    // 文字沿用「m.pre <= 0 就是多漲」的寫法）。曲線本身是相對進場價，第 −60 天的值不是這個數字
     const c2 = I.ch2, at = (d) => c2.median[d + c2.pre];
-    return { pre: at(-c2.pre), peakDay: c2.peak_day, peak: at(c2.peak_day), end: at(c2.post) };
+    return { pre: c2.pre_median == null ? 0 : -c2.pre_median, peakDay: c2.peak_day, peak: at(c2.peak_day), end: at(c2.post) };
   };
   // 數據觀察頁：只有這一頁有 #chapters
   async function page() {
@@ -381,7 +400,7 @@ const Insights = (() => {
     const chapters = [
       { id: "ch1", q: TEXT.ch1.qf(share(I.ch1.tests.wins / I.ch1.tests.n)), n: I.ch1.n, note: TEXT.ch1.note(I.ch1.n), draw: ch1,
         text: lines(TEXT.ch1.text(I.ch1, I.ch1.tests, TEXT.name)), xAxis: TEXT.ch1.axis },
-      { id: "ch2", q: TEXT.ch2.q, n: c2.n, note: TEXT.ch2.note(c2.n, c2.pre, c2.post), draw: ch2, text: lines(TEXT.ch2.text(c2, m2, TEXT.ch2)),
+      { id: "ch2", q: TEXT.ch2.q, n: c2.n, note: TEXT.ch2.note(c2.n, c2.pre, c2.post), draw: ch2, html: paras(TEXT.ch2.text(c2, m2, TEXT.ch2)),
         yAxis: TEXT.ch2.yAxis, xAxis: TEXT.ch2.xAxis,
         legend: [["median", TEXT.ch2.median], ["mean", TEXT.ch2.mean], ["band", TEXT.ch2.band]] },
       { id: "ch3", q: TEXT.ch3.q, n: I.ch3.n, note: TEXT.ch3.note(I.ch3.n), draw: ch3, text: TEXT.ch3.text(I.ch3) },
@@ -392,7 +411,7 @@ const Insights = (() => {
         <figure>${c.yAxis ? `<p class="axis-title y">${c.yAxis}</p>` : ""}<div class="fig" data-ch="${i}"></div>${c.xAxis ? `<p class="axis-title x">${c.xAxis}</p>` : ""}
           <figcaption><span class="n">${TEXT.n(c.n)}</span>${c.legend ? c.legend.map(([k, v]) => `<span class="key key-${k}">${v}</span>`).join("") : ""}
             <span class="note">${F.tail(c.note)}</span></figcaption></figure>
-        <p class="takeaway">${c.text}</p></section>`).join("") +
+        ${c.html || `<p class="takeaway">${c.text}</p>`}</section>`).join("") +
       // 總結（第 4 章之後、下載檔之前）
       `<section class="chapter summary" id="summary" aria-labelledby="summary-q"><h2 id="summary-q">${TEXT.sum.title}</h2>
         <p class="takeaway">${lines(TEXT.sum.points(I.takeaways))}</p><p class="takeaway end">${TEXT.sum.end}</p></section>`;
@@ -412,7 +431,7 @@ const Insights = (() => {
       <figure><p class="axis-title y">${TEXT.ch2.yAxis}</p><div class="fig"></div><p class="axis-title x">${TEXT.ch2.xAxis}</p>
         <figcaption><span class="n">${TEXT.n(c2.n)}</span>${[["median", TEXT.ch2.median], ["mean", TEXT.ch2.mean], ["band", TEXT.ch2.band]]
           .map(([k, v]) => `<span class="key key-${k}">${v}</span>`).join("")}<span class="note">${F.tail(TEXT.ch2.note(c2.n, c2.pre, c2.post))}</span></figcaption></figure>
-      <p class="takeaway">${lines(TEXT.ch2.text(c2, m2Of(), TEXT.ch2))}</p></div>`;
+      ${paras(TEXT.ch2.text(c2, m2Of(), TEXT.ch2))}</div>`;
     const fig = el.querySelector(".fig");
     const draw = () => { const w = Math.round(fig.clientWidth); if (w && Number(fig.dataset.w) !== w) { fig.dataset.w = w; fig.innerHTML = ch2(w); } };
     draw();

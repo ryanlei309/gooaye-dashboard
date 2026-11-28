@@ -51,18 +51,18 @@ const Dialogs = (() => {
       <h3>Is this win rate high?</h3>
       <ul>
         <li><strong>Compared with 50%:</strong> ${t.wins} of ${t.n} stocks beat the S&amp;P 500 (${F.share(t.wins / t.n)}). The 95% confidence interval is ${share(t.win_ci)}. An exact binomial test against 50% gives p = ${p}, so ${sig ? "the win rate is statistically different from 50%" : "this is not statistically different from a coin flip (50%)"}.</li>
-        <li><strong>50% is not a fair bar.</strong> Most individual stocks trail the index over time, because a few big winners drive most of the index's gain. A better comparison would be "stocks picked at random on the same days"; that comparison was not done here.</li>
+        <li><strong>50% is a strict bar for stock picking.</strong> A stock picked at random usually has less than a 50% chance of beating the S&amp;P 500 (a few big winners drive most of the index's gain), so 50% is a demanding benchmark for picks; "stocks picked at random on the same days" would be a fairer comparison, and it hasn't been done yet.</li>
         <li><strong>The stocks are not independent.</strong> Their holding periods overlap and many move together (for example, AI stocks after 2023), so the real uncertainty is larger than these intervals show.</li>
-        <li><strong>Mean vs median.</strong> The average excess return is ${F.pct(t.mean)} (95% bootstrap interval ${ci(t.mean_ci)}), but the median is ${F.pct(t.median)} (${ci(t.median_ci)}). The gap comes from a few huge winners; the stock in the middle (the median) trailed the index.</li>
+        <li><strong>Mean vs median.</strong> The average excess return is ${F.pct(t.mean)} (95% bootstrap interval ${ci(t.mean_ci)}), but the median is ${F.pct(t.median)} (${ci(t.median_ci)}). The gap comes from a few huge winners; the median (half did better, half did worse) trailed the index.</li>
       </ul>
       <p>Method: exact two-sided binomial test, Clopper–Pearson interval, and bootstrap intervals from ${t.boot_n.toLocaleString("en-US")} resamples (fixed seed ${t.boot_seed}), all defined before computing. Reference only; they do not change the main result.</p>`;
     return `
       <h3>這個勝率算高嗎？</h3>
       <ul>
         <li><strong>和 50% 比：</strong>${t.n} 檔裡 ${t.wins} 檔贏過 S&amp;P 500（${F.share(t.wins / t.n)}），95% 信賴區間 ${share(t.win_ci)}。和 50% 做二項檢定，p ＝ ${p}，${sig ? "勝率和 50% 在統計上有差別" : "和擲銅板（50%）在統計上沒有差別"}。</li>
-        <li><strong>50% 不是公平的標準。</strong>大部分個股長期本來就會跑輸大盤，因為大盤的漲幅主要來自少數大贏家。更好的比較是「和同一天隨機挑股票比」，這次沒有做。</li>
+        <li><strong>50% 對選股是偏嚴格的基準。</strong>隨機挑一檔個股，贏 S&amp;P 500 的機率通常就低於 50%（大盤的漲幅主要來自少數大贏家），所以 50% 對選股是偏嚴格的基準；「和同一天隨機挑股票比」是更公平的比較，還沒做。</li>
         <li><strong>各檔不是獨立事件。</strong>持有期間互相重疊，很多股票會一起漲跌（例如 2023 年後的 AI 股），所以實際的不確定性比這些區間顯示的更大。</li>
-        <li><strong>平均數和中位數差很多。</strong>超額報酬的平均數是 ${F.pct(t.mean)}（bootstrap 95% 區間 ${ci(t.mean_ci)}），中位數是 ${F.pct(t.median)}（${ci(t.median_ci)}）。差這麼多是因為少數大贏家把平均拉高；排在中間的那一檔是輸給大盤的。</li>
+        <li><strong>平均數和中位數差很多。</strong>超額報酬的平均數是 ${F.pct(t.mean)}（bootstrap 95% 區間 ${ci(t.mean_ci)}），中位數是 ${F.pct(t.median)}（${ci(t.median_ci)}）。差這麼多是因為少數大贏家把平均拉高；中位數（一半股票比它好、一半比它差）是輸給大盤的。</li>
       </ul>
       <p>方法：雙尾精確二項檢定、Clopper–Pearson 信賴區間、bootstrap 重複抽樣 ${t.boot_n.toLocaleString("en-US")} 次（固定亂數種子 ${t.boot_seed}），都在算之前定下。只當參考，不改主結論。</p>`;
   }
@@ -135,7 +135,9 @@ const Dialogs = (() => {
         <li>${F.share(m.spy.win)} beat the S&amp;P 500. The median excess return is ${F.pct(m.spy.median)}.</li>
         <li><strong>Excess return</strong> = the stock's return minus the index's return over the same period, in %. That is why it can be below −100% (for example, the stock at −80% while the index is at +110% gives −190%). The bubble numbers use the same definition.</li>
         <li>All figures are in US dollars, using adjusted prices (splits and dividends included).</li>
+        <li>Missed-mention check (Nov 28, 2026): of the 93 stocks first mentioned from 2022 on, 13 had a first mention that was dated too late; they were found by text search and corrected after a manual check (3 of them moved to 2020–2021 and became early mentions). The search only covered spellings in the dictionary and in accepted mentions, so mentions under other names may still be missed.</li>
         <li>In the Insights section, “usually” means the median: half of the stocks are above it and half below.</li>
+        <li>The median is computed separately for each day, so the stock in the middle can differ from day to day; it isn’t one particular stock. The shaded band on the charts is the interquartile range: drop the best quarter and the worst quarter, and it is the range where the remaining half of the stocks fall.</li>
         <li>ETFs and funds are not in the main result (${summary.etfs.length}): ${summary.etfs.join(", ")}.</li>
         ${reclassified(summary.reclassified)}
       </ul>
@@ -211,7 +213,9 @@ const Dialogs = (() => {
         <li>贏過 S&amp;P 500 的比例 ${F.share(m.spy.win)}；超額報酬中位數 ${F.pct(m.spy.median)}。</li>
         <li><strong>超額報酬</strong>＝個股報酬減大盤同期報酬，用 % 表示，所以可能小於 −100%（例如個股 −80%、大盤 +110%，就是 −190%）。泡泡上的數字是同一個定義。</li>
         <li>全部用美元計算；股價是調整後股價（含分割、配息調整），所以和券商看到的當年股價不一樣。</li>
+        <li>首次提及的漏抓檢查（2026-11-28）：2022 年起首次提及的 93 檔裡，有 13 檔的首次提及原本被算晚了，已用字串搜尋找出並人工確認修正（其中 3 檔改成 2020–2021 年，變成早期提及）。這個檢查只搜尋了字典和實際收下的寫法，用其他叫法的提及仍可能漏掉。</li>
         <li>數據觀察說的「通常」指中位數，一半的股票比這多、一半比這少。</li>
+        <li>中位數是每一天分別算的，每天在中間的股票可能不一樣，不是固定的某一檔。圖上的淺色帶是四分位距：把表現最好的 1/4 和最差的 1/4 去掉，剩下那一半股票落在的範圍。</li>
         <li>ETF 與基金不在主結論（${summary.etfs.length} 檔）：${summary.etfs.join("、")}。</li>
         ${reclassified(summary.reclassified)}
       </ul>

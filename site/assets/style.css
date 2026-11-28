@@ -425,6 +425,10 @@ a.link-btn { display: inline-flex; align-items: center; color: var(--ink); }
 .takeaway { font-family: var(--sans); font-size: 1.15rem; line-height: 1.8; margin: 0; }
 /* 第十九版：結論一句一行；中位數的說明較小、灰色；總結最後一句和上面隔開 */
 .takeaway .ln { display: block; }
+/* 數據觀察第 2 章的說明（2026-11-28 使用者定）：分段、靠左，最後一段粗體；首頁那一章也一樣靠左 */
+.takeaway.paras, .ins-embed .takeaway.paras { text-align: left; }
+.takeaway.paras p { margin: 0 0 10px; }
+.takeaway.paras p:last-child { margin-bottom: 0; }
 .takeaway .aside { font-size: 0.9em; color: var(--muted); margin: 2px 0 6px; line-height: 1.65; }
 .takeaway.end { margin-top: 14px; font-weight: 700; }
 .chapter.summary h2 { margin-bottom: 10px; }

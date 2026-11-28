@@ -1,7 +1,7 @@
 {
  "exported": "2026-11-13",
  "last_ep": 711,
- "n_stocks": 100,
+ "n_stocks": 98,
  "etfs": [
   "AVUV",
   "BND",
@@ -63,9 +63,9 @@
   }
  ],
  "snapshot_0050": {
-  "win": 0.39759,
-  "median": -0.08315,
-  "done": 83,
+  "win": 0.4,
+  "median": -0.081092,
+  "done": 80,
   "as_of": "2026-11-13"
  },
  "stocks": [
@@ -76,9 +76,22 @@
    "early": false,
    "entry_day": "2022-01-12",
    "source": "yahoo",
+   "pre_close_day": "2022-01-11",
    "pe_mention": null,
    "eps_ttm": 14.86,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
+  },
+  {
+   "ticker": "NVTS",
+   "ep": 213,
+   "date": "2022-01-26",
+   "early": false,
+   "entry_day": "2022-01-26",
+   "source": "yahoo",
+   "pre_close_day": "2022-01-25",
+   "pe_mention": null,
+   "eps_ttm": -1.38,
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "WOLF",
@@ -87,9 +100,10 @@
    "early": false,
    "entry_day": "2022-01-26",
    "source": "nasdaq",
+   "pre_close_day": "2022-01-25",
    "pe_mention": "loss",
    "eps_ttm": -13.81,
-   "eps_basis_date": "2026-11-27",
+   "eps_basis_date": "2026-11-28",
    "delisted_later": true
   },
   {
@@ -99,9 +113,10 @@
    "early": false,
    "entry_day": "2022-02-02",
    "source": "yahoo",
+   "pre_close_day": "2022-02-01",
    "pe_mention": 29.76,
    "eps_ttm": 17.55,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "FWONA",
@@ -110,9 +125,10 @@
    "early": false,
    "entry_day": "2022-02-16",
    "source": "yahoo",
+   "pre_close_day": "2022-02-15",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "NU",
@@ -121,9 +137,10 @@
    "early": false,
    "entry_day": "2022-02-16",
    "source": "yahoo",
+   "pre_close_day": "2022-02-15",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "RH",
@@ -132,9 +149,10 @@
    "early": false,
    "entry_day": "2022-02-16",
    "source": "yahoo",
+   "pre_close_day": "2022-02-15",
    "pe_mention": 19.57,
    "eps_ttm": 5.619999999999999,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "DLTR",
@@ -143,9 +161,10 @@
    "early": false,
    "entry_day": "2022-03-07",
    "source": "yahoo",
+   "pre_close_day": "2022-03-04",
    "pe_mention": 23.79,
    "eps_ttm": 8.2,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "GIS",
@@ -154,9 +173,10 @@
    "early": false,
    "entry_day": "2022-03-07",
    "source": "yahoo",
+   "pre_close_day": "2022-03-04",
    "pe_mention": 18.64,
    "eps_ttm": -1.6600000000000001,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "JNJ",
@@ -165,9 +185,10 @@
    "early": false,
    "entry_day": "2022-03-07",
    "source": "yahoo",
+   "pre_close_day": "2022-03-04",
    "pe_mention": 22.05,
    "eps_ttm": 6.58,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "TSN",
@@ -176,9 +197,10 @@
    "early": false,
    "entry_day": "2022-03-07",
    "source": "yahoo",
+   "pre_close_day": "2022-03-04",
    "pe_mention": 9.14,
    "eps_ttm": 1.28,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "BCS",
@@ -187,9 +209,10 @@
    "early": false,
    "entry_day": "2022-03-16",
    "source": "yahoo",
+   "pre_close_day": "2022-03-15",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "UI",
@@ -198,20 +221,22 @@
    "early": false,
    "entry_day": "2022-03-28",
    "source": "yahoo",
+   "pre_close_day": "2022-03-25",
    "pe_mention": 33.39,
    "eps_ttm": 17.71,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
-   "ticker": "NVTS",
+   "ticker": "DIOD",
    "ep": 231,
    "date": "2022-03-30",
    "early": false,
    "entry_day": "2022-03-30",
    "source": "yahoo",
-   "pe_mention": null,
-   "eps_ttm": -1.38,
-   "eps_basis_date": "2026-11-27"
+   "pre_close_day": "2022-03-29",
+   "pe_mention": 18.03,
+   "eps_ttm": 2.5,
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "SIMO",
@@ -220,20 +245,22 @@
    "early": false,
    "entry_day": "2022-03-30",
    "source": "yahoo",
+   "pre_close_day": "2022-03-29",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
-   "ticker": "SCI",
-   "ep": 233,
-   "date": "2022-04-06",
+   "ticker": "OXY",
+   "ep": 234,
+   "date": "2022-04-09",
    "early": false,
-   "entry_day": "2022-04-06",
+   "entry_day": "2022-04-11",
    "source": "yahoo",
-   "pe_mention": 14.45,
-   "eps_ttm": 4.03,
-   "eps_basis_date": "2026-11-27"
+   "pre_close_day": "2022-04-08",
+   "pe_mention": 36.66,
+   "eps_ttm": 7.42,
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "UAL",
@@ -242,20 +269,10 @@
    "early": false,
    "entry_day": "2022-04-27",
    "source": "yahoo",
+   "pre_close_day": "2022-04-26",
    "pe_mention": "loss",
    "eps_ttm": 10.91,
-   "eps_basis_date": "2026-11-27"
-  },
-  {
-   "ticker": "OXY",
-   "ep": 241,
-   "date": "2022-05-04",
-   "early": false,
-   "entry_day": "2022-05-04",
-   "source": "yahoo",
-   "pe_mention": 38.97,
-   "eps_ttm": 7.42,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "MXL",
@@ -264,9 +281,10 @@
    "early": false,
    "entry_day": "2022-05-09",
    "source": "yahoo",
+   "pre_close_day": "2022-05-06",
    "pe_mention": 45.46,
    "eps_ttm": -0.37000000000000016,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "MDT",
@@ -275,9 +293,10 @@
    "early": false,
    "entry_day": "2022-05-18",
    "source": "yahoo",
+   "pre_close_day": "2022-05-17",
    "pe_mention": 28.53,
    "eps_ttm": 4.06,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "MNDY",
@@ -286,9 +305,10 @@
    "early": false,
    "entry_day": "2022-05-18",
    "source": "yahoo",
+   "pre_close_day": "2022-05-17",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "NOW",
@@ -297,9 +317,10 @@
    "early": false,
    "entry_day": "2022-05-18",
    "source": "yahoo",
+   "pre_close_day": "2022-05-17",
    "pe_mention": 378.21,
    "eps_ttm": 1.39,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "VRSN",
@@ -308,9 +329,10 @@
    "early": false,
    "entry_day": "2022-06-15",
    "source": "yahoo",
+   "pre_close_day": "2022-06-14",
    "pe_mention": 23.08,
    "eps_ttm": 9.3,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "AIG",
@@ -319,9 +341,34 @@
    "early": false,
    "entry_day": "2022-08-01",
    "source": "yahoo",
+   "pre_close_day": "2022-07-29",
    "pe_mention": 4.42,
    "eps_ttm": 6.1499999999999995,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
+  },
+  {
+   "ticker": "HKD",
+   "ep": 267,
+   "date": "2022-08-03",
+   "early": false,
+   "entry_day": "2022-08-03",
+   "source": "yahoo",
+   "pre_close_day": "2022-08-02",
+   "pe_mention": null,
+   "eps_ttm": null,
+   "eps_basis_date": "2026-11-28"
+  },
+  {
+   "ticker": "STLA",
+   "ep": 270,
+   "date": "2022-08-13",
+   "early": false,
+   "entry_day": "2022-08-15",
+   "source": "yahoo",
+   "pre_close_day": "2022-08-12",
+   "pe_mention": null,
+   "eps_ttm": null,
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "WM",
@@ -330,9 +377,10 @@
    "early": false,
    "entry_day": "2022-08-15",
    "source": "yahoo",
+   "pre_close_day": "2022-08-12",
    "pe_mention": 33.8,
    "eps_ttm": 7.62,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "CVNA",
@@ -341,9 +389,10 @@
    "early": false,
    "entry_day": "2022-08-17",
    "source": "yahoo",
+   "pre_close_day": "2022-08-16",
    "pe_mention": null,
    "eps_ttm": 2.0738,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "GEO",
@@ -352,9 +401,10 @@
    "early": false,
    "entry_day": "2022-08-17",
    "source": "yahoo",
+   "pre_close_day": "2022-08-16",
    "pe_mention": 16.31,
    "eps_ttm": 1.25,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "NXST",
@@ -363,9 +413,10 @@
    "early": false,
    "entry_day": "2022-08-17",
    "source": "yahoo",
+   "pre_close_day": "2022-08-16",
    "pe_mention": 9.28,
    "eps_ttm": 11.049999999999999,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "S",
@@ -374,20 +425,10 @@
    "early": false,
    "entry_day": "2022-08-17",
    "source": "yahoo",
+   "pre_close_day": "2022-08-16",
    "pe_mention": "loss",
    "eps_ttm": -1.02,
-   "eps_basis_date": "2026-11-27"
-  },
-  {
-   "ticker": "STLA",
-   "ep": 271,
-   "date": "2022-08-17",
-   "early": false,
-   "entry_day": "2022-08-17",
-   "source": "yahoo",
-   "pe_mention": null,
-   "eps_ttm": null,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "TOST",
@@ -396,20 +437,10 @@
    "early": false,
    "entry_day": "2022-08-17",
    "source": "yahoo",
+   "pre_close_day": "2022-08-16",
    "pe_mention": "loss",
    "eps_ttm": 0.93,
-   "eps_basis_date": "2026-11-27"
-  },
-  {
-   "ticker": "HKD",
-   "ep": 272,
-   "date": "2022-08-20",
-   "early": false,
-   "entry_day": "2022-08-22",
-   "source": "yahoo",
-   "pe_mention": null,
-   "eps_ttm": null,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "BX",
@@ -418,9 +449,10 @@
    "early": false,
    "entry_day": "2022-08-24",
    "source": "yahoo",
+   "pre_close_day": "2022-08-23",
    "pe_mention": 18.79,
    "eps_ttm": 4.49,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "SNPS",
@@ -429,9 +461,10 @@
    "early": false,
    "entry_day": "2022-09-06",
    "source": "yahoo",
+   "pre_close_day": "2022-09-02",
    "pe_mention": 49.67,
    "eps_ttm": 5.709999999999999,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "VWAGY",
@@ -440,20 +473,10 @@
    "early": false,
    "entry_day": "2022-09-07",
    "source": "yahoo",
+   "pre_close_day": "2022-09-06",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-27"
-  },
-  {
-   "ticker": "UPS",
-   "ep": 280,
-   "date": "2022-09-17",
-   "early": false,
-   "entry_day": "2022-09-19",
-   "source": "yahoo",
-   "pe_mention": 14.47,
-   "eps_ttm": 5.199999999999999,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "KLAC",
@@ -462,9 +485,10 @@
    "early": false,
    "entry_day": "2022-10-10",
    "source": "yahoo",
+   "pre_close_day": "2022-10-07",
    "pe_mention": 13.66,
    "eps_ttm": 3.99,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "LRCX",
@@ -473,9 +497,10 @@
    "early": false,
    "entry_day": "2022-10-17",
    "source": "yahoo",
+   "pre_close_day": "2022-10-14",
    "pe_mention": 9.63,
    "eps_ttm": 6.709999999999999,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "LNG",
@@ -484,20 +509,10 @@
    "early": false,
    "entry_day": "2022-10-19",
    "source": "yahoo",
+   "pre_close_day": "2022-10-18",
    "pe_mention": "loss",
    "eps_ttm": 14.160000000000002,
-   "eps_basis_date": "2026-11-27"
-  },
-  {
-   "ticker": "DIOD",
-   "ep": 293,
-   "date": "2022-11-02",
-   "early": false,
-   "entry_day": "2022-11-02",
-   "source": "yahoo",
-   "pe_mention": 11.36,
-   "eps_ttm": 2.5,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "PI",
@@ -506,9 +521,10 @@
    "early": false,
    "entry_day": "2022-11-07",
    "source": "yahoo",
+   "pre_close_day": "2022-11-04",
    "pe_mention": "loss",
    "eps_ttm": -0.30999999999999994,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "LSCC",
@@ -517,9 +533,10 @@
    "early": false,
    "entry_day": "2022-11-23",
    "source": "yahoo",
+   "pre_close_day": "2022-11-22",
    "pe_mention": 65.04,
    "eps_ttm": 0.32,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "FTNT",
@@ -528,9 +545,10 @@
    "early": false,
    "entry_day": "2023-02-13",
    "source": "yahoo",
+   "pre_close_day": "2023-02-10",
    "pe_mention": 65.67,
    "eps_ttm": 3.07,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "PLAB",
@@ -539,9 +557,10 @@
    "early": false,
    "entry_day": "2023-03-27",
    "source": "yahoo",
+   "pre_close_day": "2023-03-24",
    "pe_mention": 9.12,
    "eps_ttm": 2.83,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "SMCI",
@@ -550,9 +569,10 @@
    "early": false,
    "entry_day": "2023-04-17",
    "source": "yahoo",
+   "pre_close_day": "2023-04-14",
    "pe_mention": 10.47,
    "eps_ttm": 4.75,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "GLW",
@@ -561,9 +581,10 @@
    "early": false,
    "entry_day": "2023-06-05",
    "source": "yahoo",
+   "pre_close_day": "2023-06-02",
    "pe_mention": 29.29,
    "eps_ttm": 2.46,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "AAOI",
@@ -572,9 +593,10 @@
    "early": false,
    "entry_day": "2023-07-03",
    "source": "yahoo",
+   "pre_close_day": "2023-06-30",
    "pe_mention": "loss",
    "eps_ttm": -0.42000000000000004,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "CLS",
@@ -583,9 +605,10 @@
    "early": false,
    "entry_day": "2023-09-18",
    "source": "yahoo",
+   "pre_close_day": "2023-09-15",
    "pe_mention": null,
    "eps_ttm": 10.55,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "ESTC",
@@ -594,9 +617,10 @@
    "early": false,
    "entry_day": "2023-10-09",
    "source": "yahoo",
+   "pre_close_day": "2023-10-06",
    "pe_mention": "loss",
    "eps_ttm": 3.9800000000000004,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "CHPT",
@@ -605,9 +629,10 @@
    "early": false,
    "entry_day": "2023-10-25",
    "source": "yahoo",
+   "pre_close_day": "2023-10-24",
    "pe_mention": "loss",
    "eps_ttm": -7.17,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "FLEX",
@@ -616,9 +641,10 @@
    "early": false,
    "entry_day": "2023-10-30",
    "source": "yahoo",
+   "pre_close_day": "2023-10-27",
    "pe_mention": 14.69,
    "eps_ttm": 2.77,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "JBL",
@@ -627,9 +653,10 @@
    "early": false,
    "entry_day": "2023-10-30",
    "source": "yahoo",
+   "pre_close_day": "2023-10-27",
    "pe_mention": 20.0,
    "eps_ttm": 9.75,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "FN",
@@ -638,9 +665,10 @@
    "early": false,
    "entry_day": "2023-11-22",
    "source": "yahoo",
+   "pre_close_day": "2023-11-21",
    "pe_mention": 24.54,
    "eps_ttm": 13.25,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "VRT",
@@ -649,9 +677,10 @@
    "early": false,
    "entry_day": "2024-02-26",
    "source": "yahoo",
+   "pre_close_day": "2024-02-23",
    "pe_mention": 55.72,
    "eps_ttm": 5.35,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "SYNA",
@@ -660,9 +689,10 @@
    "early": false,
    "entry_day": "2024-03-06",
    "source": "yahoo",
+   "pre_close_day": "2024-03-05",
    "pe_mention": "loss",
    "eps_ttm": -12.54,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "COHR",
@@ -671,9 +701,22 @@
    "early": false,
    "entry_day": "2024-03-11",
    "source": "yahoo",
+   "pre_close_day": "2024-03-08",
    "pe_mention": "loss",
    "eps_ttm": 4.83,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
+  },
+  {
+   "ticker": "HPE",
+   "ep": 437,
+   "date": "2024-03-20",
+   "early": false,
+   "entry_day": "2024-03-20",
+   "source": "yahoo",
+   "pre_close_day": "2024-03-19",
+   "pe_mention": 11.68,
+   "eps_ttm": 1.94,
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "APH",
@@ -682,20 +725,10 @@
    "early": false,
    "entry_day": "2024-03-27",
    "source": "yahoo",
+   "pre_close_day": "2024-03-26",
    "pe_mention": 37.07,
    "eps_ttm": 2.295,
-   "eps_basis_date": "2026-11-27"
-  },
-  {
-   "ticker": "HPE",
-   "ep": 442,
-   "date": "2024-04-06",
-   "early": false,
-   "entry_day": "2024-04-08",
-   "source": "yahoo",
-   "pe_mention": 12.51,
-   "eps_ttm": 1.94,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "STX",
@@ -704,9 +737,10 @@
    "early": false,
    "entry_day": "2024-04-08",
    "source": "yahoo",
+   "pre_close_day": "2024-04-05",
    "pe_mention": "loss",
    "eps_ttm": 19.06,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "WDC",
@@ -715,9 +749,10 @@
    "early": false,
    "entry_day": "2024-04-08",
    "source": "yahoo",
+   "pre_close_day": "2024-04-05",
    "pe_mention": "loss",
    "eps_ttm": 25.84,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "ETN",
@@ -726,20 +761,10 @@
    "early": false,
    "entry_day": "2024-04-22",
    "source": "yahoo",
+   "pre_close_day": "2024-04-19",
    "pe_mention": 38.42,
    "eps_ttm": 10.0,
-   "eps_basis_date": "2026-11-27"
-  },
-  {
-   "ticker": "LITE",
-   "ep": 451,
-   "date": "2024-05-08",
-   "early": false,
-   "entry_day": "2024-05-08",
-   "source": "yahoo",
-   "pe_mention": "loss",
-   "eps_ttm": -89.46999999999998,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "ACN",
@@ -748,20 +773,34 @@
    "early": false,
    "entry_day": "2024-07-15",
    "source": "yahoo",
+   "pre_close_day": "2024-07-12",
    "pe_mention": 29.11,
    "eps_ttm": 13.56,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
+  },
+  {
+   "ticker": "LOGI",
+   "ep": 478,
+   "date": "2024-08-10",
+   "early": false,
+   "entry_day": "2024-08-12",
+   "source": "yahoo",
+   "pre_close_day": "2024-08-09",
+   "pe_mention": 19.69,
+   "eps_ttm": 5.55,
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "MPWR",
-   "ep": 494,
-   "date": "2024-10-05",
+   "ep": 493,
+   "date": "2024-10-02",
    "early": false,
-   "entry_day": "2024-10-07",
+   "entry_day": "2024-10-02",
    "source": "yahoo",
-   "pe_mention": 110.74,
+   "pre_close_day": "2024-10-01",
+   "pe_mention": 109.39,
    "eps_ttm": 18.15,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "CEG",
@@ -770,9 +809,10 @@
    "early": false,
    "entry_day": "2024-11-04",
    "source": "yahoo",
+   "pre_close_day": "2024-11-01",
    "pe_mention": 24.88,
    "eps_ttm": 12.48,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "D",
@@ -781,9 +821,10 @@
    "early": false,
    "entry_day": "2024-11-04",
    "source": "yahoo",
+   "pre_close_day": "2024-11-01",
    "pe_mention": 20.22,
    "eps_ttm": 3.01,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "DJT",
@@ -792,9 +833,10 @@
    "early": false,
    "entry_day": "2024-11-04",
    "source": "yahoo",
+   "pre_close_day": "2024-11-01",
    "pe_mention": null,
    "eps_ttm": -3.33,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "EBAY",
@@ -803,9 +845,10 @@
    "early": false,
    "entry_day": "2024-11-18",
    "source": "yahoo",
+   "pre_close_day": "2024-11-15",
    "pe_mention": 15.55,
    "eps_ttm": 4.6,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "HUBS",
@@ -814,9 +857,10 @@
    "early": false,
    "entry_day": "2024-12-02",
    "source": "yahoo",
+   "pre_close_day": "2024-11-29",
    "pe_mention": "loss",
    "eps_ttm": 4.18,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "ALAB",
@@ -825,9 +869,10 @@
    "early": false,
    "entry_day": "2024-12-04",
    "source": "yahoo",
+   "pre_close_day": "2024-12-03",
    "pe_mention": null,
    "eps_ttm": 2.51,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "SOUN",
@@ -836,9 +881,10 @@
    "early": false,
    "entry_day": "2024-12-04",
    "source": "yahoo",
+   "pre_close_day": "2024-12-03",
    "pe_mention": "loss",
    "eps_ttm": -0.44,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "SSTK",
@@ -847,9 +893,10 @@
    "early": false,
    "entry_day": "2024-12-18",
    "source": "yahoo",
+   "pre_close_day": "2024-12-17",
    "pe_mention": 29.18,
    "eps_ttm": -11.41,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "HIMX",
@@ -858,9 +905,10 @@
    "early": false,
    "entry_day": "2025-02-18",
    "source": "yahoo",
+   "pre_close_day": "2025-02-14",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "ENPH",
@@ -869,9 +917,10 @@
    "early": false,
    "entry_day": "2025-02-19",
    "source": "yahoo",
+   "pre_close_day": "2025-02-18",
    "pe_mention": 88.48,
    "eps_ttm": 0.67,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "SEDG",
@@ -880,9 +929,10 @@
    "early": false,
    "entry_day": "2025-02-19",
    "source": "yahoo",
+   "pre_close_day": "2025-02-18",
    "pe_mention": "loss",
    "eps_ttm": -3.8,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "WIX",
@@ -891,9 +941,10 @@
    "early": false,
    "entry_day": "2025-03-31",
    "source": "yahoo",
+   "pre_close_day": "2025-03-28",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "DUOL",
@@ -902,9 +953,10 @@
    "early": false,
    "entry_day": "2025-05-05",
    "source": "yahoo",
+   "pre_close_day": "2025-05-02",
    "pe_mention": 243.41,
    "eps_ttm": 3.08,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "AVAV",
@@ -913,9 +965,10 @@
    "early": false,
    "entry_day": "2025-06-04",
    "source": "yahoo",
+   "pre_close_day": "2025-06-03",
    "pe_mention": 160.95,
    "eps_ttm": -4.0600000000000005,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "CRDO",
@@ -924,20 +977,10 @@
    "early": false,
    "entry_day": "2025-06-04",
    "source": "yahoo",
+   "pre_close_day": "2025-06-03",
    "pe_mention": 7646.0,
    "eps_ttm": 2.84,
-   "eps_basis_date": "2026-11-27"
-  },
-  {
-   "ticker": "LOGI",
-   "ep": 565,
-   "date": "2025-06-11",
-   "early": false,
-   "entry_day": "2025-06-11",
-   "source": "yahoo",
-   "pe_mention": 21.34,
-   "eps_ttm": 5.55,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "SNDK",
@@ -946,9 +989,10 @@
    "early": false,
    "entry_day": "2025-09-08",
    "source": "yahoo",
+   "pre_close_day": "2025-09-05",
    "pe_mention": null,
    "eps_ttm": 15.701250000000002,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "NBIS",
@@ -957,20 +1001,22 @@
    "early": false,
    "entry_day": "2025-09-10",
    "source": "yahoo",
+   "pre_close_day": "2025-09-09",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "MP",
-   "ep": 604,
-   "date": "2025-10-25",
+   "ep": 602,
+   "date": "2025-10-18",
    "early": false,
-   "entry_day": "2025-10-27",
+   "entry_day": "2025-10-20",
    "source": "yahoo",
+   "pre_close_day": "2025-10-17",
    "pe_mention": "loss",
    "eps_ttm": -0.19999999999999993,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "ONDS",
@@ -979,9 +1025,10 @@
    "early": false,
    "entry_day": "2025-11-05",
    "source": "yahoo",
+   "pre_close_day": "2025-11-04",
    "pe_mention": "loss",
    "eps_ttm": -0.08999999999999994,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "SBLK",
@@ -990,9 +1037,10 @@
    "early": false,
    "entry_day": "2025-12-03",
    "source": "yahoo",
+   "pre_close_day": "2025-12-02",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "AXTI",
@@ -1001,9 +1049,22 @@
    "early": false,
    "entry_day": "2026-01-12",
    "source": "yahoo",
+   "pre_close_day": "2026-01-09",
    "pe_mention": "loss",
    "eps_ttm": 0.44000000000000006,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
+  },
+  {
+   "ticker": "MTSI",
+   "ep": 644,
+   "date": "2026-03-14",
+   "early": false,
+   "entry_day": "2026-03-16",
+   "source": "yahoo",
+   "pre_close_day": "2026-03-13",
+   "pe_mention": 101.77,
+   "eps_ttm": 4.31,
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "CRCL",
@@ -1012,20 +1073,10 @@
    "early": false,
    "entry_day": "2026-03-23",
    "source": "yahoo",
+   "pre_close_day": "2026-03-20",
    "pe_mention": "loss",
    "eps_ttm": 4.63,
-   "eps_basis_date": "2026-11-27"
-  },
-  {
-   "ticker": "MTSI",
-   "ep": 653,
-   "date": "2026-04-15",
-   "early": false,
-   "entry_day": "2026-04-15",
-   "source": "yahoo",
-   "pe_mention": 118.17,
-   "eps_ttm": 4.31,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "VPG",
@@ -1034,9 +1085,10 @@
    "early": false,
    "entry_day": "2026-04-20",
    "source": "yahoo",
+   "pre_close_day": "2026-04-17",
    "pe_mention": 132.9,
    "eps_ttm": -0.24999999999999992,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "TEAM",
@@ -1045,9 +1097,10 @@
    "early": false,
    "entry_day": "2026-05-04",
    "source": "yahoo",
+   "pre_close_day": "2026-05-01",
    "pe_mention": "loss",
    "eps_ttm": 0.33999999999999997,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "FLY",
@@ -1056,9 +1109,10 @@
    "early": false,
    "entry_day": "2026-06-15",
    "source": "yahoo",
+   "pre_close_day": "2026-06-12",
    "pe_mention": "loss",
    "eps_ttm": 6.09,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "RKLB",
@@ -1067,9 +1121,10 @@
    "early": false,
    "entry_day": "2026-06-15",
    "source": "yahoo",
+   "pre_close_day": "2026-06-12",
    "pe_mention": "loss",
    "eps_ttm": -0.36,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "IREN",
@@ -1078,9 +1133,10 @@
    "early": false,
    "entry_day": "2026-08-03",
    "source": "yahoo",
+   "pre_close_day": "2026-07-31",
    "pe_mention": 61.15,
    "eps_ttm": -3.96,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "SMTC",
@@ -1089,9 +1145,22 @@
    "early": false,
    "entry_day": "2026-10-05",
    "source": "yahoo",
+   "pre_close_day": "2026-10-02",
    "pe_mention": "loss",
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
+  },
+  {
+   "ticker": "LHX",
+   "ep": 711,
+   "date": "2026-11-04",
+   "early": false,
+   "entry_day": "2026-11-04",
+   "source": "yahoo",
+   "pre_close_day": "2026-11-03",
+   "pe_mention": 24.23,
+   "eps_ttm": 10.719999999999999,
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "DIS",
@@ -1100,9 +1169,10 @@
    "early": true,
    "entry_day": "2020-03-02",
    "source": "yahoo",
+   "pre_close_day": "2020-02-28",
    "pe_mention": 19.17,
    "eps_ttm": 5.63,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "NFLX",
@@ -1111,9 +1181,10 @@
    "early": true,
    "entry_day": "2020-03-02",
    "source": "yahoo",
+   "pre_close_day": "2020-02-28",
    "pe_mention": 92.26,
    "eps_ttm": 3.46,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "TSLA",
@@ -1122,9 +1193,10 @@
    "early": true,
    "entry_day": "2020-03-02",
    "source": "yahoo",
+   "pre_close_day": "2020-02-28",
    "pe_mention": "loss",
    "eps_ttm": 0.91,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "BA",
@@ -1133,9 +1205,10 @@
    "early": true,
    "entry_day": "2020-03-03",
    "source": "yahoo",
+   "pre_close_day": "2020-03-02",
    "pe_mention": "loss",
    "eps_ttm": 9.659999999999998,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "BRK-B",
@@ -1144,9 +1217,10 @@
    "early": true,
    "entry_day": "2020-03-03",
    "source": "yahoo",
+   "pre_close_day": "2020-03-02",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "MMM",
@@ -1155,9 +1229,10 @@
    "early": true,
    "entry_day": "2020-03-03",
    "source": "yahoo",
+   "pre_close_day": "2020-03-02",
    "pe_mention": 18.6,
    "eps_ttm": 6.71,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "AMZN",
@@ -1166,9 +1241,10 @@
    "early": true,
    "entry_day": "2020-03-06",
    "source": "yahoo",
+   "pre_close_day": "2020-03-05",
    "pe_mention": 82.62,
    "eps_ttm": 12.37,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "GOOGL",
@@ -1177,9 +1253,10 @@
    "early": true,
    "entry_day": "2020-03-06",
    "source": "yahoo",
+   "pre_close_day": "2020-03-05",
    "pe_mention": 26.36,
    "eps_ttm": 19.16,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "TSM",
@@ -1188,9 +1265,10 @@
    "early": true,
    "entry_day": "2020-03-09",
    "source": "yahoo",
+   "pre_close_day": "2020-03-06",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "RYAAY",
@@ -1199,9 +1277,10 @@
    "early": true,
    "entry_day": "2020-03-12",
    "source": "yahoo",
+   "pre_close_day": "2020-03-10",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "AAPL",
@@ -1210,9 +1289,10 @@
    "early": true,
    "entry_day": "2020-03-16",
    "source": "yahoo",
+   "pre_close_day": "2020-03-13",
    "pe_mention": 19.13,
    "eps_ttm": 8.98,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "MSFT",
@@ -1221,9 +1301,10 @@
    "early": true,
    "entry_day": "2020-03-17",
    "source": "yahoo",
+   "pre_close_day": "2020-03-16",
    "pe_mention": 25.53,
    "eps_ttm": 19.15,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "F",
@@ -1232,9 +1313,10 @@
    "early": true,
    "entry_day": "2020-03-26",
    "source": "yahoo",
+   "pre_close_day": "2020-03-25",
    "pe_mention": 262.5,
    "eps_ttm": -1.97,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "TTWO",
@@ -1243,9 +1325,10 @@
    "early": true,
    "entry_day": "2020-03-26",
    "source": "yahoo",
+   "pre_close_day": "2020-03-25",
    "pe_mention": 38.8,
    "eps_ttm": -1.29,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "WMT",
@@ -1254,9 +1337,10 @@
    "early": true,
    "entry_day": "2020-03-26",
    "source": "yahoo",
+   "pre_close_day": "2020-03-25",
    "pe_mention": 21.16,
    "eps_ttm": 2.7600000000000002,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "ZM",
@@ -1265,9 +1349,10 @@
    "early": true,
    "entry_day": "2020-03-26",
    "source": "yahoo",
+   "pre_close_day": "2020-03-25",
    "pe_mention": 1764.37,
    "eps_ttm": 9.82,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "SBUX",
@@ -1276,9 +1361,10 @@
    "early": true,
    "entry_day": "2020-04-03",
    "source": "yahoo",
+   "pre_close_day": "2020-04-02",
    "pe_mention": 20.6,
    "eps_ttm": 2.21,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "META",
@@ -1287,9 +1373,10 @@
    "early": true,
    "entry_day": "2020-04-06",
    "source": "yahoo",
+   "pre_close_day": "2020-04-03",
    "pe_mention": 25.75,
    "eps_ttm": 29.32,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "MS",
@@ -1298,9 +1385,10 @@
    "early": true,
    "entry_day": "2020-04-07",
    "source": "yahoo",
+   "pre_close_day": "2020-04-06",
    "pe_mention": 7.12,
    "eps_ttm": 12.600000000000001,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "BABA",
@@ -1309,9 +1397,10 @@
    "early": true,
    "entry_day": "2020-04-20",
    "source": "yahoo",
+   "pre_close_day": "2020-04-16",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "SPOT",
@@ -1320,9 +1409,10 @@
    "early": true,
    "entry_day": "2020-04-27",
    "source": "yahoo",
+   "pre_close_day": "2020-04-24",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "SWKS",
@@ -1331,9 +1421,10 @@
    "early": true,
    "entry_day": "2020-04-29",
    "source": "yahoo",
+   "pre_close_day": "2020-04-28",
    "pe_mention": 22.22,
    "eps_ttm": 1.14,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "PYPL",
@@ -1342,9 +1433,10 @@
    "early": true,
    "entry_day": "2020-05-04",
    "source": "yahoo",
+   "pre_close_day": "2020-05-01",
    "pe_mention": 59.74,
    "eps_ttm": 5.24,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "AMD",
@@ -1353,9 +1445,10 @@
    "early": true,
    "entry_day": "2020-05-18",
    "source": "yahoo",
+   "pre_close_day": "2020-05-15",
    "pe_mention": 126.95,
    "eps_ttm": 4.6,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "AMKR",
@@ -1364,9 +1457,10 @@
    "early": true,
    "entry_day": "2020-05-18",
    "source": "yahoo",
+   "pre_close_day": "2020-05-15",
    "pe_mention": 11.64,
    "eps_ttm": 2.4699999999999998,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "INTC",
@@ -1375,9 +1469,10 @@
    "early": true,
    "entry_day": "2020-05-18",
    "source": "yahoo",
+   "pre_close_day": "2020-05-15",
    "pe_mention": 11.63,
    "eps_ttm": -2.39,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "LMT",
@@ -1386,9 +1481,10 @@
    "early": true,
    "entry_day": "2020-05-18",
    "source": "yahoo",
+   "pre_close_day": "2020-05-15",
    "pe_mention": 17.14,
    "eps_ttm": 28.15,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "NVDA",
@@ -1397,9 +1493,10 @@
    "early": true,
    "entry_day": "2020-05-18",
    "source": "yahoo",
+   "pre_close_day": "2020-05-15",
    "pe_mention": 77.44,
    "eps_ttm": 7.91,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "SPCE",
@@ -1408,9 +1505,10 @@
    "early": true,
    "entry_day": "2020-05-27",
    "source": "yahoo",
+   "pre_close_day": "2020-05-26",
    "pe_mention": "loss",
    "eps_ttm": -2.200000000000001,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "BILI",
@@ -1419,9 +1517,10 @@
    "early": true,
    "entry_day": "2020-06-10",
    "source": "yahoo",
+   "pre_close_day": "2020-06-09",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "C",
@@ -1430,9 +1529,10 @@
    "early": true,
    "entry_day": "2020-06-10",
    "source": "yahoo",
+   "pre_close_day": "2020-06-09",
    "pe_mention": 7.74,
    "eps_ttm": 10.27,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "HPQ",
@@ -1441,9 +1541,10 @@
    "early": true,
    "entry_day": "2020-06-10",
    "source": "yahoo",
+   "pre_close_day": "2020-06-09",
    "pe_mention": 8.28,
    "eps_ttm": 2.6199999999999997,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "SONY",
@@ -1452,9 +1553,10 @@
    "early": true,
    "entry_day": "2020-06-10",
    "source": "yahoo",
+   "pre_close_day": "2020-06-09",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "CHT",
@@ -1463,9 +1565,10 @@
    "early": true,
    "entry_day": "2020-06-24",
    "source": "yahoo",
+   "pre_close_day": "2020-06-23",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "FSLY",
@@ -1474,9 +1577,10 @@
    "early": true,
    "entry_day": "2020-06-24",
    "source": "yahoo",
+   "pre_close_day": "2020-06-23",
    "pe_mention": "loss",
    "eps_ttm": -0.4,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "SHOP",
@@ -1485,9 +1589,10 @@
    "early": true,
    "entry_day": "2020-06-24",
    "source": "yahoo",
+   "pre_close_day": "2020-06-23",
    "pe_mention": null,
    "eps_ttm": 1.65,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "JD",
@@ -1496,9 +1601,10 @@
    "early": true,
    "entry_day": "2020-07-06",
    "source": "yahoo",
+   "pre_close_day": "2020-07-02",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "GRMN",
@@ -1507,9 +1613,10 @@
    "early": true,
    "entry_day": "2020-08-03",
    "source": "yahoo",
+   "pre_close_day": "2020-07-31",
    "pe_mention": 20.49,
    "eps_ttm": 10.41,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "PINS",
@@ -1518,9 +1625,10 @@
    "early": true,
    "entry_day": "2020-08-03",
    "source": "yahoo",
+   "pre_close_day": "2020-07-31",
    "pe_mention": "loss",
    "eps_ttm": 0.24999999999999997,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "TWLO",
@@ -1529,9 +1637,10 @@
    "early": true,
    "entry_day": "2020-08-03",
    "source": "yahoo",
+   "pre_close_day": "2020-07-31",
    "pe_mention": "loss",
    "eps_ttm": 7.97,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "AVGO",
@@ -1540,9 +1649,10 @@
    "early": true,
    "entry_day": "2020-08-05",
    "source": "yahoo",
+   "pre_close_day": "2020-08-04",
    "pe_mention": 58.95,
    "eps_ttm": 7.84,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "COST",
@@ -1551,9 +1661,10 @@
    "early": true,
    "entry_day": "2020-08-05",
    "source": "yahoo",
+   "pre_close_day": "2020-08-04",
    "pe_mention": 40.67,
    "eps_ttm": 20.76,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "NOC",
@@ -1562,9 +1673,10 @@
    "early": true,
    "entry_day": "2020-08-05",
    "source": "yahoo",
+   "pre_close_day": "2020-08-04",
    "pe_mention": 23.19,
    "eps_ttm": 31.65,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "FDX",
@@ -1573,9 +1685,10 @@
    "early": true,
    "entry_day": "2020-08-12",
    "source": "yahoo",
+   "pre_close_day": "2020-08-11",
    "pe_mention": 41.3,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "MRNA",
@@ -1584,9 +1697,22 @@
    "early": true,
    "entry_day": "2020-08-12",
    "source": "yahoo",
+   "pre_close_day": "2020-08-11",
    "pe_mention": "loss",
    "eps_ttm": -7.09,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
+  },
+  {
+   "ticker": "UPS",
+   "ep": 61,
+   "date": "2020-08-12",
+   "early": true,
+   "entry_day": "2020-08-12",
+   "source": "yahoo",
+   "pre_close_day": "2020-08-11",
+   "pe_mention": 31.37,
+   "eps_ttm": 5.199999999999999,
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "NIO",
@@ -1595,9 +1721,10 @@
    "early": true,
    "entry_day": "2020-08-19",
    "source": "yahoo",
+   "pre_close_day": "2020-08-18",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "QCOM",
@@ -1606,9 +1733,10 @@
    "early": true,
    "entry_day": "2020-08-19",
    "source": "yahoo",
+   "pre_close_day": "2020-08-18",
    "pe_mention": 46.85,
    "eps_ttm": 12.7,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "GSAT",
@@ -1617,9 +1745,10 @@
    "early": true,
    "entry_day": "2020-08-24",
    "source": "yahoo",
+   "pre_close_day": "2020-08-21",
    "pe_mention": "loss",
    "eps_ttm": -0.64,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "UMC",
@@ -1628,9 +1757,10 @@
    "early": true,
    "entry_day": "2020-08-26",
    "source": "yahoo",
+   "pre_close_day": "2020-08-25",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "CSCO",
@@ -1639,9 +1769,10 @@
    "early": true,
    "entry_day": "2020-09-02",
    "source": "yahoo",
+   "pre_close_day": "2020-09-01",
    "pe_mention": 16.83,
    "eps_ttm": 3.75,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "XYZ",
@@ -1650,9 +1781,10 @@
    "early": true,
    "entry_day": "2020-09-02",
    "source": "yahoo",
+   "pre_close_day": "2020-09-01",
    "pe_mention": 250.58,
    "eps_ttm": 0.7400000000000002,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "ADBE",
@@ -1661,9 +1793,10 @@
    "early": true,
    "entry_day": "2020-09-08",
    "source": "yahoo",
+   "pre_close_day": "2020-09-04",
    "pe_mention": 60.97,
    "eps_ttm": 17.91,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "LYFT",
@@ -1672,9 +1805,10 @@
    "early": true,
    "entry_day": "2020-09-08",
    "source": "yahoo",
+   "pre_close_day": "2020-09-04",
    "pe_mention": 0.82,
    "eps_ttm": 6.7299999999999995,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "BE",
@@ -1683,9 +1817,10 @@
    "early": true,
    "entry_day": "2020-09-14",
    "source": "yahoo",
+   "pre_close_day": "2020-09-11",
    "pe_mention": "loss",
    "eps_ttm": 1.6400000000000001,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "TM",
@@ -1694,9 +1829,10 @@
    "early": true,
    "entry_day": "2020-09-14",
    "source": "yahoo",
+   "pre_close_day": "2020-09-11",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "PTON",
@@ -1705,9 +1841,10 @@
    "early": true,
    "entry_day": "2020-09-16",
    "source": "yahoo",
+   "pre_close_day": "2020-09-15",
    "pe_mention": "loss",
    "eps_ttm": 0.30000000000000004,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "CRWD",
@@ -1716,9 +1853,10 @@
    "early": true,
    "entry_day": "2020-09-21",
    "source": "yahoo",
+   "pre_close_day": "2020-09-18",
    "pe_mention": "loss",
    "eps_ttm": 0.1,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "MCD",
@@ -1727,9 +1865,10 @@
    "early": true,
    "entry_day": "2020-09-21",
    "source": "yahoo",
+   "pre_close_day": "2020-09-18",
    "pe_mention": 34.3,
    "eps_ttm": 12.639999999999999,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "OKTA",
@@ -1738,9 +1877,10 @@
    "early": true,
    "entry_day": "2020-09-21",
    "source": "yahoo",
+   "pre_close_day": "2020-09-18",
    "pe_mention": "loss",
    "eps_ttm": 1.6600000000000001,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "ORCL",
@@ -1749,9 +1889,10 @@
    "early": true,
    "entry_day": "2020-09-21",
    "source": "yahoo",
+   "pre_close_day": "2020-09-18",
    "pe_mention": 19.19,
    "eps_ttm": 6.380000000000001,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "TDOC",
@@ -1760,9 +1901,10 @@
    "early": true,
    "entry_day": "2020-09-21",
    "source": "yahoo",
+   "pre_close_day": "2020-09-18",
    "pe_mention": "loss",
    "eps_ttm": -0.8599999999999999,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "ZS",
@@ -1771,9 +1913,10 @@
    "early": true,
    "entry_day": "2020-09-21",
    "source": "yahoo",
+   "pre_close_day": "2020-09-18",
    "pe_mention": "loss",
    "eps_ttm": -0.39,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "HYLN",
@@ -1782,9 +1925,10 @@
    "early": true,
    "entry_day": "2020-10-21",
    "source": "yahoo",
+   "pre_close_day": "2020-10-20",
    "pe_mention": null,
    "eps_ttm": -0.28,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "HLF",
@@ -1793,9 +1937,10 @@
    "early": true,
    "entry_day": "2020-10-26",
    "source": "yahoo",
+   "pre_close_day": "2020-10-23",
    "pe_mention": 23.08,
    "eps_ttm": 1.6800000000000002,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "Z",
@@ -1804,9 +1949,10 @@
    "early": true,
    "entry_day": "2020-10-28",
    "source": "yahoo",
+   "pre_close_day": "2020-10-27",
    "pe_mention": "loss",
    "eps_ttm": -0.5199999999999999,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "XOM",
@@ -1815,9 +1961,10 @@
    "early": true,
    "entry_day": "2020-11-02",
    "source": "yahoo",
+   "pre_close_day": "2020-10-29",
    "pe_mention": 20.23,
    "eps_ttm": 9.74,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "PFE",
@@ -1826,9 +1973,10 @@
    "early": true,
    "entry_day": "2020-11-11",
    "source": "yahoo",
+   "pre_close_day": "2020-11-10",
    "pe_mention": 24.84,
    "eps_ttm": 0.7000000000000002,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "LI",
@@ -1837,9 +1985,10 @@
    "early": true,
    "entry_day": "2020-11-16",
    "source": "yahoo",
+   "pre_close_day": "2020-11-13",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "XPEV",
@@ -1848,9 +1997,10 @@
    "early": true,
    "entry_day": "2020-11-16",
    "source": "yahoo",
+   "pre_close_day": "2020-11-13",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "TTD",
@@ -1859,9 +2009,10 @@
    "early": true,
    "entry_day": "2020-11-18",
    "source": "yahoo",
+   "pre_close_day": "2020-11-17",
    "pe_mention": 262.73,
    "eps_ttm": 0.6900000000000001,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "CRM",
@@ -1870,9 +2021,10 @@
    "early": true,
    "entry_day": "2020-11-23",
    "source": "yahoo",
+   "pre_close_day": "2020-11-20",
    "pe_mention": 100.64,
    "eps_ttm": 10.959999999999999,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "DASH",
@@ -1881,9 +2033,10 @@
    "early": true,
    "entry_day": "2020-12-09",
    "source": "yahoo",
+   "pre_close_day": "2020-12-08",
    "pe_mention": null,
    "eps_ttm": 2.4299999999999997,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "MU",
@@ -1892,9 +2045,10 @@
    "early": true,
    "entry_day": "2020-12-09",
    "source": "yahoo",
+   "pre_close_day": "2020-12-08",
    "pe_mention": 30.13,
    "eps_ttm": 74.33,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "EXPE",
@@ -1903,9 +2057,10 @@
    "early": true,
    "entry_day": "2020-12-14",
    "source": "yahoo",
+   "pre_close_day": "2020-12-11",
    "pe_mention": "loss",
    "eps_ttm": 17.09,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "MA",
@@ -1914,9 +2069,10 @@
    "early": true,
    "entry_day": "2020-12-16",
    "source": "yahoo",
+   "pre_close_day": "2020-12-15",
    "pe_mention": 49.79,
    "eps_ttm": 19.119999999999997,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "V",
@@ -1925,9 +2081,10 @@
    "early": true,
    "entry_day": "2020-12-16",
    "source": "yahoo",
+   "pre_close_day": "2020-12-15",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "BIDU",
@@ -1936,9 +2093,10 @@
    "early": true,
    "entry_day": "2020-12-28",
    "source": "yahoo",
+   "pre_close_day": "2020-12-24",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "PANW",
@@ -1947,9 +2105,10 @@
    "early": true,
    "entry_day": "2020-12-28",
    "source": "yahoo",
+   "pre_close_day": "2020-12-24",
    "pe_mention": "loss",
    "eps_ttm": 0.5,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "ASML",
@@ -1958,9 +2117,10 @@
    "early": true,
    "entry_day": "2021-01-19",
    "source": "yahoo",
+   "pre_close_day": "2021-01-15",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "TXN",
@@ -1969,9 +2129,22 @@
    "early": true,
    "entry_day": "2021-01-19",
    "source": "yahoo",
+   "pre_close_day": "2021-01-15",
    "pe_mention": 32.93,
    "eps_ttm": 7.720000000000001,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
+  },
+  {
+   "ticker": "LITE",
+   "ep": 107,
+   "date": "2021-01-20",
+   "early": true,
+   "entry_day": "2021-01-20",
+   "source": "yahoo",
+   "pre_close_day": "2021-01-19",
+   "pe_mention": 48.25,
+   "eps_ttm": -89.46999999999998,
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "AMC",
@@ -1980,9 +2153,10 @@
    "early": true,
    "entry_day": "2021-01-25",
    "source": "yahoo",
+   "pre_close_day": "2021-01-22",
    "pe_mention": "loss",
    "eps_ttm": -0.40000000000000024,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "GME",
@@ -1991,9 +2165,10 @@
    "early": true,
    "entry_day": "2021-01-25",
    "source": "yahoo",
+   "pre_close_day": "2021-01-22",
    "pe_mention": "loss",
    "eps_ttm": 1.54,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "ETSY",
@@ -2002,9 +2177,10 @@
    "early": true,
    "entry_day": "2021-02-10",
    "source": "yahoo",
+   "pre_close_day": "2021-02-09",
    "pe_mention": 124.67,
    "eps_ttm": 8.549999999999999,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "MSTR",
@@ -2013,9 +2189,10 @@
    "early": true,
    "entry_day": "2021-02-10",
    "source": "yahoo",
+   "pre_close_day": "2021-02-09",
    "pe_mention": 8120.67,
    "eps_ttm": -57.71000000000001,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "AFRM",
@@ -2024,9 +2201,10 @@
    "early": true,
    "entry_day": "2021-02-16",
    "source": "yahoo",
+   "pre_close_day": "2021-02-12",
    "pe_mention": null,
    "eps_ttm": 5.77,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "IBM",
@@ -2035,9 +2213,10 @@
    "early": true,
    "entry_day": "2021-02-17",
    "source": "yahoo",
+   "pre_close_day": "2021-02-16",
    "pe_mention": 13.6,
    "eps_ttm": 11.75,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "SNAP",
@@ -2046,9 +2225,10 @@
    "early": true,
    "entry_day": "2021-02-17",
    "source": "yahoo",
+   "pre_close_day": "2021-02-16",
    "pe_mention": "loss",
    "eps_ttm": -0.09000000000000004,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "CVX",
@@ -2057,9 +2237,10 @@
    "early": true,
    "entry_day": "2021-02-22",
    "source": "yahoo",
+   "pre_close_day": "2021-02-19",
    "pe_mention": "loss",
    "eps_ttm": 13.64,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "VOD",
@@ -2068,9 +2249,10 @@
    "early": true,
    "entry_day": "2021-03-03",
    "source": "yahoo",
+   "pre_close_day": "2021-03-02",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "BLK",
@@ -2079,9 +2261,10 @@
    "early": true,
    "entry_day": "2021-03-10",
    "source": "yahoo",
+   "pre_close_day": "2021-03-09",
    "pe_mention": 22.87,
    "eps_ttm": 43.870000000000005,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "AZN",
@@ -2090,9 +2273,10 @@
    "early": true,
    "entry_day": "2021-03-22",
    "source": "yahoo",
+   "pre_close_day": "2021-03-19",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "PDD",
@@ -2101,9 +2285,10 @@
    "early": true,
    "entry_day": "2021-03-22",
    "source": "yahoo",
+   "pre_close_day": "2021-03-19",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "NKE",
@@ -2112,9 +2297,10 @@
    "early": true,
    "entry_day": "2021-03-29",
    "source": "yahoo",
+   "pre_close_day": "2021-03-26",
    "pe_mention": 75.42,
    "eps_ttm": 2.09,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "GS",
@@ -2123,9 +2309,10 @@
    "early": true,
    "entry_day": "2021-03-31",
    "source": "yahoo",
+   "pre_close_day": "2021-03-30",
    "pe_mention": 13.22,
    "eps_ttm": 69.58,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "ASX",
@@ -2134,9 +2321,10 @@
    "early": true,
    "entry_day": "2021-05-03",
    "source": "yahoo",
+   "pre_close_day": "2021-04-30",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "STM",
@@ -2145,9 +2333,22 @@
    "early": true,
    "entry_day": "2021-05-17",
    "source": "yahoo",
+   "pre_close_day": "2021-05-14",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
+  },
+  {
+   "ticker": "SCI",
+   "ep": 145,
+   "date": "2021-06-02",
+   "early": true,
+   "entry_day": "2021-06-02",
+   "source": "yahoo",
+   "pre_close_day": "2021-06-01",
+   "pe_mention": 13.88,
+   "eps_ttm": 4.03,
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "MRVL",
@@ -2156,9 +2357,10 @@
    "early": true,
    "entry_day": "2021-06-30",
    "source": "yahoo",
+   "pre_close_day": "2021-06-29",
    "pe_mention": "loss",
    "eps_ttm": 3.02,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "PEP",
@@ -2167,9 +2369,10 @@
    "early": true,
    "entry_day": "2021-07-19",
    "source": "yahoo",
+   "pre_close_day": "2021-07-16",
    "pe_mention": 26.32,
    "eps_ttm": 7.96,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "DELL",
@@ -2178,9 +2381,10 @@
    "early": true,
    "entry_day": "2021-08-25",
    "source": "yahoo",
+   "pre_close_day": "2021-08-24",
    "pe_mention": 19.78,
    "eps_ttm": 17.19,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "NVAX",
@@ -2189,9 +2393,10 @@
    "early": true,
    "entry_day": "2021-09-15",
    "source": "yahoo",
+   "pre_close_day": "2021-09-14",
    "pe_mention": "loss",
    "eps_ttm": -0.2900000000000002,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "AXP",
@@ -2200,9 +2405,10 @@
    "early": true,
    "entry_day": "2021-11-17",
    "source": "yahoo",
+   "pre_close_day": "2021-11-16",
    "pe_mention": 18.77,
    "eps_ttm": 17.75,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "IVZ",
@@ -2211,9 +2417,10 @@
    "early": true,
    "entry_day": "2021-11-17",
    "source": "yahoo",
+   "pre_close_day": "2021-11-16",
    "pe_mention": 9.86,
    "eps_ttm": -0.6900000000000003,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "ON",
@@ -2222,9 +2429,10 @@
    "early": true,
    "entry_day": "2021-11-29",
    "source": "yahoo",
+   "pre_close_day": "2021-11-26",
    "pe_mention": 41.19,
    "eps_ttm": 1.67,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "COIN",
@@ -2233,9 +2441,10 @@
    "early": true,
    "entry_day": "2021-12-08",
    "source": "yahoo",
+   "pre_close_day": "2021-12-07",
    "pe_mention": null,
    "eps_ttm": -2.77,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   },
   {
    "ticker": "TER",
@@ -2244,9 +2453,10 @@
    "early": true,
    "entry_day": "2021-12-08",
    "source": "yahoo",
+   "pre_close_day": "2021-12-07",
    "pe_mention": 30.21,
    "eps_ttm": 8.7,
-   "eps_basis_date": "2026-11-27"
+   "eps_basis_date": "2026-11-28"
   }
  ],
  "wipeouts": [
@@ -2324,6 +2534,23 @@
    "url": "https://player.soundon.fm/p/954689a5-3096-43a4-a80b-7810b219cef3/episodes/2609268a-7fc2-4c98-bbc0-5008afcaed13",
    "later_episodes": 0,
    "entry_day": "2022-01-12",
+   "excluded": "",
+   "unbuyable": false
+  },
+  {
+   "ticker": "NVTS",
+   "company": "",
+   "company_en": "Navitas Semiconductor Corporation",
+   "kind": "個股",
+   "ep": 213,
+   "early": false,
+   "date": "2022-01-26",
+   "segment": "正題",
+   "quote": "那有很多的快充拆解，Google 的產品、然後可能哪一家的產品，大家拆開來看都發現說裡面用了很多 Navitas 的晶片。",
+   "quote_en": "A lot of fast-charger teardowns, Google's products and others, found that they use a lot of Navitas chips inside.",
+   "url": "https://player.soundon.fm/p/954689a5-3096-43a4-a80b-7810b219cef3/episodes/22311740-4a73-40b7-a38b-760242eaf9e5",
+   "later_episodes": 2,
+   "entry_day": "2022-01-26",
    "excluded": "",
    "unbuyable": false
   },
@@ -2617,16 +2844,16 @@
    "unbuyable": false
   },
   {
-   "ticker": "NVTS",
-   "company": "Navitas",
-   "company_en": "Navitas Semiconductor Corporation",
+   "ticker": "DIOD",
+   "company": "",
+   "company_en": "Diodes Incorporated",
    "kind": "個股",
    "ep": 231,
    "early": false,
    "date": "2022-03-30",
    "segment": "Q&A",
-   "quote": "小弟去年 11 月買了 SQ、SE、PYPL、FB、NVTS，感覺全部都是崩跌飆股。結果不多說，直接被市場教做人。",
-   "quote_en": "\"Last November I bought SQ, SE, PYPL, FB and NVTS; they all felt like crashing high-flyers. Long story short, the market taught me a lesson.\"",
+   "quote": "…定有看到一些 IDM，像是台半、強茂、德微，是美國 Diodes 的，就是美國一家公司叫 Diodes，那它的子公司就是德微，那它也是做這個車用的二極體或者…",
+   "quote_en": "…you'll definitely see some IDMs, like Taiwan Semiconductor, PANJIT and Diodes Taiwan, which belongs to Diodes, a US company; Diodes Taiwan is its subsidiary, and it also makes automotive diodes or…",
    "url": "https://player.soundon.fm/p/954689a5-3096-43a4-a80b-7810b219cef3/episodes/7d09049d-ea4d-41b4-9cd6-f718379421cf",
    "later_episodes": 1,
    "entry_day": "2022-03-30",
@@ -2668,23 +2895,6 @@
    "unbuyable": false
   },
   {
-   "ticker": "SCI",
-   "company": "Service Corporation International",
-   "company_en": "Service Corporation International",
-   "kind": "個股",
-   "ep": 233,
-   "early": false,
-   "date": "2022-04-06",
-   "segment": "正題",
-   "quote": "那些有些東西看起來完全沒有成長性的，像是在 SCI，就是美國在做殯葬業的這家公司，根本就沒有成長性的公司，可是因為就不會有人跟他競爭，做死人生意的，沒有人要…",
-   "quote_en": "Some things look like they have no growth at all, like SCI, the US funeral company. It has no growth, but nobody competes with it. It's the business of the dead; nobody wants…",
-   "url": "https://player.soundon.fm/p/954689a5-3096-43a4-a80b-7810b219cef3/episodes/1058a213-b98d-478a-88be-421871ab821e",
-   "later_episodes": 1,
-   "entry_day": "2022-04-06",
-   "excluded": "",
-   "unbuyable": false
-  },
-  {
    "ticker": "BNDX",
    "company": "Vanguard Total International Bond ETF",
    "company_en": "Vanguard Total International Bond ETF",
@@ -2714,6 +2924,23 @@
    "quote_en": "",
    "url": "https://player.soundon.fm/p/954689a5-3096-43a4-a80b-7810b219cef3/episodes/96829671-3bf6-4c48-8695-af0f43ea5609",
    "later_episodes": 0,
+   "entry_day": "2022-04-11",
+   "excluded": "",
+   "unbuyable": false
+  },
+  {
+   "ticker": "OXY",
+   "company": "",
+   "company_en": "Occidental Petroleum Corporation",
+   "kind": "個股",
+   "ep": 234,
+   "early": false,
+   "date": "2022-04-09",
+   "segment": "Q&A",
+   "quote": "那最近我的油股 OXY 宣布要跟 WES 搞合併，WES 持有者會給 0.574 的 OXY 股價、6.25 的 per share。",
+   "quote_en": "Recently my oil stock OXY announced a merger with WES: WES holders will get 0.574 OXY shares plus 6.25 per share.",
+   "url": "https://player.soundon.fm/p/954689a5-3096-43a4-a80b-7810b219cef3/episodes/96829671-3bf6-4c48-8695-af0f43ea5609",
+   "later_episodes": 6,
    "entry_day": "2022-04-11",
    "excluded": "",
    "unbuyable": false
@@ -2749,23 +2976,6 @@
    "url": "https://player.soundon.fm/p/954689a5-3096-43a4-a80b-7810b219cef3/episodes/370c1264-a349-47a1-86ce-2bd72eb4afc1",
    "later_episodes": 0,
    "entry_day": "2022-05-02",
-   "excluded": "",
-   "unbuyable": false
-  },
-  {
-   "ticker": "OXY",
-   "company": "Occidental Petroleum",
-   "company_en": "Occidental Petroleum Corporation",
-   "kind": "個股",
-   "ep": 241,
-   "early": false,
-   "date": "2022-05-04",
-   "segment": "正題",
-   "quote": "像是買了西方石油（OXY）、買了雪佛龍（CVX），也買了惠普（HPQ）。",
-   "quote_en": "For example, he bought Occidental Petroleum (OXY), bought Chevron (CVX), and also bought HP (HPQ).",
-   "url": "https://player.soundon.fm/p/954689a5-3096-43a4-a80b-7810b219cef3/episodes/e27cc29d-8286-4ef3-ab84-d14b66d5382f",
-   "later_episodes": 5,
-   "entry_day": "2022-05-04",
    "excluded": "",
    "unbuyable": false
   },
@@ -3093,6 +3303,40 @@
    "unbuyable": false
   },
   {
+   "ticker": "HKD",
+   "company": "",
+   "company_en": "AMTD Digital Inc.",
+   "kind": "個股",
+   "ep": 267,
+   "early": false,
+   "date": "2022-08-03",
+   "segment": "Q&A",
+   "quote": "…其實在股圈也是這樣，有些人去看到每天都有股票在噴，像最近噴最兇的一直叫 HKD，大家去找看看，就是短短的 15 天一噴 140 倍，我沒有看過這樣子的股票。",
+   "quote_en": "…it's the same in stocks: some people see a stock spiking every day, like the one spiking hardest lately, HKD. Go look it up: up 140 times in just 15 days. I've never seen a stock like that.",
+   "url": "https://player.soundon.fm/p/954689a5-3096-43a4-a80b-7810b219cef3/episodes/4a167951-7f0f-485d-b290-429f48669418",
+   "later_episodes": 1,
+   "entry_day": "2022-08-03",
+   "excluded": "",
+   "unbuyable": false
+  },
+  {
+   "ticker": "STLA",
+   "company": "",
+   "company_en": "Stellantis N.V. Common Shares",
+   "kind": "個股",
+   "ep": 270,
+   "early": false,
+   "date": "2022-08-13",
+   "segment": "正題",
+   "quote": "那我們就來看一下 Stellantis 的財報跟 guidance，最主要是看它的 guidance、它的 outlook，我覺得是蠻重要的一環。",
+   "quote_en": "So let's look at Stellantis's earnings and guidance. The main thing is its guidance, its outlook; I think that's a pretty important part.",
+   "url": "https://player.soundon.fm/p/954689a5-3096-43a4-a80b-7810b219cef3/episodes/b61a059f-10e4-4a0a-8fbc-42d815bc1e96",
+   "later_episodes": 2,
+   "entry_day": "2022-08-15",
+   "excluded": "",
+   "unbuyable": false
+  },
+  {
    "ticker": "WM",
    "company": "Waste Management",
    "company_en": "Waste Management, Inc.",
@@ -3178,23 +3422,6 @@
    "unbuyable": false
   },
   {
-   "ticker": "STLA",
-   "company": "Stellantis",
-   "company_en": "Stellantis N.V. Common Shares",
-   "kind": "個股",
-   "ep": 271,
-   "early": false,
-   "date": "2022-08-17",
-   "segment": "正題",
-   "quote": "…s. Discovery 也賣掉；那網路巨頭 Google、Meta 全部清掉；電視台、廣播、傳播 Nextstar 賣掉；Stellantis 車商賣掉。",
-   "quote_en": "…sold Discovery too; dumped internet giants Google and Meta entirely; sold the TV, radio and media company Nexstar; sold the carmaker Stellantis.",
-   "url": "https://player.soundon.fm/p/954689a5-3096-43a4-a80b-7810b219cef3/episodes/7fecba44-0589-4bb9-8fba-9163a61a3579",
-   "later_episodes": 1,
-   "entry_day": "2022-08-17",
-   "excluded": "",
-   "unbuyable": false
-  },
-  {
    "ticker": "TOST",
    "company": "Toast",
    "company_en": "Toast, Inc.",
@@ -3226,23 +3453,6 @@
    "later_episodes": 0,
    "entry_day": null,
    "excluded": "2026-10 被 Paramount（Skydance）以每股約 US$31.02 現金收購後下市；yfinance 只剩 1 天，Nasdaq 沒有",
-   "unbuyable": false
-  },
-  {
-   "ticker": "HKD",
-   "company": "AMTD Digital",
-   "company_en": "AMTD Digital Inc.",
-   "kind": "個股",
-   "ep": 272,
-   "early": false,
-   "date": "2022-08-20",
-   "segment": "正題",
-   "quote": "這一波的範圍並不大，但是也創造了另外一個奇蹟，其中一支 ticker 叫做 HKD 的 AMTD Digital，尚乘數科。",
-   "quote_en": "This wave wasn't wide, but it created another miracle: a ticker called HKD, AMTD Digital.",
-   "url": "https://player.soundon.fm/p/954689a5-3096-43a4-a80b-7810b219cef3/episodes/b4905100-5419-4068-9824-77fa5601aeba",
-   "later_episodes": 0,
-   "entry_day": "2022-08-22",
-   "excluded": "",
    "unbuyable": false
   },
   {
@@ -3310,23 +3520,6 @@
    "url": "https://player.soundon.fm/p/954689a5-3096-43a4-a80b-7810b219cef3/episodes/bc7a65bc-40c5-4689-abf6-e8bb231fd8c8",
    "later_episodes": 0,
    "entry_day": "2022-09-07",
-   "excluded": "",
-   "unbuyable": false
-  },
-  {
-   "ticker": "UPS",
-   "company": "UPS",
-   "company_en": "United Parcel Service, Inc.",
-   "kind": "個股",
-   "ep": 280,
-   "early": false,
-   "date": "2022-09-17",
-   "segment": "正題",
-   "quote": "所以除了看 FedEx 之外，我覺得可以看一下 UPS、USPS、Amazon Prime。",
-   "quote_en": "So besides FedEx, I think you can look at UPS, USPS and Amazon Prime.",
-   "url": "https://player.soundon.fm/p/954689a5-3096-43a4-a80b-7810b219cef3/episodes/259f3eda-d550-4407-ae43-b0f857ff2b8c",
-   "later_episodes": 0,
-   "entry_day": "2022-09-19",
    "excluded": "",
    "unbuyable": false
   },
@@ -3443,23 +3636,6 @@
    "segment": "正題",
    "quote": "…盯的可能價值股相關的小型股 ETF，VBR、IGS、AVUV 等等的，AVUV 是偏主動選股，但是這些東西都可以稍微看，就是它是 small valley。",
    "quote_en": "",
-   "url": "https://player.soundon.fm/p/954689a5-3096-43a4-a80b-7810b219cef3/episodes/d86cf7b8-150e-49a7-af3b-b97bb7cc0d00",
-   "later_episodes": 0,
-   "entry_day": "2022-11-02",
-   "excluded": "",
-   "unbuyable": false
-  },
-  {
-   "ticker": "DIOD",
-   "company": "Diodes",
-   "company_en": "Diodes Incorporated",
-   "kind": "個股",
-   "ep": 293,
-   "early": false,
-   "date": "2022-11-02",
-   "segment": "Q&A",
-   "quote": "那德微的母公司是美國的那個 Diodes，所以這些東西是所謂的電動車相關的股票可以看。那再來還有貿聯，車用線束。",
-   "quote_en": "Lite-On Semiconductor's parent company is Diodes in the US, so these are EV-related stocks you can look at. Then there's Bizlink, automotive wire harnesses.",
    "url": "https://player.soundon.fm/p/954689a5-3096-43a4-a80b-7810b219cef3/episodes/d86cf7b8-150e-49a7-af3b-b97bb7cc0d00",
    "later_episodes": 0,
    "entry_day": "2022-11-02",
@@ -3994,6 +4170,23 @@
    "unbuyable": false
   },
   {
+   "ticker": "HPE",
+   "company": "",
+   "company_en": "Hewlett Packard Enterprise Company",
+   "kind": "個股",
+   "ep": 437,
+   "early": false,
+   "date": "2024-03-20",
+   "segment": "Q&A",
+   "quote": "那其他像是 Dell、HPE、台灣的白牌伺服器廠商出貨佔比又大概佔多少比例？感謝癌大，非常愛您。」",
+   "quote_en": "And what about Dell, HPE and Taiwan's white-box server makers, roughly what share of shipments do they have? Thanks, and lots of love.",
+   "url": "https://player.soundon.fm/p/954689a5-3096-43a4-a80b-7810b219cef3/episodes/4401bfef-986c-4402-a220-f52d931e60e1",
+   "later_episodes": 4,
+   "entry_day": "2024-03-20",
+   "excluded": "",
+   "unbuyable": false
+  },
+  {
    "ticker": "APH",
    "company": "Amphenol",
    "company_en": "Amphenol Corporation",
@@ -4007,23 +4200,6 @@
    "url": "https://player.soundon.fm/p/954689a5-3096-43a4-a80b-7810b219cef3/episodes/b867dac5-0319-4c9a-82af-0250c1fbc563",
    "later_episodes": 13,
    "entry_day": "2024-03-27",
-   "excluded": "",
-   "unbuyable": false
-  },
-  {
-   "ticker": "HPE",
-   "company": "Hewlett Packard Enterprise",
-   "company_en": "Hewlett Packard Enterprise Company",
-   "kind": "個股",
-   "ep": 442,
-   "early": false,
-   "date": "2024-04-06",
-   "segment": "正題",
-   "quote": "其實我最近有去做一些部位的調整，我之前在美國的這個 OEM 跟 OEM、然後還有品牌廠的部分，就是持有的 Dell 跟 HPE。",
-   "quote_en": "I've actually adjusted some positions recently. Before, in the US OEMs and brand makers, I held Dell and HPE.",
-   "url": "https://player.soundon.fm/p/954689a5-3096-43a4-a80b-7810b219cef3/episodes/6401533c-a90f-43a0-b54f-7f7c2e7ab05a",
-   "later_episodes": 3,
-   "entry_day": "2024-04-08",
    "excluded": "",
    "unbuyable": false
   },
@@ -4079,23 +4255,6 @@
    "unbuyable": false
   },
   {
-   "ticker": "LITE",
-   "company": "Lumentum",
-   "company_en": "Lumentum Holdings Inc.",
-   "kind": "個股",
-   "ep": 451,
-   "early": false,
-   "date": "2024-05-08",
-   "segment": "正題",
-   "quote": "那 Lumentum 的話，就是 Coherent，它有一些相關的應用，而且同線，就是它可能都有很不錯的一個斬獲。",
-   "quote_en": "As for Lumentum, along with Coherent, it has related applications on the same line, and it may make some very nice gains.",
-   "url": "https://player.soundon.fm/p/954689a5-3096-43a4-a80b-7810b219cef3/episodes/18faa2db-65db-4c72-b5d0-a5b228594b3e",
-   "later_episodes": 17,
-   "entry_day": "2024-05-08",
-   "excluded": "",
-   "unbuyable": false
-  },
-  {
    "ticker": "ACN",
    "company": "Accenture",
    "company_en": "Accenture plc",
@@ -4109,6 +4268,23 @@
    "url": "https://player.soundon.fm/p/954689a5-3096-43a4-a80b-7810b219cef3/episodes/dd5f10d9-b274-42a5-a2ba-aa72cadfea5f",
    "later_episodes": 3,
    "entry_day": "2024-07-15",
+   "excluded": "",
+   "unbuyable": false
+  },
+  {
+   "ticker": "LOGI",
+   "company": "",
+   "company_en": "Logitech International S.A.",
+   "kind": "個股",
+   "ep": 478,
+   "early": false,
+   "date": "2024-08-10",
+   "segment": "正題",
+   "quote": "那原相的話呢，它的本業是做滑鼠的，然後就是滑鼠的晶片，所以我就要看的話就是可能去盯一下雷蛇的狀況是怎麼樣，或者是說 Logitech 的狀況是怎麼樣。",
+   "quote_en": "PixArt's core business is mice, mouse chips, so if I were watching it I'd keep an eye on how Razer is doing, or how Logitech is doing.",
+   "url": "https://player.soundon.fm/p/954689a5-3096-43a4-a80b-7810b219cef3/episodes/bb21c1cc-9fd9-470f-b5b6-823227b14aec",
+   "later_episodes": 1,
+   "entry_day": "2024-08-12",
    "excluded": "",
    "unbuyable": false
   },
@@ -4131,18 +4307,18 @@
   },
   {
    "ticker": "MPWR",
-   "company": "Monolithic Power Systems",
+   "company": "",
    "company_en": "Monolithic Power Systems, Inc.",
    "kind": "個股",
-   "ep": 494,
+   "ep": 493,
    "early": false,
-   "date": "2024-10-05",
+   "date": "2024-10-02",
    "segment": "正題",
-   "quote": "我發現大家都非常推崇一家公司 MPS，MPS 在這個美國的代號是 MPWR。",
-   "quote_en": "I found that everyone highly recommends a company called MPS. Its US ticker is MPWR.",
-   "url": "https://player.soundon.fm/p/954689a5-3096-43a4-a80b-7810b219cef3/episodes/96079f5f-c2b5-4b11-91f7-7c83fc35390b",
-   "later_episodes": 0,
-   "entry_day": "2024-10-07",
+   "quote": "…的話可能會是，不管是 Renesas 或是德州儀器或是 ON Semi 或是 MPS 之類的生意，應該是比較偏向這些外商的工作，就是它比較不會是台系的工作。",
+   "quote_en": "…it would probably be business for Renesas, Texas Instruments, ON Semi or MPS, more for these foreign companies; it's less likely to be Taiwanese work.",
+   "url": "https://player.soundon.fm/p/954689a5-3096-43a4-a80b-7810b219cef3/episodes/a6b1990c-3809-4905-857f-b01a8be248a1",
+   "later_episodes": 1,
+   "entry_day": "2024-10-02",
    "excluded": "",
    "unbuyable": false
   },
@@ -4453,23 +4629,6 @@
    "unbuyable": false
   },
   {
-   "ticker": "LOGI",
-   "company": "Logitech",
-   "company_en": "Logitech International S.A.",
-   "kind": "個股",
-   "ep": 565,
-   "early": false,
-   "date": "2025-06-11",
-   "segment": "正題",
-   "quote": "…年有很多的 PO（採購訂單），所以我們其實像在那個 Logitech 的一個……他不是在財報電話會議裡面，他是在最近有一個 conference 裡面有提到…",
-   "quote_en": "…lots of POs (purchase orders) this year, so actually at Logitech… it wasn't on the earnings call, it was at a recent conference where they mentioned…",
-   "url": "https://player.soundon.fm/p/954689a5-3096-43a4-a80b-7810b219cef3/episodes/2c22f8cb-acc4-475f-9624-ee095f5b717c",
-   "later_episodes": 0,
-   "entry_day": "2025-06-11",
-   "excluded": "",
-   "unbuyable": false
-  },
-  {
    "ticker": "SNDK",
    "company": "SanDisk",
    "company_en": "Sandisk Corporation",
@@ -4505,18 +4664,18 @@
   },
   {
    "ticker": "MP",
-   "company": "MP Materials",
+   "company": "",
    "company_en": "MP Materials Corp.",
    "kind": "個股",
-   "ep": 604,
+   "ep": 602,
    "early": false,
-   "date": "2025-10-25",
+   "date": "2025-10-18",
    "segment": "Q&A",
-   "quote": "然後你現在剛好追進去，不管怎麼樣就直接買右上角，就類似你搞不好那時候買那個 MP，題材對，方向也對，我覺得美國就是會擴大稀土的資產。",
-   "quote_en": "And if you chase it now, you're basically buying at the top right corner, like maybe buying MP back then. The theme was right and the direction was right; I think the US will expand its rare earth assets.",
-   "url": "https://player.soundon.fm/p/954689a5-3096-43a4-a80b-7810b219cef3/episodes/a004db3f-6021-41bc-9c07-080a066e5905",
-   "later_episodes": 0,
-   "entry_day": "2025-10-27",
+   "quote": "類似說像你現在看到那些稀土概念股，什麼 UEC、MP 或什麼的，那這些東西當然有可能就是跟可能核能或是 AI 一樣,它是先噴為敬嘛，然後後面就會有一些營收補償。",
+   "quote_en": "Like the rare-earth concept stocks you see now, UEC, MP or whatever; these may be like nuclear or AI: they spike first, and then some revenue comes later to justify it.",
+   "url": "https://player.soundon.fm/p/954689a5-3096-43a4-a80b-7810b219cef3/episodes/ef1769de-07ea-44cd-9952-fe36df5c2cc5",
+   "later_episodes": 1,
+   "entry_day": "2025-10-20",
    "excluded": "",
    "unbuyable": false
   },
@@ -4572,6 +4731,23 @@
    "unbuyable": false
   },
   {
+   "ticker": "MTSI",
+   "company": "",
+   "company_en": "MACOM Technology Solutions Holdings, Inc.",
+   "kind": "個股",
+   "ep": 644,
+   "early": false,
+   "date": "2026-03-14",
+   "segment": "正題",
+   "quote": "這就跟前面我們看到衛星的訂單狀態一樣，最後我們也是蠻意外的，像那個 MACOM（？）",
+   "quote_en": "It's like the satellite orders we saw earlier; in the end we were quite surprised, like MACOM (?)",
+   "url": "https://player.soundon.fm/p/954689a5-3096-43a4-a80b-7810b219cef3/episodes/926abbbf-322b-40cc-bd74-16ef523a4907",
+   "later_episodes": 2,
+   "entry_day": "2026-03-16",
+   "excluded": "",
+   "unbuyable": false
+  },
+  {
    "ticker": "CRCL",
    "company": "Circle",
    "company_en": "Circle Internet Group, Inc.",
@@ -4585,23 +4761,6 @@
    "url": "https://player.soundon.fm/p/954689a5-3096-43a4-a80b-7810b219cef3/episodes/967f3c90-a910-493a-a15e-826d2f0368ed",
    "later_episodes": 0,
    "entry_day": "2026-03-23",
-   "excluded": "",
-   "unbuyable": false
-  },
-  {
-   "ticker": "MTSI",
-   "company": "MACOM",
-   "company_en": "MACOM Technology Solutions Holdings, Inc.",
-   "kind": "個股",
-   "ep": 653,
-   "early": false,
-   "date": "2026-04-15",
-   "segment": "Q&A",
-   "quote": "…一定有直接跟你講詳細數字，但那時候是——也算是我們發現趨勢就跟大家講，我們發現 MACOM 你做一堆衛星板怎麼不會漲，結果後來 MACOM 直接快速地翻倍。",
-   "quote_en": "…didn't necessarily give you detailed numbers, but at the time we spotted the trend and told everyone: we noticed MACOM, how could it not rise with all those satellite boards? And then MACOM quickly doubled.",
-   "url": "https://player.soundon.fm/p/954689a5-3096-43a4-a80b-7810b219cef3/episodes/3239f800-b064-4ac4-bef6-e7f72021b49f",
-   "later_episodes": 1,
-   "entry_day": "2026-04-15",
    "excluded": "",
    "unbuyable": false
   },
@@ -4721,6 +4880,23 @@
    "url": "https://player.soundon.fm/p/954689a5-3096-43a4-a80b-7810b219cef3/episodes/42301381-6003-4b54-a28d-290a3fd2e258",
    "later_episodes": 0,
    "entry_day": "2026-10-05",
+   "excluded": "",
+   "unbuyable": false
+  },
+  {
+   "ticker": "LHX",
+   "company": "L3Harris",
+   "company_en": "L3Harris Technologies, Inc.",
+   "kind": "個股",
+   "ep": 711,
+   "early": false,
+   "date": "2026-11-04",
+   "segment": "正題",
+   "quote": "那包含像是 L3Harris，用自有的資料去微調開源模型之後，他在 48 個小時內，就超越了原本去使用的那種 Frontier Model，那成本方面是恐怖…",
+   "quote_en": "That includes cases like L3Harris: after fine-tuning an open-source model on its own data, within 48 hours it outperformed the frontier model it had been using, and the cost difference was staggering…",
+   "url": "https://player.soundon.fm/p/954689a5-3096-43a4-a80b-7810b219cef3/episodes/1eea6dc8-17a1-43a4-b3ef-1a2d20ff65b9",
+   "later_episodes": 0,
+   "entry_day": "2026-11-04",
    "excluded": "",
    "unbuyable": false
   },
@@ -5490,6 +5666,23 @@
    "unbuyable": false
   },
   {
+   "ticker": "UPS",
+   "company": "",
+   "company_en": "United Parcel Service, Inc.",
+   "kind": "個股",
+   "ep": 61,
+   "early": true,
+   "date": "2020-08-12",
+   "segment": "正題",
+   "quote": "那貨運的部分我們更別提，現在有很多這種專業的貨運公司，像是這個FedEx，或是像是UPS這樣子。",
+   "quote_en": "Never mind freight: there are now lots of specialized freight companies, like FedEx or UPS.",
+   "url": "https://player.soundon.fm/p/954689a5-3096-43a4-a80b-7810b219cef3/episodes/a3f1a3fa-ca55-4059-93a3-399661a00f3b",
+   "later_episodes": 1,
+   "entry_day": "2020-08-12",
+   "excluded": "",
+   "unbuyable": false
+  },
+  {
    "ticker": "NIO",
    "company": "蔚來",
    "company_en": "NIO Inc. American depositary shares, each representing one",
@@ -6085,6 +6278,23 @@
    "unbuyable": false
   },
   {
+   "ticker": "LITE",
+   "company": "",
+   "company_en": "Lumentum Holdings Inc.",
+   "kind": "個股",
+   "ep": 107,
+   "early": true,
+   "date": "2021-01-20",
+   "segment": "Q&A",
+   "quote": "穩懋大暴漲，那穩懋他確實是 Lidar 相關，他是這個 Lumentum 的供應商，就是在做 VCSEL 的，那就是用在 Lidar 上面。",
+   "quote_en": "WIN Semiconductors surged. WIN really is a lidar play: it's a supplier to Lumentum, making VCSELs, which are used in lidar.",
+   "url": "https://player.soundon.fm/p/954689a5-3096-43a4-a80b-7810b219cef3/episodes/0e026c27-80a9-4a5d-a00f-6692d58df160",
+   "later_episodes": 18,
+   "entry_day": "2021-01-20",
+   "excluded": "",
+   "unbuyable": false
+  },
+  {
    "ticker": "AMC",
    "company": "AMC Entertainment",
    "company_en": "AMC Entertainment Holdings, Inc.",
@@ -6353,6 +6563,23 @@
    "url": "https://player.soundon.fm/p/954689a5-3096-43a4-a80b-7810b219cef3/episodes/08a430be-b275-49d7-b561-e8adf50e9a71",
    "later_episodes": 30,
    "entry_day": "2021-05-17",
+   "excluded": "",
+   "unbuyable": false
+  },
+  {
+   "ticker": "SCI",
+   "company": "",
+   "company_en": "Service Corporation International",
+   "kind": "個股",
+   "ep": 145,
+   "early": true,
+   "date": "2021-06-02",
+   "segment": "正題",
+   "quote": "…保守的，另外一個蠻重要的東西，我回聽之後發現我漏講，就是像 SCI 或是中國相關的殯葬公司，以及龍巖，他們很多是在賺生前契約跟所謂的殯葬服務，就是禮儀服務。",
+   "quote_en": "…conservative on its revenue. Another important thing, which I realized I left out when I listened back, is SCI and the Chinese funeral companies, and Lung Yen; much of their money comes from pre-need contracts and funeral services.",
+   "url": "https://player.soundon.fm/p/954689a5-3096-43a4-a80b-7810b219cef3/episodes/f276e601-3d02-4dab-b8c9-0eeca7ae516a",
+   "later_episodes": 2,
+   "entry_day": "2021-06-02",
    "excluded": "",
    "unbuyable": false
   },

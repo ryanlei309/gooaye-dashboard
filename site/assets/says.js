@@ -349,11 +349,12 @@ const Says = (() => {
   function renderData(summary) {
     const I = summary.insights, t = I.ch1.tests, c2 = I.ch2, c3 = I.ch3;
     // 2026-11-27：大數字改成檔數（第二個仍是百分比）；數字都由程式從 summary.insights 算
-    const pre = c2.median[0], nw = (s) => `<span class="nowrap">${s}</span>`;
+    // 提到前 60 個交易日的真正超額報酬中位數（2026-11-27 改正：終點＝節目發佈前最後收盤、分母＝起點價）；正的是多漲
+    const pre = c2.pre_median, nw = (s) => `<span class="nowrap">${s}</span>`;
     const stocks = (k) => `${k}<span class="f-unit">${T.says.unitStocks}</span>`;
     const facts = [
       { big: stocks(t.wins), text: T.says.fWin(t.wins, t.n, nw) },
-      ...(pre != null ? [{ big: `${pre <= 0 ? "+" : "−"}${Math.abs(Math.round(pre * 100))}%`, text: T.says.fPre(Math.round(c2.pre / 21), pre <= 0, Math.abs(Math.round(pre * 100)), nw) }] : []),
+      ...(pre != null ? [{ big: `${pre >= 0 ? "+" : "−"}${Math.abs(Math.round(pre * 100))}%`, text: T.says.fPre(Math.round(c2.pre / 21), pre >= 0, Math.abs(Math.round(pre * 100)), nw) }] : []),
       { big: stocks(c3.fell20), text: T.says.fFell(c3.n, nw) },
       { big: stocks(c3.doubled), text: T.says.fDoubled(c3.n, nw) },
     ];

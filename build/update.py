@@ -365,6 +365,32 @@ def event_path(s: Series, spy: Series, entry, days):
     return out
 
 
+def pre_excess(s: Series, spy: Series, end):
+    """"Rise above the market in the 60 trading days before the mention" (fixed 2026-11-27): the stock's return from the
+    close 60 trading days before `end` to the close on `end`, minus the same for the S&P 500. `end` is the last close before
+    the episode aired (config "pre_close_day"). The chapter 2 curve is measured against the entry price instead, so its
+    day -60 value is not this number (the old version used it and so divided by the wrong price). None if a close is missing."""
+    days = spy.dates
+    if end is None:
+        return None
+    k = bisect_left(days, end)
+    if k >= len(days) or days[k] != end or k - PRE < 0:
+        return None
+    start = days[k - PRE]
+    closes = dict(zip(s.dates, s.closes))
+    if start not in closes or end not in closes:
+        return None
+    return (closes[end] / closes[start] - 1) - (spy.closes[k] / spy.closes[k - PRE] - 1)
+
+
+def pre_close_day(st: dict, days):
+    """The last close before the episode aired; older configs without it fall back to the trading day before entry."""
+    if st.get("pre_close_day"):
+        return date.fromisoformat(st["pre_close_day"])
+    i = bisect_left(days, date.fromisoformat(st["entry_day"]))
+    return days[i - 1] if i > 0 else None
+
+
 EACH_PRE, EACH_POST = 21, HORIZON  # the chart's "since each mention" mode (2026-11-20): trading days -21..+252
 
 
@@ -420,6 +446,7 @@ def insight_rows(stocks: list[dict], series: dict, spy: Series) -> list[dict]:
         rows.append({"t": t, "ep": st.get("ep"), "date": st["date"], "entry": entry, "exit": end,
                      "buy": s.opens[s.index(entry)], "sell": s.closes[s.index(end)], "ret": ret, "spy_ret": bench, "x": ret - bench,
                      "path": event_path(s, spy, entry, days),
+                     "pre": pre_excess(s, spy, pre_close_day(st, days)),
                      "up": {th: path_metrics(s, entry, end, th)["days_to_up"] for th in UP_TH},
                      "down": {th: path_metrics(s, entry, end, th)["days_to_down"] for th in DOWN_TH},
                      "spy_up": {th: path_metrics(spy, entry, end, th)["days_to_up"] for th in SPY_TH},
@@ -430,6 +457,21 @@ def insight_rows(stocks: list[dict], series: dict, spy: Series) -> list[dict]:
 def tenths(share):
     """0.42 -> 4 ("about four in ten"); halves round up (0.45 -> 5)."""
     return math.floor(share * 10 + 0.5)
+
+
+def ch2_after(med: list, peak_day: int | None) -> str | None:
+    """Which "after the mention" clause the chapter-2 conclusion uses (2026-11-28, user's rule), from the same median
+    curve the text quotes: high point positive and behind the market a year later -> "brief" if the high point is within
+    3 months (rounded to half months like the text: days / 21), else "more"; high point positive but not behind a year
+    later -> "kept"; high point not positive -> "fell" if behind a year later, else "flat"."""
+    if not med or peak_day is None:
+        return None
+    high, end = med[PRE + peak_day] > 0, med[-1] < 0
+    if high and end:
+        return "brief" if math.floor(peak_day / 21 * 2 + 0.5) / 2 <= 3 else "more"
+    if high:
+        return "kept"
+    return "fell" if end else "flat"
 
 
 def insights(stocks: list[dict], series: dict, spy: Series, last_ep_date: str | None, names: dict | None = None) -> dict:
@@ -453,12 +495,18 @@ def insights(stocks: list[dict], series: dict, spy: Series, last_ep_date: str | 
     by_day = list(zip(*paths)) if paths else []
     med = [r6(median(v)) for v in by_day]
     peak = max(range(PRE + 1, PRE + POST + 1), key=lambda i: (med[i], -i)) - PRE if med else None  # first highest day after 0
+    pres = [r["pre"] for r in rows if r["pre"] is not None]
+    pre_med = r6(median(pres)) if pres else None
     ch2 = {"n": len(paths), "pre": PRE, "post": POST,
+           # 2026-11-27: the real pre-mention excess return (start = 60 trading days before, end = last close before airing)
+           "pre_n": len(pres), "pre_median": pre_med, "pre_mean": r6(sum(pres) / len(pres)) if pres else None,
            "median": med, "mean": [r6(sum(v) / len(v)) for v in by_day],
            "q25": [r6(quantile(v, 0.25)) for v in by_day], "q75": [r6(quantile(v, 0.75)) for v in by_day],
            "peak_day": peak,
            # the "it often rose first, kept rising briefly, then fell behind" sentence holds only in this direction
-           "story": bool(med) and med[0] < 0 and med[PRE + peak] > 0 and med[-1] < 0}
+           "story": pre_med is not None and pre_med > 0 and bool(med) and med[PRE + peak] > 0 and med[-1] < 0,
+           # 2026-11-28: the conclusion sentence picks its "after the mention" clause from the numbers (ch2_after)
+           "after": ch2_after(med, peak)}
     key = lambda th: str(round(th * 100))
     ch3 = {"n": n, "days": HORIZON,
            "up": {key(th): hit_curve([r["up"][th] for r in rows], n) for th in UP_TH} if n else {},
@@ -476,7 +524,7 @@ def insights(stocks: list[dict], series: dict, spy: Series, last_ep_date: str | 
     t = ch1["tests"]
     takeaways = None if not n else {
         "win_tenths": tenths(t["wins"] / n), "coin_flip": t["p_value"] >= 0.05, "beat_more": t["wins"] / n > 0.5,
-        "pre_outran": bool(med) and med[0] < 0,
+        "pre_outran": pre_med is not None and pre_med > 0,
         "fell20": ch3["down"]["20"][-1], "fell20_tenths": tenths(ch3["down"]["20"][-1]), "doubled": r6(ch3["doubled"] / n)}
     return {"ch1": ch1, "ch2": ch2, "ch3": ch3, "ch4": ch4, "takeaways": takeaways}
 
@@ -492,9 +540,9 @@ def insight_warnings(ins: dict) -> list[str]:
         out.append(f"數據觀察總結第 1 點：勝率 {t['wins']}/{t['n']}，和 50% 比的 p＝{t['p_value']:.3f}（小於 0.05），"
                    f"不能再寫「和擲銅板沒有明顯差別」，頁面已自動改成「明顯比擲銅板{'好' if k['beat_more'] else '差'}」，請確認文字")
     if not k["pre_outran"]:
-        out.append("數據觀察總結第 2 點：第 2 章提到前 60 天的中位數變成「比大盤少漲」，「孟恭常在股票已經漲了一段之後才聊到」已自動不顯示")
+        out.append("數據觀察總結第 2 點：提到前 60 個交易日的超額報酬中位數變成「比大盤少漲」，「孟恭常在股票已經漲了一段之後才聊到」已自動不顯示")
     if not ins["ch2"]["story"]:
-        out.append("數據觀察第 2 章：方向不再是「提到前多漲、提到後短暫續漲、一年後輸大盤」，「也就是說…」那句已自動不顯示，要改寫")
+        out.append(f"數據觀察第 2 章：方向不再是「提到前多漲、提到後多漲、一年後輸大盤」，「也就是說…」那句已依數字自動改寫（{ins['ch2']['after']}），請確認文字")
     return out
 
 
@@ -537,7 +585,7 @@ def downloads(stocks: list[dict], series: dict, spy: Series, names: dict) -> dic
             name = names.get(r["t"], (r["t"], r["t"]))[0 if lang == "zh" else 1]
             w.writerow([r["t"], name, f"EP{r['ep']}", r["date"], r["entry"].isoformat(), r["exit"].isoformat(),
                         f"{r['buy']:.4f}", f"{r['sell']:.4f}", pct(r["ret"]), pct(r["spy_ret"]), pct(r["x"]),
-                        CSV_YES[lang][0 if r["x"] > 0 else 1], pct(None if r["path"] is None else -r["path"][0]),
+                        CSV_YES[lang][0 if r["x"] > 0 else 1], pct(r["pre"]),
                         *(day(r["up"][th]) for th in UP_TH), *(day(r["down"][th]) for th in DOWN_TH)])
         out[CSV_FILES[lang]] = "\ufeff" + buf.getvalue()  # the BOM lets Excel read the Chinese correctly
     return out

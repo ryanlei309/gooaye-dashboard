@@ -46,7 +46,7 @@ const Chart = (() => {
 
   // 各自起算（第二十一版）：縱軸是和 S&P 500 同期比的報酬差（%）。數字由 update.py 算好（股價檔的 x：第 t 天＝
   // （個股第 t 天收盤 ÷ 進場日開盤 − 1）−（S&P 500 同樣算法），和數據觀察第 2 章同一個算法），這裡只畫。
-  // S&P 500 是 0% 的虛線；背景是第 2 章那批股票每天的中位數（灰線）和中間 50%（灰帶），在 drawBand 畫（不是 uPlot 的線，
+  // S&P 500 是 0% 的虛線；背景是第 2 章那批股票每天的中位數（灰線）和四分位距（灰帶），在 drawBand 畫（不是 uPlot 的線，
   // 滑過去不會變粗、小視窗也不列）。不畫費半，也不需要首次提及的垂直線。還沒滿一年的線尾寫「代號（第 N 天）」
   function buildEach(b, stocks) {
     const xs = Array.from({ length: EACH_PRE + EACH_POST + 1 }, (_, i) => i - EACH_PRE);
@@ -132,7 +132,7 @@ const Chart = (() => {
       `</tbody></table><p class="tip-note">${T.each.note}</p>`;
   }
 
-  // 各自起算的背景（在線的下面）：灰帶＝中間 50%、灰線＝中位數；第 0 天一條直線
+  // 各自起算的背景（在線的下面）：灰帶＝四分位距、灰線＝中位數；第 0 天一條直線
   function drawBand(plot) {
     if (!view.each) return;
     const ctx = plot.ctx, dpr = devicePixelRatio, X = (i) => plot.valToPos(view.xs[i], "x", true), Y = (v) => plot.valToPos(v, "y", true);
