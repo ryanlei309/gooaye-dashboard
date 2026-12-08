@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-Hant" data-root="../">
+<html lang="zh-Hant" data-root="../" data-home="../" data-gc="ryanlei309">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://ryanlei309.goatcounter.com; connect-src 'self' https://ryanlei309.goatcounter.com; form-action 'none'; base-uri 'none'">
 <title>數據觀察：謝孟恭提到的股票</title>
 <meta name="description" content="為什麼贏過 S&amp;P 500 的不多？提到之前股價已經漲了嗎？一年內多少翻倍、多少腰斬？孟恭聊過多少股票？">
 <link rel="alternate" hreflang="zh-Hant" href="https://ryanlei309.github.io/gooaye-dashboard/">
@@ -26,8 +26,22 @@
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body class="page-insights">
-<header class="top">
-  <h1><a href="../" class="home-link">孟恭提到的股票，<span class="nowrap">後來贏過大盤嗎？</span></a></h1>
+<header class="site-head" id="site-head">
+  <a class="brand" href="../">孟恭提到的股票</a>
+  <nav class="site-nav" id="site-nav" aria-label="網站導覽">
+    <a href="../#features" data-sec="features">功能</a>
+    <a href="../#analysis" data-sec="analysis">分析</a>
+    <a href="../#verify" data-sec="verify">驗證</a>
+    <a href="../#faq" data-sec="faq">常見問題</a>
+    <a href="../#about" data-sec="about">關於作者</a>
+  </nav>
+  <div class="site-right">
+    <nav class="lang" aria-label="語言"><a href="./" lang="zh-Hant" hreflang="zh-Hant" aria-current="page">中文</a><span aria-hidden="true">｜</span><a href="../en/insights/" lang="en" hreflang="en">English</a></nav>
+    <a class="cta" href="../tool/">開啟工具</a>
+  </div>
+</header>
+<div class="top">
+  <h1 class="visually-hidden">數據觀察：謝孟恭提到的股票</h1>
   <div class="controls">
     <button type="button" id="menu-btn" class="menu-btn" aria-label="選單" aria-expanded="false" aria-controls="menu-items">
       <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
@@ -36,15 +50,14 @@
       <a href="../#method" class="link-btn">方法與限制</a>
       <a href="../#build" class="link-btn">製作過程</a>
       <a href="./" class="link-btn" aria-current="page">數據觀察</a>
-      <a href="../#tour-1" class="link-btn">導覽</a>
+      <a href="../tool/#tour-1" class="link-btn">導覽</a>
     </div>
-    <nav class="lang" aria-label="語言"><a href="./" lang="zh-Hant" hreflang="zh-Hant" aria-current="page">中文</a><span aria-hidden="true">｜</span><a href="../en/insights/" lang="en" hreflang="en">English</a></nav>
   </div>
   <div class="headline-row">
     <p class="headline" id="headline"></p>
     <p class="dates"><span id="price-date"></span>・<span id="last-ep"></span></p>
   </div>
-</header>
+</div>
 
 <main class="insights">
   <p class="ins-kicker">數據觀察</p>
@@ -55,13 +68,12 @@
 </main>
 
 <footer class="foot">
-  <span>非官方網站，與節目及主持人無關，內容不構成投資建議。</span>
+  <span>本站為個人非官方專案，與《股癌》節目及謝孟恭沒有合作關係。內容不構成投資建議。</span>
+  <span class="views" id="views" hidden><span class="sep" aria-hidden="true">｜</span><span id="views-text"></span></span>
   <span class="sep" aria-hidden="true">｜</span>
-  <a href="../#sources" class="link-btn">資料來源與製作</a>
+  <a href="../#method" class="link-btn">方法與限制</a>
   <span class="sep" aria-hidden="true">｜</span>
-  <span>製作：<a href="https://www.linkedin.com/in/yuan-chun-lei-8b533bb3/" target="_blank" rel="noopener noreferrer">Ryan Lei</a></span>
-  <span class="sep" aria-hidden="true">｜</span>
-  <span>回饋歡迎透過 <a href="https://www.linkedin.com/in/yuan-chun-lei-8b533bb3/" target="_blank" rel="noopener noreferrer">LinkedIn</a> 聯絡</span>
+  <a href="../#build" class="link-btn">製作過程</a>
 </footer>
 
 <dialog id="columns" aria-labelledby="columns-title">
@@ -73,6 +85,7 @@
 </dialog>
 
 <script src="../assets/i18n.js"></script>
+<script src="../assets/views.js"></script>
 <script src="../assets/format.js"></script>
 <script src="../assets/menu.js"></script>
 <script src="../assets/insights.js"></script>

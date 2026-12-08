@@ -3,7 +3,7 @@
 // 每檔一個檔案；首頁開啟時都不載入，點了股票或第一章快到畫面裡才載入。
 "use strict";
 const Says = (() => {
-  let indexP = null, pop = null, popPinned = null, SUMMARY = null;  // SUMMARY：首頁的 summary.json（第一章範例的首次提及日）
+  let indexP = null, pop = null, popPinned = null, SUMMARY = null;  // SUMMARY：首頁的 home.json（第一章範例的首次提及日，2026-12-08 起不讀整份 summary.json）
   const cache = new Map();
   const get = (p) => fetch(ROOT + p).then((r) => { if (!r.ok) throw new Error(p); return r.json(); });
   const num = (n) => Number(n).toLocaleString("en-US");
@@ -221,7 +221,7 @@ const Says = (() => {
     const unit = pickUnit(span, W - pad.l - pad.r), m = buckets(data.items, unit), max = maxOf(m);
     const bars = barsSvg(m, unit, max, { left: pad.l, right: W - pad.r, top: barsTop, x: dateX, inside: small });
     // 首次提及：虛線從股價圖頂端穿過柱狀圖，標籤寫在虛線頂端，靠近邊緣往內放
-    const first = SUMMARY && (SUMMARY.bubbles.find((b) => b.ticker === data.ticker) || {}).date;
+    const first = SUMMARY && (SUMMARY.first || {})[data.ticker];  // 首頁的 home.json：每檔的首次提及日（2026-12-08）
     const fi = first ? dates.findIndex((x) => x >= first) : -1;
     let entry = "";
     if (fi >= 0) {
@@ -312,7 +312,7 @@ const Says = (() => {
       `<h3>${T.says.ch1Example(t, num(data.items.length))}</h3>` +
       `<figure class="says-fig"><div class="ex-chart" id="ex-chart"></div><figcaption id="ex-cap"></figcaption></figure>` +
       `<h3 id="ch1-list-title">${T.says.quotesTitle}</h3><div id="ch1-list"></div>` +
-      `<p class="ch-try"><button type="button" class="link-btn" id="ch1-try">${T.says.ch1Try}</button></p>`;
+      `<p class="ch-try"><a id="ch1-try" href="tool/?s=${encodeURIComponent(t)}">${T.says.ch1Try}</a></p>`;  // 2026-12-08：到工具頁、直接帶入這一檔
     // 列表最多 2 條（沒點柱子＝整檔、點了柱子＝那一格），超過 2 條時下面一個「看全部 N 條」打開彈窗
     let cur = { items: data.items, what: t };
     const show = (items, what, head = "") => {
@@ -335,30 +335,15 @@ const Says = (() => {
     const draw = () => drawExample($("ex-chart"), bench.dates, prices.c, data, pick);
     draw();
     new ResizeObserver(() => { const w = $("ex-chart").clientWidth; if (w && w !== draw.w) { draw.w = w; draw(); } }).observe($("ex-chart"));
-    $("ch1-try").addEventListener("click", () => {
-      const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      $("tool").scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
-      setTimeout(() => Search.open(), reduce ? 0 : 450);
-    });
   }
 
   // 「怎麼算的？」：打開方法與限制，跳到相關段落（dialogs.js 的 data-dialog／data-section）
   const how = (section) => `<button type="button" class="link-btn how" data-dialog="method" data-section="${section}">${T.says.how}</button>`;
 
-  // ── 數據觀察（2026-11-25）：從數據觀察頁挑 4 個重點，一句話加一個大數字（數字都由程式從 summary.insights 算）──
+  // ── 數據觀察（2026-11-25）：說明、數據觀察頁第 2 章的圖、看完整的數據觀察 ──
+  // 2026-12-08 使用者定：這一章的四個大數字拿掉（首頁開頭已經有三個重點，41% 不要出現三次），只留圖和說明
   function renderData(summary) {
-    const I = summary.insights, t = I.ch1.tests, c2 = I.ch2, c3 = I.ch3;
-    // 2026-11-27：大數字改成檔數（第二個仍是百分比）；數字都由程式從 summary.insights 算
-    // 提到前 60 個交易日的真正超額報酬中位數（2026-11-27 改正：終點＝節目發佈前最後收盤、分母＝起點價）；正的是多漲
-    const pre = c2.pre_median, nw = (s) => `<span class="nowrap">${s}</span>`;
-    const stocks = (k) => `${k}<span class="f-unit">${T.says.unitStocks}</span>`;
-    const facts = [
-      { big: stocks(t.wins), text: T.says.fWin(t.wins, t.n, nw) },
-      ...(pre != null ? [{ big: `${pre >= 0 ? "+" : "−"}${Math.abs(Math.round(pre * 100))}%`, text: T.says.fPre(Math.round(c2.pre / 21), pre >= 0, Math.abs(Math.round(pre * 100)), nw) }] : []),
-      { big: stocks(c3.fell20), text: T.says.fFell(c3.n, nw) },
-      { big: stocks(c3.doubled), text: T.says.fDoubled(c3.n, nw) },
-    ];
-    $("chd-findings").innerHTML = facts.map((f) => `<div class="finding"><p class="f-big">${f.big}</p><p class="f-text">${f.text}</p></div>`).join("");
+    const I = summary.insights;
     $("chd-note").innerHTML = `${T.says.dataNote(I.ch1.n)} ${how("m-main")}`;
     // 數據觀察頁第 2 章「提到之前，股價已經漲了嗎？」的圖和說明（2026-11-27 使用者定）：同一份 summary.json、同一段畫圖程式
     // （insights.js）；這一章快到畫面裡才下載那段程式、才畫，首頁開啟時不載入
@@ -387,31 +372,32 @@ const Says = (() => {
   function initChapters(summary) {
     lazy("ch1", () => renderChapter().catch(() => { $("ch1-sub").textContent = T.says.fail; }));
     lazy("chd", () => renderData(summary));
-    const links = [...document.querySelectorAll("#chapnav a[data-ch]")];
+    // 頁首的錨點導覽（2026-12-08 取代章節列）：目前看到的那一段粗體加底線；工具頁的連結指向首頁，這裡找不到那一段就不管
+    const links = [...document.querySelectorAll("#site-nav a[data-sec]")].filter((a) => $(a.dataset.sec));
     const seen = new Map();
     const io = new IntersectionObserver((es) => {
       es.forEach((e) => seen.set(e.target.id, e.isIntersecting));
-      const cur = links.map((a) => a.dataset.ch).filter((id) => seen.get(id)).pop();
-      links.forEach((a) => (a.dataset.ch === cur ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
+      const cur = links.map((a) => a.dataset.sec).filter((id) => seen.get(id)).pop();
+      links.forEach((a) => (a.dataset.sec === cur ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
       // 手機上章節列在自己那一行左右滑：目前那章要捲進看得到的地方（只動章節列，不動整頁）
-      const on = links.find((x) => x.dataset.ch === cur), nav = $("chapnav");
+      const on = links.find((x) => x.dataset.sec === cur), nav = $("site-nav");
       if (on && nav.scrollWidth > nav.clientWidth) {
         const l = on.offsetLeft - nav.offsetLeft, r = l + on.offsetWidth;
         if (l < nav.scrollLeft || r > nav.scrollLeft + nav.clientWidth) nav.scrollLeft = l - 12;
       }
     }, { rootMargin: "-45% 0px -50% 0px" });
-    links.forEach((a) => { const s = $(a.dataset.ch); if (s) io.observe(s); });
+    links.forEach((a) => io.observe($(a.dataset.sec)));
     // 章節列的實際高度給 CSS（scroll-margin-top 用）：跳到一章時標題停在章節列下面，不被蓋住（2026-11-27）
-    const bar = $("chapbar");
+    const bar = $("site-head");  // 2026-12-08：頁首取代章節列
     if (bar) new ResizeObserver(() => document.documentElement.style.setProperty("--chapbar-h", `${bar.offsetHeight}px`)).observe(bar);
     links.forEach((a) => a.addEventListener("click", (e) => {
-      const el = $(a.dataset.ch);
+      const el = $(a.dataset.sec);
       if (!el) return;
       e.preventDefault();
       history.pushState(null, "", a.hash);
       goTo(el);
     }));
-    const first = location.hash && document.querySelector(`.story > [id="${CSS.escape(location.hash.slice(1))}"]`);
+    const first = location.hash && document.querySelector(`.story [id="${CSS.escape(location.hash.slice(1))}"]`);
     if (first) goTo(first);
   }
 

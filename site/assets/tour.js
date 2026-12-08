@@ -6,15 +6,11 @@
 // 導覽開始時暫時選 SMTC 和 VRT（明細顯示 VRT；2026-11-27 從 TEAM 換成 VRT：TEAM 沒有多空判斷，柱狀圖那頁會是空的；VRT 看多、看空都有），
 // 結束或關掉後恢復訪客原本的狀態（app.js 提供 save／demo／restore）。
 // 只在第一次自動打開，看完或關掉後記在瀏覽器裡（localStorage，只存兩個「看過了」的記號，不送出任何資料；瀏覽器不讓存時照樣能用，
-// 只是每次都會打開）。語言：第一次進中文版首頁、瀏覽器語言不是中文時，自動轉到英文版（只轉一次）。導覽裡切換語言＝整個網站切換，
+// 只是每次都會打開）。語言：第一次進中文版、瀏覽器語言不是中文時，自動轉到英文版（只轉一次，route.js）。導覽只在工具頁（2026-12-08）。導覽裡切換語言＝整個網站切換，
 // 切過去後導覽停在同一頁（網址 #tour-頁數）。
 "use strict";
 const Tour = (() => {
-  const KEY_DONE = "gooaye.tour.done", KEY_LANG = "gooaye.lang.checked", PAGES = 9;
-  const store = {
-    get(k) { try { return localStorage.getItem(k); } catch { return null; } },
-    set(k, v) { try { localStorage.setItem(k, v); return true; } catch { return false; } },
-  };
+  const KEY_DONE = "gooaye.tour.done", KEY_LANG = Route.KEY_LANG, PAGES = 9, store = Route.store;  // 存取規則在 route.js
   const TEXT = {
     zh: {
       label: "導覽", next: "下一頁", back: "上一頁", start: "來看看吧！", close: "關閉導覽",
@@ -38,8 +34,8 @@ const Tour = (() => {
         { lines: ["右上角可以找到："], items: ["方法與限制：資料怎麼算、有哪些限制", "製作過程：這個網站怎麼做出來的",
           (f) => `數據觀察：為什麼只有 ${f.win}？更多統計`, "導覽：隨時再看一次", "中文｜English：切換語言"] },
         { title: "那，謝孟恭提到的股票，後來贏過大盤嗎？", note: ["此為非官方網站，與節目及主持人無關，內容不構成投資建議。"] },
-        // 第 8 頁（2026-11-25）：導覽只介紹工具區，最後指向「往下看」的引導
-        { lines: ["往下滑，還有孟恭六年說過的話：", "每一檔股票說了什麼、數據觀察，", "還有心法百科和生活建議。"] },
+        // 最後一頁（2026-12-08 改版）：工具搬到自己的頁面，最後指向「回首頁看分析」
+        { lines: ["回首頁看分析，還有孟恭六年說過的話：", "每一檔股票說了什麼、數據觀察，", "還有心法百科和生活建議。"] },
       ],
     },
     en: {
@@ -63,7 +59,7 @@ const Tour = (() => {
         { lines: ["In the top right:"], items: ["Method: how the numbers are made, and their limits", "How I built this: how this site was made",
           (f) => `Insights: why only ${f.win}? More statistics`, "Tour: replay this tour anytime", "中文｜English: switch language"] },
         { title: "So, did they beat the market?", note: ["Unofficial site, not affiliated with the show or its host.", "Not investment advice."] },
-        { lines: ["Scroll down for what MK said over six years:", "what was said about each stock and the insights,", "plus the principles and life lessons."] },
+        { lines: ["Back on the home page, see the analysis and what MK said over six years:", "what was said about each stock and the insights,", "plus the principles and life lessons."] },
       ],
     },
   }[LANG];
@@ -72,7 +68,7 @@ const Tour = (() => {
                  5: { element: ".says-bars", side: "left" },  // 2026-11-27：柱狀圖
                  6: { element: "#detail", phone: "#detail .cmp-box", side: "left" },
                  7: { element: ".controls", side: "bottom", align: "end" },  // 第十八版：右上角那一排連結
-                 9: { element: ".next-hint", side: "top", align: "center" } };  // 2026-11-25：最後指向「往下看」
+                 9: { element: ".next-hint", side: "top", align: "center" } };  // 最後指向「回首頁看分析」（2026-12-08）
   AREA[7].phone = "#menu-btn";  // 第二十一版：手機上連結收進 ☰，第 6 頁挖亮 ☰（文字不變）
   const phone = matchMedia("(max-width: 600px), (max-height: 500px)");
   let drv = null, ctx = null, saved = null, opener = null;
@@ -93,9 +89,13 @@ const Tour = (() => {
     (p.note ? `<p class="tour-note">${rows(p.note)}</p>` : "");
 
   // 手機：卡片在畫面底部，把亮的區域捲到畫面上方、不被卡片蓋住
+  // 2026-12-08：導覽時頁首不黏在上方（style.css 的 body.driver-active），亮的區域可以用整個畫面高度；
+  // 萬一頁首還黏著，就停在頁首下面，不被它蓋住
   function scrollAbove(el) {
     if (!el || !phone.matches) return;
-    window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - 12), behavior: "instant" });
+    const h = document.getElementById("site-head");
+    const head = h && getComputedStyle(h).position === "sticky" ? h.offsetHeight : 0;
+    window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - head - 12), behavior: "instant" });
   }
 
   // 卡片：左上角中文｜English、右上角 ×、第 2 頁起左下角上一頁、右下角下一頁、最下面五個小點
@@ -177,15 +177,5 @@ const Tour = (() => {
     if (!store.get(KEY_DONE) && !location.hash) open(1);
   }
 
-  // 第一次進中文版、瀏覽器語言不是中文：轉到英文版（只轉一次；瀏覽器不讓記就不轉，免得每次都被轉走）
-  function redirectOnce() {
-    const first = !store.get(KEY_LANG);
-    if (!store.set(KEY_LANG, "1") || !first || LANG !== "zh") return false;
-    const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
-    if (!langs[0] || langs.some((l) => /^zh\b/i.test(l || ""))) return false;
-    location.replace("en/" + location.hash);
-    return true;
-  }
-
-  return { init, redirectOnce };
+  return { init };
 })();

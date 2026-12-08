@@ -3,6 +3,7 @@
 "use strict";
 const LANG = document.documentElement.lang === "en" ? "en" : "zh";
 const ROOT = document.documentElement.dataset.root || "";  // 英文版在 en/，資料要往上一層找
+const HOME = document.documentElement.dataset.home || "";  // 這個語言的首頁（工具頁在 tool/，往上一層；2026-12-08）
 
 const I18N = {
   zh: {
@@ -11,6 +12,7 @@ const I18N = {
     priceDate: (d) => `股價更新至 ${d}`,
     lastEp: (ep) => `集數涵蓋到 EP${ep}`,
     loadFail: "資料讀取失敗，請重新整理",
+    views: (n) => `累計瀏覽 ${n} 次`,  // 頁尾（2026-12-08，GoatCounter；views.js 取到數字才顯示）
     maxPicked: (n) => `最多 ${n} 檔，請先取消一檔`,
     remove: (t) => `取消 ${t}`,
     clearAll: "全部清除",
@@ -115,8 +117,7 @@ const I18N = {
       unitStocks: "檔",
       fWin: (w, n, nw) => `第一次提到後抱一年，<br class="pc-br">${nw(`${n} 檔`)}裡 ${nw(`${w} 檔`)}贏過 ${nw("S&amp;P 500")} 的報酬率`,
       fPre: (m, more, p, nw) => `孟恭第一次提到之前的 ${nw(`${m} 個月`)}，<br class="pc-br">這些股票通常已經比大盤<br class="pc-br">${more ? "多" : "少"}漲了${nw(`約 ${p}%`)}`,
-      fFell: (n, nw) => `一年內曾經跌 ${nw("20%")} 以上`,
-      fDoubled: (n, nw) => `一年內曾經報酬率達 ${nw("100%")}`,
+      fFellOf: (n, nw) => `${nw(`${n} 檔`)}裡，<br class="pc-br">一年內曾經跌 ${nw("20%")} 以上`,  // 首頁三個重點的第三個，大數字是檔數（2026-12-08 使用者定）
       dataNote: (n) => `只算 2022 年起第一次提到、已經滿一年的 ${n} 檔：每一檔各自從第一次提到後買進、抱一年，和同一段時間的 <span class="nowrap">S&amp;P 500</span> 比。`,
       // 2026-11-27：加上觀望（灰色 ●），三個數字都由程式從 says/index.json 算；順序看多、觀望、看空（使用者定）
       ch1Big: (up, bull, down, bear, mid, flat) => `<span class="pair">${up}<span>看多 <strong>${bull}</strong> 次</span></span>` +
@@ -134,7 +135,7 @@ const I18N = {
       allTitle: (what, n) => `${what}${/[A-Za-z0-9]$/.test(what) ? " " : ""}的節目片段（${n} 條）`,
       clearPick: "回到整檔",
       close: "關閉",
-      ch1Try: "換成其他股票看看 ↑",
+      ch1Try: "換成其他股票看看 →",
     },
     // 心法百科、生活建議（2026-11-27）：次數寫「約在 N 集裡說過」；自己寫的字不用「建議」「推薦」
     // 彩蛋「孟恭版投資心路歷程」（2026-11-27）：放在生活建議之後，章節列沒有它
@@ -170,6 +171,7 @@ const I18N = {
     priceDate: (d) => `Prices as of ${d}`,
     lastEp: (ep) => `Episodes through EP${ep}`,
     loadFail: "Could not load the data. Please refresh.",
+    views: (n) => `${n} views in total`,
     maxPicked: (n) => `Up to ${n} stocks. Remove one first.`,
     remove: (t) => `Remove ${t}`,
     clearAll: "Clear all",
@@ -267,8 +269,7 @@ const I18N = {
       unitStocks: "stocks",
       fWin: (w, n, nw) => `held for a year after the first mention,<br class="pc-br"> ${nw(`${w} of ${n}`)} stocks beat the ${nw("S&amp;P 500")}’s return`,
       fPre: (m, more, p, nw) => `in the ${nw(`${m} months`)} before MK first mentioned them,<br class="pc-br"> these stocks had usually already<br class="pc-br"> ${more ? "outrun" : "lagged"} the market by ${nw(`about ${p}%`)}`,
-      fFell: (n, nw) => `fell ${nw("20%")} or more<br class="pc-br"> at some point within a year`,
-      fDoubled: (n, nw) => `returned ${nw("100%")} or more<br class="pc-br"> at some point within a year`,
+      fFellOf: (n, nw) => `of ${nw(`${n} stocks`)} fell ${nw("20%")} or more<br class="pc-br"> at some point within a year`,
       dataNote: (n) => `Only the ${n} stocks first mentioned from 2022 on whose year is complete: each one is bought after its first mention, held for a year, and compared with the <span class="nowrap">S&amp;P 500</span> over the same days.`,
       ch1Big: (up, bull, down, bear, mid, flat) => `<span class="pair">${up}<span>Bullish <strong>${bull}</strong> times</span></span>` +
         `<span class="pair">${mid}<span>Wait-and-see <strong>${flat}</strong> times</span></span>` +
@@ -283,7 +284,7 @@ const I18N = {
       allTitle: (what, n) => `Show clips: ${what} (${n})`,
       clearPick: "Back to all periods",
       close: "Close",
-      ch1Try: "Try another stock ↑",
+      ch1Try: "Try another stock →",
     },
     cycle: {
       kicker: "Easter egg", title: "MK’s Investing Journey", sub: "S&amp;P 500 since 2020 (monthly)",

@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en" data-root="../">
+<html lang="en" data-root="../" data-home="" data-gc="ryanlei309">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://ryanlei309.goatcounter.com; connect-src 'self' https://ryanlei309.goatcounter.com; form-action 'none'; base-uri 'none'">
 <title>Stocks mentioned on the Gooaye podcast: did they beat the market?</title>
 <meta name="description" content="How many stocks mentioned on Gooaye beat the S&amp;P 500? An AI read the transcripts of the Taiwanese investing podcast Gooaye, found the first time each US stock was mentioned, and compared buying it that day with buying the S&amp;P 500.">
 <link rel="alternate" hreflang="zh-Hant" href="https://ryanlei309.github.io/gooaye-dashboard/">
@@ -25,108 +25,72 @@
 <link rel="stylesheet" href="../assets/vendor/uPlot.min.css">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
-<body>
-<div class="tool" id="tool">
-<header class="top">
-  <h1>Stocks mentioned on the Gooaye podcast: <span class="nowrap">did they beat the market?</span></h1>
-  <div class="controls">
-    <button type="button" id="menu-btn" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="menu-items">
-      <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-    </button>
-    <div class="menu-items" id="menu-items">
-      <button type="button" id="method-open" class="link-btn">Method</button>
-      <button type="button" id="build-open" class="link-btn">How I built this</button>
-      <a href="insights/" class="link-btn" id="insights-link">Insights</a>
-      <button type="button" id="tour-open" class="link-btn">Tour</button>
-    </div>
+<body class="page-home">
+<header class="site-head" id="site-head">
+  <a class="brand" href="./">Stocks MK mentioned</a>
+  <nav class="site-nav" id="site-nav" aria-label="Site">
+    <a href="#features" data-sec="features">Features</a>
+    <a href="#analysis" data-sec="analysis">Analysis</a>
+    <a href="#verify" data-sec="verify">Verification</a>
+    <a href="#faq" data-sec="faq">FAQ</a>
+    <a href="#about" data-sec="about">About</a>
+  </nav>
+  <div class="site-right">
     <nav class="lang" aria-label="Language"><a href="../" lang="zh-Hant" hreflang="zh-Hant" data-lang-link>中文</a><span aria-hidden="true">｜</span><a href="./" lang="en" hreflang="en" data-lang-link aria-current="page">English</a></nav>
-  </div>
-  <div class="headline-row">
-    <p class="headline" id="headline"></p>
-    <p class="dates"><span id="price-date"></span>・<span id="last-ep"></span></p>
+    <a class="cta" href="tool/">Open the tool</a>
   </div>
 </header>
-
-<main class="grid">
-  <section class="bubbles-panel" aria-label="Each stock since its first mention, vs the S&amp;P 500">
-    <div class="panel-head">
-      <div class="textseg" role="group" aria-label="View">
-        <button type="button" data-view="bubbles" aria-pressed="true">Bubbles</button>
-        <button type="button" data-view="table" aria-pressed="false">Table</button>
-      </div>
-      <div class="textseg" role="group" aria-label="Table columns" id="table-mode" hidden>
-        <button type="button" data-mode="ret" aria-pressed="true">Returns</button>
-        <button type="button" data-mode="pe" aria-pressed="false">P/E</button>
-      </div>
-      <label class="year-pick">Year:<select id="year" aria-label="Year of first mention"></select><span class="caret" aria-hidden="true">▾</span></label>
-      <button type="button" class="search-btn" id="search-open" aria-label="Search stocks" aria-expanded="false" aria-controls="search-box">
-        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.4 10.4l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-      </button>
-    </div>
-    <div class="search-box" id="search-box" hidden>
-      <input type="search" id="search-input" role="combobox" aria-autocomplete="list" aria-expanded="false"
-             aria-controls="search-results" aria-label="Search stocks" placeholder="Ticker or name, e.g. NVDA, Amazon" autocomplete="off" spellcheck="false">
-      <ul class="search-results" id="search-results" role="listbox" aria-label="Search stocks"></ul>
-    </div>
-    <div class="chips" id="chips"></div>
-    <div class="bubbles-wrap">
-      <div class="bubbles" id="bubbles" tabindex="0" role="group" aria-label="Bubbles, newest mention at the top, older further down"
-           aria-describedby="bubbles-hint"></div>
-      <p class="visually-hidden" id="bubbles-hint">Use the up and down arrow keys, the mouse wheel, or swipe up and down to move through time</p>
-      <p class="when" id="when"></p>
-      <button type="button" class="play" id="play" aria-pressed="true" aria-label="Play">
-        <svg class="i-play" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>
-        <svg class="i-pause" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z" fill="currentColor"/></svg>
-      </button>
-    </div>
-    <div class="table-box" id="table-box" hidden></div>
-  </section>
-
-  <section class="chart-panel" aria-labelledby="chart-title">
-    <h2 id="chart-title" class="visually-hidden">Return chart</h2>
-    <div class="panel-head chart-head">
-      <div class="ranges" role="group" aria-label="Time range" id="ranges"></div>
-    </div>
-    <div class="chart-body">
-      <div class="chart" id="chart" role="img" aria-label="Return chart"></div>
-    </div>
-    <div class="chart-foot">
-      <p class="marks" id="marks"></p>
-      <p class="note" id="chart-note" role="status"></p>
-      <p class="chart-legend" id="chart-legend"></p>
-      <p class="says-foot" id="says-foot"></p>
-    </div>
-  </section>
-
-  <section class="detail" id="detail" aria-live="polite"></section>
-</main>
-<p class="next-hint"><a href="#ch1">Scroll down: what MK said over six years ↓</a></p>
-</div>
-
-<div class="chapbar" id="chapbar">
-  <nav class="chapnav" id="chapnav" aria-label="Chapters">
-    <a href="#tool" data-ch="tool">Tool</a>
-    <a href="#ch1" data-ch="ch1">What MK said</a>
-    <a href="#chd" data-ch="chd">Insights</a>
-    <a href="#ch2" data-ch="ch2">Principles</a>
-    <a href="#ch4" data-ch="ch4">Life lessons</a>
-  </nav>
-  <div class="chap-controls">
-    <nav class="lang lang-long" aria-label="Language"><a href="../" lang="zh-Hant" hreflang="zh-Hant" data-lang-link>中文</a><span aria-hidden="true">｜</span><a href="./" lang="en" hreflang="en" data-lang-link aria-current="page">English</a></nav>
-    <a class="lang-short" href="../" lang="zh-Hant" hreflang="zh-Hant" data-lang-link aria-label="中文">中</a>
-    <button type="button" id="menu-btn2" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="menu-items2">
-      <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-    </button>
-    <div class="menu-items" id="menu-items2">
-      <button type="button" class="link-btn" data-dialog="method">Method</button>
-      <button type="button" class="link-btn" data-dialog="build">How I built this</button>
-      <a href="insights/" class="link-btn">Insights</a>
-      <button type="button" class="link-btn" data-tour>Tour</button>
-    </div>
-  </div>
-</div>
-
 <div class="story">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="hero-text">
+      <h1 id="hero-title">Stocks mentioned on the Gooaye podcast: <span class="nowrap">did they beat the market?</span></h1>
+      <p class="hero-num" id="hero-num"></p>
+      <p class="hero-lead">An AI read the transcripts, found the first time each US stock was mentioned, and compared holding it for 12 months with buying the S&amp;P 500 the same day.</p>
+      <p class="hero-btns"><a class="cta" href="tool/">Open the tool</a><a class="btn2" href="#analysis">See the analysis</a></p>
+      <p class="hero-dates" id="hero-dates"></p>
+      <p class="unofficial">This is a personal, unofficial project. It has no affiliation with the Gooaye podcast or Hsieh Meng-kung.</p>
+    </div>
+    <figure class="hero-shot">
+      <img src="../assets/shots/tool-en.webp" width="390" height="844" alt="The tool on a phone: each bubble is one stock, with a chart comparing it with the S&amp;P 500 below">
+      <figcaption>Illustrative screen</figcaption>
+    </figure>
+  </section>
+  <section class="keyfacts" aria-labelledby="facts-title">
+    <h2 class="visually-hidden" id="facts-title">Three key findings</h2>
+    <div class="findings" id="hero-facts"></div>
+    <p class="ch-note" id="hero-facts-note"></p>
+  </section>
+  <section class="features" id="features" aria-labelledby="features-title">
+    <div class="sec-head"><p class="ch-kicker">Features</p><h2 id="features-title">What you can explore</h2></div>
+    <div class="ft-grid">
+      <article class="ft">
+        <a class="ft-shot" href="tool/" tabindex="-1" aria-hidden="true"><img src="../assets/shots/f-stock-en.webp" alt="" loading="lazy"></a>
+        <h3>Look up any stock</h3>
+        <p>Bubbles and a table list every US stock on the site and how far it is ahead of or behind the S&amp;P 500 since its first mention. Pick one for its chart, how fast it reached +10% within a year, and its biggest gain and drop, or search by ticker or name.</p>
+        <p class="ft-go"><a href="tool/">Open the tool →</a><span class="ft-note">Illustrative screen</span></p>
+      </article>
+      <article class="ft">
+        <a class="ft-shot" href="#ch1" tabindex="-1" aria-hidden="true"><img src="../assets/shots/f-says-en.webp" alt="" loading="lazy"></a>
+        <h3>What MK said</h3>
+        <p>For each stock, whether MK was bullish or bearish on the show, and when. Each item has a one-sentence AI summary, the quote and a link to the episode; bars under the chart show how often MK talked about it each month.</p>
+        <p class="ft-go"><a href="#ch1">See what MK said →</a><span class="ft-note">Illustrative screen</span></p>
+      </article>
+      <article class="ft">
+        <a class="ft-shot" href="#ch2" tabindex="-1" aria-hidden="true"><img src="../assets/shots/f-book-en.webp" alt="" loading="lazy"></a>
+        <h3>Principles</h3>
+        <p>The investing principles MK keeps coming back to, in four groups: trading rules, money and risk, reading markets and stocks, and reviewing mistakes. Open one for the explanation and three quotes.</p>
+        <p class="ft-go"><a href="#ch2">See the principles →</a><span class="ft-note">Illustrative screen</span></p>
+      </article>
+      <article class="ft">
+        <a class="ft-shot" href="#ch4" tabindex="-1" aria-hidden="true"><img src="../assets/shots/f-life-en.webp" alt="" loading="lazy"></a>
+        <h3>Life lessons</h3>
+        <p>Beyond investing, the life lessons MK talks about on the show. Open one for the explanation and quotes.</p>
+        <p class="ft-go"><a href="#ch4">See the life lessons →</a><span class="ft-note">Illustrative screen</span></p>
+      </article>
+    </div>
+  </section>
+  <section class="analysis" id="analysis" aria-labelledby="analysis-title">
+    <div class="sec-head"><p class="ch-kicker">Analysis</p><h2 id="analysis-title">What MK said, and how the stocks did afterward</h2></div>
   <section class="ch" id="ch1" aria-labelledby="ch1-title">
     <div class="ch-open">
       <p class="ch-kicker">What MK said</p>
@@ -140,7 +104,6 @@
     <div class="ch-open">
       <p class="ch-kicker">Insights</p>
       <h2 id="chd-title">How did the stocks MK mentioned do a year later?</h2>
-      <div class="findings" id="chd-findings"></div>
     </div>
     <div class="ch-body ch-more"><p class="ch-note" id="chd-note"></p><div id="chd-fig"></div><p class="ch-try"><a href="insights/">See all the insights →</a></p></div>
   </section>
@@ -161,26 +124,63 @@
     </div>
     <div class="ch-body" id="ch4-body"></div>
   </section>
+  </section>
+<section class="verify" id="verify" aria-labelledby="verify-title">
+  <div class="sec-head"><p class="ch-kicker">Verification</p><h2 id="verify-title">How we make sure the numbers are right</h2></div>
+  <div class="sec-body">
+    <ol class="vf-list">
+      <li><h3>Rules written down before looking at results</h3><p>Before looking at any returns, the main result's method (first mentioned from 2022 on, held 12 months, win rate and median) and the bar the AI had to pass were written down and committed, so the method could not be picked after seeing the results. The AI failed its test and that is published as is: 81.7% on new, unseen episodes, short of the 85% set in advance.</p></li>
+      <li><h3>Two programs checked against each other</h3><p>The public program that updates the site every day and the program on the author's computer are fed the same prices before every deploy, and every stock's return and the main result are compared. The site goes live only when all of them match.</p></li>
+      <li><h3>Independent recalculation</h3><p>A separate checking program that uses none of the site's code recalculates the key numbers from the raw daily prices: the main result, how much stocks had already risen before the mention, falls of 20%, and doubles. All of them match, and each stock's one-year excess return matches to the last digit.</p></li>
+      <li><h3>Review</h3><p>Another AI model (Gemini) and a separate Claude conversation independently reviewed the methods and formulas. The review on Nov 27, 2026 found an error in the “+5%” formula (below) and checked the 5 excluded stocks: their one-year holding periods ended before the takeovers or delistings, so the takeover prices do not apply.</p></li>
+      <li><h3>Manual spot checks</h3><p>The author labeled sampled episodes by hand and compared them with the AI. In “What MK said”, 20 of 20 sampled directions were right, and 19 of another 20 sampled bearish calls. A text search of the transcripts before each first mention found 70 possible missed mentions, and the author judged each one.</p></li>
+      <li><h3>Finding and fixing our own mistakes</h3><p>When an error is found, it is fixed and written into the method notes; two examples are below. The independent recalculation did not catch the “+5%” error, because it copied the same wrong definition. So checks now compare the definitions first, not only whether two programs agree.</p></li>
+    </ol>
+    <div class="vf-table"><table>
+      <caption>Before and after the fixes (figures as of each fix: +5%: Nov 27, 2026; 13 stocks: Nov 28, 2026)</caption>
+      <thead><tr><th scope="col">What was wrong</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">The “+5%” formula: “had already outrun the market before the mention” divided by the entry price instead of the starting price 60 trading days earlier</th><td>median +4.6%, mean +3.4%</td><td>median +5.4%, mean +15.0% (same 81 stocks)</td></tr>
+        <tr><th scope="row">13 first mentions were dated too late: the AI had missed earlier mentions, found by searching the transcripts for confirmed names</th><td>35 of 83 beat the S&amp;P 500 (42.2%)</td><td>33 of 80 (41.25%, shown as 41%)</td></tr>
+      </tbody>
+    </table></div>
+    <p class="sec-more"><button type="button" class="link-btn" data-dialog="method">Full method and limits →</button></p>
+  </div>
+</section>
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <div class="sec-head"><p class="ch-kicker">FAQ</p><h2 id="faq-title">Frequently asked questions</h2></div>
+  <div class="sec-body">
+    <details class="faq-item"><summary>Is this investment advice?</summary><p>No. This is a personal, unofficial project and nothing here is investment advice. Being mentioned is not being recommended: the main result also includes stocks MK criticized or said to avoid. Use the site as a starting point for research, not as a buy or sell signal.</p></details>
+    <details class="faq-item"><summary>Where does the data come from?</summary><p>Transcripts come from a third-party transcript site; episodes whose transcripts were incomplete or misplaced (about 2%) are left out entirely. Prices are Yahoo Finance adjusted prices; earnings per share for P/E come from SEC filings. Every episode links to its official SoundOn page. See <button type="button" class="link-btn" data-dialog="sources">Sources and tools</button> for the full list.</p></details>
+    <details class="faq-item"><summary>How often is it updated?</summary><p>Prices update automatically every day (7 am Taipei time, Monday to Saturday), and returns and the win rate are recalculated. New episodes are added after the author processes them, so “Episodes through” does not change every day.</p></details>
+    <details class="faq-item"><summary>Why only US stocks?</summary><p>Everything is compared with the S&amp;P 500 in US dollars. Taiwanese stocks need Taiwan's own index and the Taiwan dollar; the rules are set, but they have not been added yet.</p></details>
+    <details class="faq-item"><summary>Can the AI make mistakes?</summary><p>Yes. The AI that finds which companies were mentioned was right on 81.7% of accepted mentions in new, unseen episodes, short of the 85% set in advance, and the site says so. First mentions were also confirmed by hand and checked for misses. About 90% of the “What MK said” items are right, about 80% for 2020–2023. One-sentence summaries are written by the AI; the audio is the source of truth.</p></details>
+    <details class="faq-item"><summary>Is this affiliated with the Gooaye podcast?</summary><p>No. This is a personal, unofficial project with no affiliation with the Gooaye podcast or Hsieh Meng-kung, and it uses no logo, cover art or other official visuals of the show. Quotes are one or two sentences (up to 80 characters) and link to the official SoundOn episode page.</p></details>
+  </div>
+</section>
   <section class="egg" id="egg" aria-labelledby="egg-title">
     <div class="egg-head"><p class="ch-kicker" id="egg-kicker"></p><h2 id="egg-title"></h2><p class="egg-sub" id="egg-sub"></p></div>
     <div class="egg-chart" id="egg-chart"></div>
     <p class="egg-hint" id="egg-hint" hidden></p>
     <p class="egg-note" id="egg-note"></p>
   </section>
-  <section class="about" aria-labelledby="about-title">
-    <h2 id="about-title">About these numbers</h2>
-    <p><button type="button" class="link-btn" data-dialog="method">Method</button><span class="sep" aria-hidden="true">｜</span><button type="button" class="link-btn" data-dialog="build">How I built this</button></p>
-  </section>
+<section class="about-me" id="about" aria-labelledby="about-title">
+  <div class="sec-head"><p class="ch-kicker">About</p><h2 id="about-title">About the author</h2></div>
+  <div class="sec-body">
+    <p>I'm Ryan Lei, with a background in accounting, auditing and data science. I'm currently looking for work in Tokyo.</p>
+    <p>I started this project hoping to make a bit more from stocks. But when I reviewed my own stock picks, most of them trailed the market by a little, so I switched to buying the index. That made me curious: would following the stocks mentioned on Gooaye, a podcast I listen to, have done any better?</p>
+    <p>Auditing taught me to ask where a number comes from first, so every number on this site comes with how it was calculated, how it was checked, and its limits. This is a personal, non-commercial project. Feel free to reach out on <a href="https://www.linkedin.com/in/yuan-chun-lei-8b533bb3/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.</p>
+  </div>
+</section>
 </div>
 
 <footer class="foot">
-  <span>Unofficial site, not affiliated with the show or its host. Not investment advice.</span>
+  <span>This is a personal, unofficial project. It has no affiliation with the Gooaye podcast or Hsieh Meng-kung. Not investment advice.</span>
+  <span class="views" id="views" hidden><span class="sep" aria-hidden="true">｜</span><span id="views-text"></span></span>
   <span class="sep" aria-hidden="true">｜</span>
-  <button type="button" id="sources-open" class="link-btn">Sources and tools</button>
+  <button type="button" class="link-btn" data-dialog="method">Method</button>
   <span class="sep" aria-hidden="true">｜</span>
-  <span>Made by <a href="https://www.linkedin.com/in/yuan-chun-lei-8b533bb3/" target="_blank" rel="noopener noreferrer">Ryan Lei</a></span>
-  <span class="sep" aria-hidden="true">｜</span>
-  <span>Feedback welcome via <a href="https://www.linkedin.com/in/yuan-chun-lei-8b533bb3/" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
+  <button type="button" class="link-btn" data-dialog="build">How I built this</button>
 </footer>
 
 <dialog id="method" aria-labelledby="method-title">
@@ -207,22 +207,16 @@
   <div class="dialog-body" id="build-body"></div>
 </dialog>
 
-<template id="tour-lang"><nav class="lang tour-lang" aria-label="Language"><a href="../" lang="zh-Hant" hreflang="zh-Hant" data-tour-lang>中文</a><span aria-hidden="true">｜</span><a href="./" lang="en" hreflang="en" data-tour-lang aria-current="page">English</a></nav></template>
-<script src="../assets/vendor/uPlot.iife.min.js"></script>
-<script src="../assets/vendor/driver-1.3.1.iife.js"></script>
 <script src="../assets/i18n.js"></script>
+<script src="../assets/views.js"></script>
 <script src="../assets/format.js"></script>
+<script src="../assets/route.js"></script>
 <script src="../assets/menu.js"></script>
-<script src="../assets/tour.js"></script>
 <script src="../assets/info.js"></script>
-<script src="../assets/search.js"></script>
 <script src="../assets/dialogs.js"></script>
 <script src="../assets/says.js"></script>
 <script src="../assets/book.js"></script>
 <script src="../assets/cycle.js"></script>
-<script src="../assets/chart.js"></script>
-<script src="../assets/bubbles.js"></script>
-<script src="../assets/table.js"></script>
-<script src="../assets/app.js"></script>
+<script src="../assets/home.js"></script>
 </body>
 </html>

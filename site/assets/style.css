@@ -1,5 +1,6 @@
 /* 規則見 docs/DESIGN.md：米白底、黑字；無襯線＝網站的聲音、襯線＝孟恭的原話（2026-11-27）；紅＝贏、綠＝輸；不用漸層、陰影 */
 :root {
+  --head-h: 56px;  /* 頁首的高度（電腦；手機兩行，見最下面）。工具頁用它算工具區的高度 */
   --bg: #f7f4ec;
   --ink: #1a1a1a;
   --muted: #5c5c5c;
@@ -44,12 +45,18 @@ a { color: var(--ink); text-underline-offset: 3px; }
 /* 電腦、平板橫放：工具區一個畫面，不用捲動；放不下的在自己的框裡捲。
    2026-11-25 單頁往下滑說故事：工具區（.tool）是一個畫面，往下是章節列、第一章…、頁尾，整頁可以往下捲 */
 .tool { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
+/* 2026-12-08 改版：工具頁上面有黏在畫面上方的頁首，工具區是「畫面扣掉頁首」那麼高，電腦上仍然一個畫面看完。
+   只用在左右兩欄的版面：這條規則比下面單欄的「高度跟著內容」更具體，不加 media query 的話手機和平板的工具區會被卡在一個畫面高，
+   內容超出、頁尾蓋在上面、整頁也捲不到底（瀏覽器檢查的手機導覽抓到的根本原因） */
+@media (min-width: 1024px) and (min-height: 600px) {
+  .page-tool .tool { height: calc(100vh - var(--head-h)); height: calc(100dvh - var(--head-h)); }
+}
 
 /* 頂部：標題（和主結論的大數字一樣大）、主結論一句、最壞情況一小行（股價更新日在同一行最右邊） */
 .top {
   --big: 2.1rem;
-  flex: none; display: grid; gap: 0 24px; padding: 10px 24px 6px; border-bottom: 1px solid var(--ink);
-  grid-template-columns: 1fr auto; grid-template-areas: "title controls" "headline headline";
+  flex: none; display: grid; gap: 0 24px; padding: 8px 24px 6px; border-bottom: 1px solid var(--ink);
+  grid-template-columns: 1fr auto; grid-template-areas: "headline controls"; align-items: center;
 }
 .top h1 { grid-area: title; text-align: left; font-size: calc(var(--big) * 1.12); line-height: 1.25; }  /* 第十四版：標題放大約 12% */
 .controls { grid-area: controls; display: flex; flex-wrap: wrap; gap: 0 16px; align-items: center; justify-content: flex-end; }
@@ -261,7 +268,7 @@ dialog::backdrop { background: rgba(26, 26, 26, 0.35); }
    （2026-11-15 第七版：手機橫放原本是左右兩欄，高度只有約 390px，泡泡和走勢圖都太扁，改成和手機直式一樣） */
 @media (max-width: 1023px), (max-height: 599px) {
   .tool { display: block; height: auto; }
-  .top { --big: 1.6rem; padding: 10px 16px 8px; grid-template-areas: "title title" "headline controls"; gap: 2px 12px; }
+  .top { --big: 1.6rem; padding: 8px 16px 8px; gap: 2px 12px; }
   .controls { align-self: end; }
   /* 第十八版：直式排版（平板直放、電腦視窗拉窄）的順序和手機一樣：結論 → 泡泡 → 走勢圖 → 明細 */
   .grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; grid-template-areas: "bubbles" "chart" "detail";
@@ -472,28 +479,8 @@ a.link-btn { display: inline-flex; align-items: center; color: var(--ink); }
 /* ── 單頁往下滑說故事（2026-11-25）：工具區下面一行引導、章節列、第一章「他怎麼說」、第二章以後（製作中） ── */
 .next-hint { flex: none; margin: 0; padding: 6px 24px 8px; text-align: center; font-family: var(--sans); font-size: 0.9rem; }
 .next-hint a { color: var(--muted); }
-/* 章節列：在工具區下面，滑過工具區之後黏在畫面上方（position: sticky，不綁架捲動）。
-   右邊是中英切換和 ☰（方法與限制、製作過程、數據觀察、導覽），往下滑之後也找得到（2026-11-25） */
-.chapbar { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; gap: 0 12px; padding: 4px 16px;
-           background: var(--bg); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
-.chapnav { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 18px;
-           font-family: var(--sans); font-size: 0.92rem; }
-.chap-controls { position: relative; flex: none; display: flex; align-items: center; gap: 4px; font-family: var(--sans); }
-.chap-controls .lang-short { display: none; }
-.chap-controls .menu-btn { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: 0;
-                           background: transparent; color: var(--ink); padding: 0; border-radius: 4px;
-                           margin-right: 0; }  /* 不用頁首 ☰ 的 -8px：章節列右邊只留 4px，手機上會凸出 4px、整頁可以橫向捲動（2026-11-27 修） */
-.chap-controls .menu-btn:hover, .chap-controls .menu-btn[aria-expanded="true"] { background: var(--hover); }
-.chap-controls .menu-items { display: none; }
-.chap-controls .menu-items.open { display: flex; flex-direction: column; align-items: stretch; position: absolute; top: 100%; right: 0; z-index: 50;
-                                  min-width: 11em; padding: 6px 0; background: var(--bg); border: 1px solid var(--ink); }
-.chap-controls .menu-items .link-btn { font-size: 0.95rem; min-height: 44px; padding: 0 16px; text-align: left; display: flex; align-items: center;
-                                       text-decoration: none; color: var(--ink); }
-.chap-controls .menu-items .link-btn:hover { background: var(--hover); }
-.chapnav a { color: var(--muted); text-decoration: none; padding: 4px 2px; white-space: nowrap; }
-.chapnav a[aria-current] { color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
-/* 跳到一章時停在章節列下面（--chapbar-h 是章節列的實際高度，says.js 量；2026-11-27 原本固定 44px，比章節列矮 6px） */
-.ch, .egg { scroll-margin-top: var(--chapbar-h, 50px); }
+/* 跳到一段時停在頁首下面（--chapbar-h 是頁首的實際高度，says.js 量；2026-12-08 頁首取代章節列） */
+.ch, .egg, .story > section { scroll-margin-top: var(--chapbar-h, var(--head-h)); }
 .ch { border-bottom: 1px solid var(--rule); }
 /* 每章開頭：參考 Apple 產品頁——白底、大標題、一個大數字、留白；內容區維持網站原本的資訊密度 */
 .ch-open { background: #fff; text-align: center; padding: 64px 24px 44px; }
@@ -632,12 +619,6 @@ a.link-btn { display: inline-flex; align-items: center; color: var(--ink); }
 .bk-desc { margin: 0 0 6px; font-size: 0.95rem; line-height: 1.6; }
 .bk .says .say:last-child { border-bottom: 0; }
 @media (max-width: 600px), (max-height: 500px) {
-  /* 手機：章節列一行，放不下就在自己的那一行左右滑（整頁不會橫向捲動）；右邊只留「EN／中」和 ☰ */
-  .chapbar { padding: 2px 4px 2px 10px; gap: 0 6px; }
-  .chapnav { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; gap: 0 12px; font-size: 0.8rem; }
-  .chap-controls .lang-long { display: none; }
-  .chap-controls .lang-short { display: inline-flex; align-items: center; justify-content: center; min-width: 32px; height: 40px;
-                               font-size: 0.85rem; font-weight: 700; text-decoration: none; color: var(--ink); }
   .findings { grid-template-columns: 1fr 1fr; gap: 18px 16px; margin-top: 18px; }
   .finding .f-big { font-size: 2.2rem; }
   .finding .f-text { font-size: 0.85rem; }
@@ -706,3 +687,145 @@ a.link-btn { display: inline-flex; align-items: center; color: var(--ink); }
 .egg-zoom { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0; }
 .egg-zoom .dialog-body { overflow: auto; height: calc(100% - 52px); padding: 8px; touch-action: pan-x pan-y pinch-zoom; }
 .egg-zoom-box, .egg-zoom-box .egg-svg { width: 1100px; }
+
+/* ── 每一頁的頁首（2026-12-08 產品首頁改版）：左網站名稱、中間錨點導覽、右中英切換和「開啟工具」；黏在畫面上方 ── */
+.site-head { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; gap: 0 20px; height: var(--head-h);
+             padding: 0 24px; background: var(--bg); border-bottom: 1px solid var(--rule); font-family: var(--sans); }
+.brand { flex: none; font-weight: 700; font-size: 1.05rem; text-decoration: none; white-space: nowrap; }
+.site-nav { flex: 1; min-width: 0; display: flex; justify-content: center; gap: 2px 22px; font-size: 0.95rem; }
+.site-nav a { color: var(--muted); text-decoration: none; padding: 6px 2px; white-space: nowrap; }
+.site-nav a:hover { color: var(--ink); }
+.site-nav a[aria-current] { color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+.site-right { flex: none; display: flex; align-items: center; gap: 14px; }
+/* 「開啟工具」：黑底白字（和導覽最後一頁的按鈕同一種），網站上最顯眼的按鈕 */
+.cta { display: inline-flex; align-items: center; min-height: 38px; padding: 0 16px; border-radius: 4px; background: var(--ink); color: #fff;
+       text-decoration: none; font-weight: 700; font-size: 0.95rem; white-space: nowrap; }
+.cta:hover { background: #000; }
+.cta:focus-visible { outline-offset: 3px; }
+/* 首頁各段的標題（分析、驗證、常見問題…） */
+.sec-head { max-width: 960px; margin: 0 auto; padding: 56px 24px 36px; text-align: center; }
+.sec-head h2 { font-size: 2rem; line-height: 1.3; text-wrap: balance; }
+.analysis { border-bottom: 1px solid var(--rule); }
+
+/* 平板直放、電腦視窗拉窄：導覽放不下就在自己那一行左右滑，整頁不橫向捲動 */
+@media (max-width: 1023px) {
+  .site-head { gap: 0 14px; padding: 0 16px; }
+  .site-nav { justify-content: flex-start; overflow-x: auto; scrollbar-width: none; gap: 2px 16px; }
+  .site-nav::-webkit-scrollbar { display: none; }
+}
+/* 手機：兩行。第一行網站名稱、中英切換、按鈕；第二行錨點導覽（在那一行左右滑） */
+@media (max-width: 600px), (max-height: 500px) {
+  :root { --head-h: 92px; }
+  .site-head { flex-wrap: wrap; align-content: center; gap: 0 10px; padding: 0 12px; }
+  .brand { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 0.98rem; }
+  .site-right { gap: 8px; }
+  .site-right .lang { font-size: 0.85rem; }
+  .cta { min-height: 36px; padding: 0 12px; font-size: 0.9rem; }
+  .site-nav { order: 3; flex: 0 0 100%; font-size: 0.9rem; gap: 2px 18px; }
+  .site-nav a { padding: 8px 2px; }
+  .sec-head { padding: 36px 16px 24px; }
+  .sec-head h2 { font-size: 1.5rem; }
+}
+
+/* ── 首頁開頭（2026-12-08）：左邊標題、大數字、一句說明、兩個按鈕、非官方聲明；右邊工具在手機上的畫面（標「畫面示意」） ── */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px 56px; max-width: 1120px; margin: 0 auto;
+        padding: 56px 32px 40px; }
+.hero h1 { font-size: 2.6rem; line-height: 1.25; text-wrap: balance; }
+.hero-num { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; margin: 24px 0 0; min-height: 4.4rem; }
+.hero-num .num { font-size: 4.2rem; font-weight: 700; line-height: 1.05; }
+.hero-num .label { font-size: 1.15rem; }
+.hero-lead { margin: 16px 0 0; font-size: 1.15rem; line-height: 1.7; max-width: 34em; }
+.hero-btns { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 0; }
+.hero-btns .cta { min-height: 46px; padding: 0 22px; font-size: 1.05rem; }
+.btn2 { display: inline-flex; align-items: center; min-height: 46px; padding: 0 22px; border: 1.5px solid var(--ink); border-radius: 4px;
+        text-decoration: none; font-weight: 700; font-size: 1.05rem; white-space: nowrap; }
+.btn2:hover { background: var(--hover); }
+.hero-dates { margin: 16px 0 0; color: var(--muted); font-size: 0.85rem; min-height: 1.3em; }
+.unofficial { margin: 6px 0 0; color: var(--muted); font-size: 0.85rem; }
+/* 手機畫面：細框、圓角，不用陰影（設計規則）；寬度固定，比例照截圖 390×844 */
+.hero-shot { margin: 0; width: 280px; text-align: center; }
+.hero-shot img { display: block; width: 100%; height: auto; border: 1px solid var(--ink); border-radius: 22px; background: var(--bg); }
+.hero-shot figcaption { margin-top: 8px; color: var(--muted); font-size: 0.8rem; }
+/* 三個重點發現：沿用數據觀察那一章的大數字樣式 */
+.keyfacts { max-width: 1120px; margin: 0 auto; padding: 8px 32px 56px; text-align: center; border-bottom: 1px solid var(--rule); }
+.keyfacts .findings { margin: 0 auto; }
+.keyfacts .f-text { text-wrap: balance; }  /* 手機上一行一個時，最後一行不只剩一個字 */
+.keyfacts .ch-note { max-width: 46em; margin: 22px auto 0; }
+@media (max-width: 900px) {
+  .hero { grid-template-columns: minmax(0, 1fr); padding: 36px 20px 28px; }
+  .hero-shot { justify-self: center; width: 230px; }
+}
+@media (max-width: 600px), (max-height: 500px) {
+  .hero { padding: 26px 16px 24px; gap: 22px; }
+  .hero h1 { font-size: 1.75rem; }
+  .hero-num { margin-top: 16px; min-height: 3rem; }
+  .hero-num .num { font-size: 3rem; }
+  .hero-num .label { font-size: 0.95rem; }
+  .hero-lead { font-size: 1rem; }
+  .hero-btns { margin-top: 20px; }
+  .hero-btns .cta, .btn2 { min-height: 44px; padding: 0 18px; font-size: 1rem; }
+  .hero-shot { width: 200px; }
+  .keyfacts { padding: 4px 16px 36px; }
+  .keyfacts .findings { grid-template-columns: minmax(0, 1fr); gap: 22px; }  /* 三個重點：手機上一個一行，不會剩一個落單 */
+}
+
+/* ── 功能介紹（2026-12-08）：四段，電腦兩欄、手機一欄；圖是從網站截的（site_shots.py），裁成同樣的比例、細框、不用陰影 ── */
+.features { border-bottom: 1px solid var(--rule); padding-bottom: 56px; }
+.ft-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 40px; max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+.ft { min-width: 0; }
+.ft-shot { display: block; }
+.ft-shot img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top left;
+               border: 1px solid var(--panel-line); border-radius: 4px; background: var(--panel); }
+.ft h3 { margin: 16px 0 6px; font-size: 1.3rem; }
+.ft p { margin: 0; line-height: 1.7; }
+.ft-go { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin-top: 10px !important; }
+.ft-go a { font-weight: 700; }
+.ft-note { color: var(--muted); font-size: 0.8rem; }
+@media (max-width: 760px) {
+  .ft-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 0 16px; }
+  .features { padding-bottom: 36px; }
+  .ft h3 { font-size: 1.15rem; }
+}
+
+/* ── 驗證、常見問題、關於作者（2026-12-08）：內容最寬 800px，和數據觀察頁的長文一樣好讀 ── */
+.verify, .faq, .about-me { border-bottom: 1px solid var(--rule); padding-bottom: 48px; }
+.sec-body { max-width: 800px; margin: 0 auto; padding: 0 24px; }
+.vf-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 36px; counter-reset: vf; }
+.vf-list li { counter-increment: vf; }
+.vf-list h3 { margin: 0 0 6px; font-size: 1.1rem; }
+.vf-list h3::before { content: counter(vf) "　"; color: var(--muted); }
+.vf-list p { margin: 0; line-height: 1.7; }
+.vf-table { margin-top: 32px; overflow-x: auto; background: var(--panel); border: 1px solid var(--panel-line); border-radius: 4px; padding: 12px 16px; }
+.vf-table table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.vf-table caption { text-align: left; font-weight: 700; padding-bottom: 6px; }
+.vf-table th, .vf-table td { text-align: left; vertical-align: top; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--rule); line-height: 1.6; }
+.vf-table thead th { color: var(--muted); font-weight: 700; }
+.vf-table tbody th { font-weight: 400; width: 46%; }
+.vf-table tr:last-child th, .vf-table tr:last-child td { border-bottom: 0; }
+.sec-more { margin: 24px 0 0; text-align: center; }
+.sec-more .link-btn { font-size: 1rem; font-weight: 700; }
+/* 常見問題：瀏覽器內建的展開收合（鍵盤、讀屏軟體都能用） */
+.faq-item { border-bottom: 1px solid var(--rule); }
+.faq-item:first-child { border-top: 1px solid var(--rule); }
+.faq-item summary { cursor: pointer; padding: 16px 4px; font-weight: 700; font-size: 1.05rem; list-style: none; display: flex; gap: 12px; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::before { content: "+"; flex: none; width: 1em; color: var(--muted); font-weight: 400; }
+.faq-item[open] summary::before { content: "−"; }
+.faq-item p { margin: 0; padding: 0 4px 18px calc(1em + 16px); line-height: 1.75; }
+.faq-item .link-btn { font-size: inherit; min-height: 0; padding: 0; }
+.about-me .sec-body p { margin: 0 0 14px; font-size: 1.05rem; line-height: 1.85; }
+.foot .views { display: contents; }
+.foot .views[hidden] { display: none !important; }
+@media (max-width: 760px) {
+  .vf-list { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .sec-body { padding: 0 16px; }
+  .verify, .faq, .about-me { padding-bottom: 36px; }
+  .vf-table tbody th { width: auto; }
+}
+/* 頁尾（手機）：聲明自己一行，下一行開頭不出現「｜」（有瀏覽次數時藏它前面的｜，沒有時藏它後面的｜） */
+@media (max-width: 600px), (max-height: 500px) {
+  .foot > span:first-child { flex-basis: 100%; }
+  .foot .views > .sep, .foot .views[hidden] + .sep { display: none; }
+}
+/* 導覽時頁首不黏在上方（2026-12-08）：頁首被變暗、不能點，黏著只會佔掉手機上方 92px，讓亮的區域和卡片擠在一起 */
+body.driver-active .site-head { position: relative; }

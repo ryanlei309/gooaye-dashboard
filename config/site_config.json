@@ -79,7 +79,7 @@
    "pre_close_day": "2022-01-11",
    "pe_mention": null,
    "eps_ttm": 14.86,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "NVTS",
@@ -91,7 +91,7 @@
    "pre_close_day": "2022-01-25",
    "pe_mention": null,
    "eps_ttm": -1.38,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "WOLF",
@@ -103,7 +103,7 @@
    "pre_close_day": "2022-01-25",
    "pe_mention": "loss",
    "eps_ttm": -13.81,
-   "eps_basis_date": "2026-11-28",
+   "eps_basis_date": "2026-12-09",
    "delisted_later": true
   },
   {
@@ -116,7 +116,7 @@
    "pre_close_day": "2022-02-01",
    "pe_mention": 29.76,
    "eps_ttm": 17.55,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "FWONA",
@@ -128,7 +128,7 @@
    "pre_close_day": "2022-02-15",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "NU",
@@ -140,7 +140,7 @@
    "pre_close_day": "2022-02-15",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "RH",
@@ -152,7 +152,7 @@
    "pre_close_day": "2022-02-15",
    "pe_mention": 19.57,
    "eps_ttm": 5.619999999999999,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "DLTR",
@@ -164,7 +164,7 @@
    "pre_close_day": "2022-03-04",
    "pe_mention": 23.79,
    "eps_ttm": 8.2,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "GIS",
@@ -176,7 +176,7 @@
    "pre_close_day": "2022-03-04",
    "pe_mention": 18.64,
    "eps_ttm": -1.6600000000000001,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "JNJ",
@@ -188,7 +188,7 @@
    "pre_close_day": "2022-03-04",
    "pe_mention": 22.05,
    "eps_ttm": 6.58,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "TSN",
@@ -200,7 +200,7 @@
    "pre_close_day": "2022-03-04",
    "pe_mention": 9.14,
    "eps_ttm": 1.28,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "BCS",
@@ -212,7 +212,7 @@
    "pre_close_day": "2022-03-15",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "UI",
@@ -224,7 +224,7 @@
    "pre_close_day": "2022-03-25",
    "pe_mention": 33.39,
    "eps_ttm": 17.71,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "DIOD",
@@ -236,7 +236,7 @@
    "pre_close_day": "2022-03-29",
    "pe_mention": 18.03,
    "eps_ttm": 2.5,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "SIMO",
@@ -248,7 +248,7 @@
    "pre_close_day": "2022-03-29",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "OXY",
@@ -260,7 +260,7 @@
    "pre_close_day": "2022-04-08",
    "pe_mention": 36.66,
    "eps_ttm": 7.42,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "UAL",
@@ -272,7 +272,7 @@
    "pre_close_day": "2022-04-26",
    "pe_mention": "loss",
    "eps_ttm": 10.91,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "MXL",
@@ -284,7 +284,7 @@
    "pre_close_day": "2022-05-06",
    "pe_mention": 45.46,
    "eps_ttm": -0.37000000000000016,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "MDT",
@@ -295,8 +295,8 @@
    "source": "yahoo",
    "pre_close_day": "2022-05-17",
    "pe_mention": 28.53,
-   "eps_ttm": 4.06,
-   "eps_basis_date": "2026-11-28"
+   "eps_ttm": 5.19,
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "MNDY",
@@ -308,7 +308,7 @@
    "pre_close_day": "2022-05-17",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "NOW",
@@ -320,7 +320,7 @@
    "pre_close_day": "2022-05-17",
    "pe_mention": 378.21,
    "eps_ttm": 1.39,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "VRSN",
@@ -332,7 +332,7 @@
    "pre_close_day": "2022-06-14",
    "pe_mention": 23.08,
    "eps_ttm": 9.3,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "AIG",
@@ -344,7 +344,7 @@
    "pre_close_day": "2022-07-29",
    "pe_mention": 4.42,
    "eps_ttm": 6.1499999999999995,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "HKD",
@@ -356,7 +356,7 @@
    "pre_close_day": "2022-08-02",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "STLA",
@@ -368,7 +368,7 @@
    "pre_close_day": "2022-08-12",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "WM",
@@ -380,7 +380,7 @@
    "pre_close_day": "2022-08-12",
    "pe_mention": 33.8,
    "eps_ttm": 7.62,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "CVNA",
@@ -392,7 +392,7 @@
    "pre_close_day": "2022-08-16",
    "pe_mention": null,
    "eps_ttm": 2.0738,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "GEO",
@@ -404,7 +404,7 @@
    "pre_close_day": "2022-08-16",
    "pe_mention": 16.31,
    "eps_ttm": 1.25,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "NXST",
@@ -416,7 +416,7 @@
    "pre_close_day": "2022-08-16",
    "pe_mention": 9.28,
    "eps_ttm": 11.049999999999999,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "S",
@@ -427,8 +427,8 @@
    "source": "yahoo",
    "pre_close_day": "2022-08-16",
    "pe_mention": "loss",
-   "eps_ttm": -1.02,
-   "eps_basis_date": "2026-11-28"
+   "eps_ttm": -0.9600000000000001,
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "TOST",
@@ -440,7 +440,7 @@
    "pre_close_day": "2022-08-16",
    "pe_mention": "loss",
    "eps_ttm": 0.93,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "BX",
@@ -452,7 +452,7 @@
    "pre_close_day": "2022-08-23",
    "pe_mention": 18.79,
    "eps_ttm": 4.49,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "SNPS",
@@ -464,7 +464,7 @@
    "pre_close_day": "2022-09-02",
    "pe_mention": 49.67,
    "eps_ttm": 5.709999999999999,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "VWAGY",
@@ -476,7 +476,7 @@
    "pre_close_day": "2022-09-06",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "KLAC",
@@ -488,7 +488,7 @@
    "pre_close_day": "2022-10-07",
    "pe_mention": 13.66,
    "eps_ttm": 3.99,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "LRCX",
@@ -500,7 +500,7 @@
    "pre_close_day": "2022-10-14",
    "pe_mention": 9.63,
    "eps_ttm": 6.709999999999999,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "LNG",
@@ -512,7 +512,7 @@
    "pre_close_day": "2022-10-18",
    "pe_mention": "loss",
    "eps_ttm": 14.160000000000002,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "PI",
@@ -524,7 +524,7 @@
    "pre_close_day": "2022-11-04",
    "pe_mention": "loss",
    "eps_ttm": -0.30999999999999994,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "LSCC",
@@ -536,7 +536,7 @@
    "pre_close_day": "2022-11-22",
    "pe_mention": 65.04,
    "eps_ttm": 0.32,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "FTNT",
@@ -548,7 +548,7 @@
    "pre_close_day": "2023-02-10",
    "pe_mention": 65.67,
    "eps_ttm": 3.07,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "PLAB",
@@ -560,7 +560,7 @@
    "pre_close_day": "2023-03-24",
    "pe_mention": 9.12,
    "eps_ttm": 2.83,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "SMCI",
@@ -572,7 +572,7 @@
    "pre_close_day": "2023-04-14",
    "pe_mention": 10.47,
    "eps_ttm": 4.75,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "GLW",
@@ -584,7 +584,7 @@
    "pre_close_day": "2023-06-02",
    "pe_mention": 29.29,
    "eps_ttm": 2.46,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "AAOI",
@@ -596,7 +596,7 @@
    "pre_close_day": "2023-06-30",
    "pe_mention": "loss",
    "eps_ttm": -0.42000000000000004,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "CLS",
@@ -608,7 +608,7 @@
    "pre_close_day": "2023-09-15",
    "pe_mention": null,
    "eps_ttm": 10.55,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "ESTC",
@@ -620,7 +620,7 @@
    "pre_close_day": "2023-10-06",
    "pe_mention": "loss",
    "eps_ttm": 3.9800000000000004,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "CHPT",
@@ -631,8 +631,8 @@
    "source": "yahoo",
    "pre_close_day": "2023-10-24",
    "pe_mention": "loss",
-   "eps_ttm": -7.17,
-   "eps_basis_date": "2026-11-28"
+   "eps_ttm": -5.83,
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "FLEX",
@@ -644,7 +644,7 @@
    "pre_close_day": "2023-10-27",
    "pe_mention": 14.69,
    "eps_ttm": 2.77,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "JBL",
@@ -656,7 +656,7 @@
    "pre_close_day": "2023-10-27",
    "pe_mention": 20.0,
    "eps_ttm": 9.75,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "FN",
@@ -668,7 +668,7 @@
    "pre_close_day": "2023-11-21",
    "pe_mention": 24.54,
    "eps_ttm": 13.25,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "VRT",
@@ -680,7 +680,7 @@
    "pre_close_day": "2024-02-23",
    "pe_mention": 55.72,
    "eps_ttm": 5.35,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "SYNA",
@@ -692,7 +692,7 @@
    "pre_close_day": "2024-03-05",
    "pe_mention": "loss",
    "eps_ttm": -12.54,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "COHR",
@@ -704,7 +704,7 @@
    "pre_close_day": "2024-03-08",
    "pe_mention": "loss",
    "eps_ttm": 4.83,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "HPE",
@@ -716,7 +716,7 @@
    "pre_close_day": "2024-03-19",
    "pe_mention": 11.68,
    "eps_ttm": 1.94,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "APH",
@@ -728,7 +728,7 @@
    "pre_close_day": "2024-03-26",
    "pe_mention": 37.07,
    "eps_ttm": 2.295,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "STX",
@@ -740,7 +740,7 @@
    "pre_close_day": "2024-04-05",
    "pe_mention": "loss",
    "eps_ttm": 19.06,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "WDC",
@@ -752,7 +752,7 @@
    "pre_close_day": "2024-04-05",
    "pe_mention": "loss",
    "eps_ttm": 25.84,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "ETN",
@@ -764,7 +764,7 @@
    "pre_close_day": "2024-04-19",
    "pe_mention": 38.42,
    "eps_ttm": 10.0,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "ACN",
@@ -776,7 +776,7 @@
    "pre_close_day": "2024-07-12",
    "pe_mention": 29.11,
    "eps_ttm": 13.56,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "LOGI",
@@ -788,7 +788,7 @@
    "pre_close_day": "2024-08-09",
    "pe_mention": 19.69,
    "eps_ttm": 5.55,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "MPWR",
@@ -800,7 +800,7 @@
    "pre_close_day": "2024-10-01",
    "pe_mention": 109.39,
    "eps_ttm": 18.15,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "CEG",
@@ -812,7 +812,7 @@
    "pre_close_day": "2024-11-01",
    "pe_mention": 24.88,
    "eps_ttm": 12.48,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "D",
@@ -824,7 +824,7 @@
    "pre_close_day": "2024-11-01",
    "pe_mention": 20.22,
    "eps_ttm": 3.01,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "DJT",
@@ -836,7 +836,7 @@
    "pre_close_day": "2024-11-01",
    "pe_mention": null,
    "eps_ttm": -3.33,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "EBAY",
@@ -848,7 +848,7 @@
    "pre_close_day": "2024-11-15",
    "pe_mention": 15.55,
    "eps_ttm": 4.6,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "HUBS",
@@ -860,7 +860,7 @@
    "pre_close_day": "2024-11-29",
    "pe_mention": "loss",
    "eps_ttm": 4.18,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "ALAB",
@@ -872,7 +872,7 @@
    "pre_close_day": "2024-12-03",
    "pe_mention": null,
    "eps_ttm": 2.51,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "SOUN",
@@ -884,7 +884,7 @@
    "pre_close_day": "2024-12-03",
    "pe_mention": "loss",
    "eps_ttm": -0.44,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "SSTK",
@@ -896,7 +896,7 @@
    "pre_close_day": "2024-12-17",
    "pe_mention": 29.18,
    "eps_ttm": -11.41,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "HIMX",
@@ -908,7 +908,7 @@
    "pre_close_day": "2025-02-14",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "ENPH",
@@ -920,7 +920,7 @@
    "pre_close_day": "2025-02-18",
    "pe_mention": 88.48,
    "eps_ttm": 0.67,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "SEDG",
@@ -932,7 +932,7 @@
    "pre_close_day": "2025-02-18",
    "pe_mention": "loss",
    "eps_ttm": -3.8,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "WIX",
@@ -944,7 +944,7 @@
    "pre_close_day": "2025-03-28",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "DUOL",
@@ -956,7 +956,7 @@
    "pre_close_day": "2025-05-02",
    "pe_mention": 243.41,
    "eps_ttm": 3.08,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "AVAV",
@@ -968,7 +968,7 @@
    "pre_close_day": "2025-06-03",
    "pe_mention": 160.95,
    "eps_ttm": -4.0600000000000005,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "CRDO",
@@ -979,8 +979,8 @@
    "source": "yahoo",
    "pre_close_day": "2025-06-03",
    "pe_mention": 7646.0,
-   "eps_ttm": 2.84,
-   "eps_basis_date": "2026-11-28"
+   "eps_ttm": 3.1999999999999997,
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "SNDK",
@@ -992,7 +992,7 @@
    "pre_close_day": "2025-09-05",
    "pe_mention": null,
    "eps_ttm": 15.701250000000002,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "NBIS",
@@ -1004,7 +1004,7 @@
    "pre_close_day": "2025-09-09",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "MP",
@@ -1016,7 +1016,7 @@
    "pre_close_day": "2025-10-17",
    "pe_mention": "loss",
    "eps_ttm": -0.19999999999999993,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "ONDS",
@@ -1028,7 +1028,7 @@
    "pre_close_day": "2025-11-04",
    "pe_mention": "loss",
    "eps_ttm": -0.08999999999999994,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "SBLK",
@@ -1040,7 +1040,7 @@
    "pre_close_day": "2025-12-02",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "AXTI",
@@ -1052,7 +1052,7 @@
    "pre_close_day": "2026-01-09",
    "pe_mention": "loss",
    "eps_ttm": 0.44000000000000006,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "MTSI",
@@ -1064,7 +1064,7 @@
    "pre_close_day": "2026-03-13",
    "pe_mention": 101.77,
    "eps_ttm": 4.31,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "CRCL",
@@ -1076,7 +1076,7 @@
    "pre_close_day": "2026-03-20",
    "pe_mention": "loss",
    "eps_ttm": 4.63,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "VPG",
@@ -1088,7 +1088,7 @@
    "pre_close_day": "2026-04-17",
    "pe_mention": 132.9,
    "eps_ttm": -0.24999999999999992,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "TEAM",
@@ -1100,7 +1100,7 @@
    "pre_close_day": "2026-05-01",
    "pe_mention": "loss",
    "eps_ttm": 0.33999999999999997,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "FLY",
@@ -1112,7 +1112,7 @@
    "pre_close_day": "2026-06-12",
    "pe_mention": "loss",
    "eps_ttm": 6.09,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "RKLB",
@@ -1124,7 +1124,7 @@
    "pre_close_day": "2026-06-12",
    "pe_mention": "loss",
    "eps_ttm": -0.36,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "IREN",
@@ -1136,7 +1136,7 @@
    "pre_close_day": "2026-07-31",
    "pe_mention": 61.15,
    "eps_ttm": -3.96,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "SMTC",
@@ -1148,7 +1148,7 @@
    "pre_close_day": "2026-10-02",
    "pe_mention": "loss",
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "LHX",
@@ -1160,7 +1160,7 @@
    "pre_close_day": "2026-11-03",
    "pe_mention": 24.23,
    "eps_ttm": 10.719999999999999,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "DIS",
@@ -1172,7 +1172,7 @@
    "pre_close_day": "2020-02-28",
    "pe_mention": 19.17,
    "eps_ttm": 5.63,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "NFLX",
@@ -1184,7 +1184,7 @@
    "pre_close_day": "2020-02-28",
    "pe_mention": 92.26,
    "eps_ttm": 3.46,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "TSLA",
@@ -1196,7 +1196,7 @@
    "pre_close_day": "2020-02-28",
    "pe_mention": "loss",
    "eps_ttm": 0.91,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "BA",
@@ -1208,7 +1208,7 @@
    "pre_close_day": "2020-03-02",
    "pe_mention": "loss",
    "eps_ttm": 9.659999999999998,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "BRK-B",
@@ -1220,7 +1220,7 @@
    "pre_close_day": "2020-03-02",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "MMM",
@@ -1232,7 +1232,7 @@
    "pre_close_day": "2020-03-02",
    "pe_mention": 18.6,
    "eps_ttm": 6.71,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "AMZN",
@@ -1244,7 +1244,7 @@
    "pre_close_day": "2020-03-05",
    "pe_mention": 82.62,
    "eps_ttm": 12.37,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "GOOGL",
@@ -1256,7 +1256,7 @@
    "pre_close_day": "2020-03-05",
    "pe_mention": 26.36,
    "eps_ttm": 19.16,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "TSM",
@@ -1268,7 +1268,7 @@
    "pre_close_day": "2020-03-06",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "RYAAY",
@@ -1280,7 +1280,7 @@
    "pre_close_day": "2020-03-10",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "AAPL",
@@ -1292,7 +1292,7 @@
    "pre_close_day": "2020-03-13",
    "pe_mention": 19.13,
    "eps_ttm": 8.98,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "MSFT",
@@ -1304,7 +1304,7 @@
    "pre_close_day": "2020-03-16",
    "pe_mention": 25.53,
    "eps_ttm": 19.15,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "F",
@@ -1316,7 +1316,7 @@
    "pre_close_day": "2020-03-25",
    "pe_mention": 262.5,
    "eps_ttm": -1.97,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "TTWO",
@@ -1328,7 +1328,7 @@
    "pre_close_day": "2020-03-25",
    "pe_mention": 38.8,
    "eps_ttm": -1.29,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "WMT",
@@ -1339,8 +1339,8 @@
    "source": "yahoo",
    "pre_close_day": "2020-03-25",
    "pe_mention": 21.16,
-   "eps_ttm": 2.7600000000000002,
-   "eps_basis_date": "2026-11-28"
+   "eps_ttm": 2.6100000000000003,
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "ZM",
@@ -1352,7 +1352,7 @@
    "pre_close_day": "2020-03-25",
    "pe_mention": 1764.37,
    "eps_ttm": 9.82,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "SBUX",
@@ -1364,7 +1364,7 @@
    "pre_close_day": "2020-04-02",
    "pe_mention": 20.6,
    "eps_ttm": 2.21,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "META",
@@ -1376,7 +1376,7 @@
    "pre_close_day": "2020-04-03",
    "pe_mention": 25.75,
    "eps_ttm": 29.32,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "MS",
@@ -1388,7 +1388,7 @@
    "pre_close_day": "2020-04-06",
    "pe_mention": 7.12,
    "eps_ttm": 12.600000000000001,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "BABA",
@@ -1400,7 +1400,7 @@
    "pre_close_day": "2020-04-16",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "SPOT",
@@ -1412,7 +1412,7 @@
    "pre_close_day": "2020-04-24",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "SWKS",
@@ -1424,7 +1424,7 @@
    "pre_close_day": "2020-04-28",
    "pe_mention": 22.22,
    "eps_ttm": 1.14,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "PYPL",
@@ -1436,7 +1436,7 @@
    "pre_close_day": "2020-05-01",
    "pe_mention": 59.74,
    "eps_ttm": 5.24,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "AMD",
@@ -1448,7 +1448,7 @@
    "pre_close_day": "2020-05-15",
    "pe_mention": 126.95,
    "eps_ttm": 4.6,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "AMKR",
@@ -1460,7 +1460,7 @@
    "pre_close_day": "2020-05-15",
    "pe_mention": 11.64,
    "eps_ttm": 2.4699999999999998,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "INTC",
@@ -1472,7 +1472,7 @@
    "pre_close_day": "2020-05-15",
    "pe_mention": 11.63,
    "eps_ttm": -2.39,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "LMT",
@@ -1484,7 +1484,7 @@
    "pre_close_day": "2020-05-15",
    "pe_mention": 17.14,
    "eps_ttm": 28.15,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "NVDA",
@@ -1496,7 +1496,7 @@
    "pre_close_day": "2020-05-15",
    "pe_mention": 77.44,
    "eps_ttm": 7.91,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "SPCE",
@@ -1508,7 +1508,7 @@
    "pre_close_day": "2020-05-26",
    "pe_mention": "loss",
    "eps_ttm": -2.200000000000001,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "BILI",
@@ -1520,7 +1520,7 @@
    "pre_close_day": "2020-06-09",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "C",
@@ -1532,7 +1532,7 @@
    "pre_close_day": "2020-06-09",
    "pe_mention": 7.74,
    "eps_ttm": 10.27,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "HPQ",
@@ -1543,8 +1543,8 @@
    "source": "yahoo",
    "pre_close_day": "2020-06-09",
    "pe_mention": 8.28,
-   "eps_ttm": 2.6199999999999997,
-   "eps_basis_date": "2026-11-28"
+   "eps_ttm": 2.62,
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "SONY",
@@ -1556,7 +1556,7 @@
    "pre_close_day": "2020-06-09",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "CHT",
@@ -1568,7 +1568,7 @@
    "pre_close_day": "2020-06-23",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "FSLY",
@@ -1580,7 +1580,7 @@
    "pre_close_day": "2020-06-23",
    "pe_mention": "loss",
    "eps_ttm": -0.4,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "SHOP",
@@ -1592,7 +1592,7 @@
    "pre_close_day": "2020-06-23",
    "pe_mention": null,
    "eps_ttm": 1.65,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "JD",
@@ -1604,7 +1604,7 @@
    "pre_close_day": "2020-07-02",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "GRMN",
@@ -1616,7 +1616,7 @@
    "pre_close_day": "2020-07-31",
    "pe_mention": 20.49,
    "eps_ttm": 10.41,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "PINS",
@@ -1628,7 +1628,7 @@
    "pre_close_day": "2020-07-31",
    "pe_mention": "loss",
    "eps_ttm": 0.24999999999999997,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "TWLO",
@@ -1640,7 +1640,7 @@
    "pre_close_day": "2020-07-31",
    "pe_mention": "loss",
    "eps_ttm": 7.97,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "AVGO",
@@ -1652,7 +1652,7 @@
    "pre_close_day": "2020-08-04",
    "pe_mention": 58.95,
    "eps_ttm": 7.84,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "COST",
@@ -1664,7 +1664,7 @@
    "pre_close_day": "2020-08-04",
    "pe_mention": 40.67,
    "eps_ttm": 20.76,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "NOC",
@@ -1676,7 +1676,7 @@
    "pre_close_day": "2020-08-04",
    "pe_mention": 23.19,
    "eps_ttm": 31.65,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "FDX",
@@ -1688,7 +1688,7 @@
    "pre_close_day": "2020-08-11",
    "pe_mention": 41.3,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "MRNA",
@@ -1700,7 +1700,7 @@
    "pre_close_day": "2020-08-11",
    "pe_mention": "loss",
    "eps_ttm": -7.09,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "UPS",
@@ -1712,7 +1712,7 @@
    "pre_close_day": "2020-08-11",
    "pe_mention": 31.37,
    "eps_ttm": 5.199999999999999,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "NIO",
@@ -1724,7 +1724,7 @@
    "pre_close_day": "2020-08-18",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "QCOM",
@@ -1736,7 +1736,7 @@
    "pre_close_day": "2020-08-18",
    "pe_mention": 46.85,
    "eps_ttm": 12.7,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "GSAT",
@@ -1748,7 +1748,7 @@
    "pre_close_day": "2020-08-21",
    "pe_mention": "loss",
    "eps_ttm": -0.64,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "UMC",
@@ -1760,7 +1760,7 @@
    "pre_close_day": "2020-08-25",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "CSCO",
@@ -1772,7 +1772,7 @@
    "pre_close_day": "2020-09-01",
    "pe_mention": 16.83,
    "eps_ttm": 3.75,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "XYZ",
@@ -1784,7 +1784,7 @@
    "pre_close_day": "2020-09-01",
    "pe_mention": 250.58,
    "eps_ttm": 0.7400000000000002,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "ADBE",
@@ -1796,7 +1796,7 @@
    "pre_close_day": "2020-09-04",
    "pe_mention": 60.97,
    "eps_ttm": 17.91,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "LYFT",
@@ -1808,7 +1808,7 @@
    "pre_close_day": "2020-09-04",
    "pe_mention": 0.82,
    "eps_ttm": 6.7299999999999995,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "BE",
@@ -1820,7 +1820,7 @@
    "pre_close_day": "2020-09-11",
    "pe_mention": "loss",
    "eps_ttm": 1.6400000000000001,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "TM",
@@ -1832,7 +1832,7 @@
    "pre_close_day": "2020-09-11",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "PTON",
@@ -1844,7 +1844,7 @@
    "pre_close_day": "2020-09-15",
    "pe_mention": "loss",
    "eps_ttm": 0.30000000000000004,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "CRWD",
@@ -1856,7 +1856,7 @@
    "pre_close_day": "2020-09-18",
    "pe_mention": "loss",
    "eps_ttm": 0.1,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "MCD",
@@ -1868,7 +1868,7 @@
    "pre_close_day": "2020-09-18",
    "pe_mention": 34.3,
    "eps_ttm": 12.639999999999999,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "OKTA",
@@ -1879,8 +1879,8 @@
    "source": "yahoo",
    "pre_close_day": "2020-09-18",
    "pe_mention": "loss",
-   "eps_ttm": 1.6600000000000001,
-   "eps_basis_date": "2026-11-28"
+   "eps_ttm": 2.0900000000000003,
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "ORCL",
@@ -1892,7 +1892,7 @@
    "pre_close_day": "2020-09-18",
    "pe_mention": 19.19,
    "eps_ttm": 6.380000000000001,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "TDOC",
@@ -1904,7 +1904,7 @@
    "pre_close_day": "2020-09-18",
    "pe_mention": "loss",
    "eps_ttm": -0.8599999999999999,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "ZS",
@@ -1915,8 +1915,8 @@
    "source": "yahoo",
    "pre_close_day": "2020-09-18",
    "pe_mention": "loss",
-   "eps_ttm": -0.39,
-   "eps_basis_date": "2026-11-28"
+   "eps_ttm": -0.49,
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "HYLN",
@@ -1928,7 +1928,7 @@
    "pre_close_day": "2020-10-20",
    "pe_mention": null,
    "eps_ttm": -0.28,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "HLF",
@@ -1940,7 +1940,7 @@
    "pre_close_day": "2020-10-23",
    "pe_mention": 23.08,
    "eps_ttm": 1.6800000000000002,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "Z",
@@ -1952,7 +1952,7 @@
    "pre_close_day": "2020-10-27",
    "pe_mention": "loss",
    "eps_ttm": -0.5199999999999999,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "XOM",
@@ -1964,7 +1964,7 @@
    "pre_close_day": "2020-10-29",
    "pe_mention": 20.23,
    "eps_ttm": 9.74,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "PFE",
@@ -1976,7 +1976,7 @@
    "pre_close_day": "2020-11-10",
    "pe_mention": 24.84,
    "eps_ttm": 0.7000000000000002,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "LI",
@@ -1988,7 +1988,7 @@
    "pre_close_day": "2020-11-13",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "XPEV",
@@ -2000,7 +2000,7 @@
    "pre_close_day": "2020-11-13",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "TTD",
@@ -2012,7 +2012,7 @@
    "pre_close_day": "2020-11-17",
    "pe_mention": 262.73,
    "eps_ttm": 0.6900000000000001,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "CRM",
@@ -2023,8 +2023,8 @@
    "source": "yahoo",
    "pre_close_day": "2020-11-20",
    "pe_mention": 100.64,
-   "eps_ttm": 10.959999999999999,
-   "eps_basis_date": "2026-11-28"
+   "eps_ttm": 11.24,
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "DASH",
@@ -2036,7 +2036,7 @@
    "pre_close_day": "2020-12-08",
    "pe_mention": null,
    "eps_ttm": 2.4299999999999997,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "MU",
@@ -2048,7 +2048,7 @@
    "pre_close_day": "2020-12-08",
    "pe_mention": 30.13,
    "eps_ttm": 74.33,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "EXPE",
@@ -2060,7 +2060,7 @@
    "pre_close_day": "2020-12-11",
    "pe_mention": "loss",
    "eps_ttm": 17.09,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "MA",
@@ -2072,7 +2072,7 @@
    "pre_close_day": "2020-12-15",
    "pe_mention": 49.79,
    "eps_ttm": 19.119999999999997,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "V",
@@ -2084,7 +2084,7 @@
    "pre_close_day": "2020-12-15",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "BIDU",
@@ -2096,7 +2096,7 @@
    "pre_close_day": "2020-12-24",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "PANW",
@@ -2108,7 +2108,7 @@
    "pre_close_day": "2020-12-24",
    "pe_mention": "loss",
    "eps_ttm": 0.5,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "ASML",
@@ -2120,7 +2120,7 @@
    "pre_close_day": "2021-01-15",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "TXN",
@@ -2132,7 +2132,7 @@
    "pre_close_day": "2021-01-15",
    "pe_mention": 32.93,
    "eps_ttm": 7.720000000000001,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "LITE",
@@ -2144,7 +2144,7 @@
    "pre_close_day": "2021-01-19",
    "pe_mention": 48.25,
    "eps_ttm": -89.46999999999998,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "AMC",
@@ -2156,7 +2156,7 @@
    "pre_close_day": "2021-01-22",
    "pe_mention": "loss",
    "eps_ttm": -0.40000000000000024,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "GME",
@@ -2168,7 +2168,7 @@
    "pre_close_day": "2021-01-22",
    "pe_mention": "loss",
    "eps_ttm": 1.54,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "ETSY",
@@ -2180,7 +2180,7 @@
    "pre_close_day": "2021-02-09",
    "pe_mention": 124.67,
    "eps_ttm": 8.549999999999999,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "MSTR",
@@ -2192,7 +2192,7 @@
    "pre_close_day": "2021-02-09",
    "pe_mention": 8120.67,
    "eps_ttm": -57.71000000000001,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "AFRM",
@@ -2204,7 +2204,7 @@
    "pre_close_day": "2021-02-12",
    "pe_mention": null,
    "eps_ttm": 5.77,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "IBM",
@@ -2216,7 +2216,7 @@
    "pre_close_day": "2021-02-16",
    "pe_mention": 13.6,
    "eps_ttm": 11.75,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "SNAP",
@@ -2228,7 +2228,7 @@
    "pre_close_day": "2021-02-16",
    "pe_mention": "loss",
    "eps_ttm": -0.09000000000000004,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "CVX",
@@ -2240,7 +2240,7 @@
    "pre_close_day": "2021-02-19",
    "pe_mention": "loss",
    "eps_ttm": 13.64,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "VOD",
@@ -2252,7 +2252,7 @@
    "pre_close_day": "2021-03-02",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "BLK",
@@ -2264,7 +2264,7 @@
    "pre_close_day": "2021-03-09",
    "pe_mention": 22.87,
    "eps_ttm": 43.870000000000005,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "AZN",
@@ -2276,7 +2276,7 @@
    "pre_close_day": "2021-03-19",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "PDD",
@@ -2288,7 +2288,7 @@
    "pre_close_day": "2021-03-19",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "NKE",
@@ -2300,7 +2300,7 @@
    "pre_close_day": "2021-03-26",
    "pe_mention": 75.42,
    "eps_ttm": 2.09,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "GS",
@@ -2312,7 +2312,7 @@
    "pre_close_day": "2021-03-30",
    "pe_mention": 13.22,
    "eps_ttm": 69.58,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "ASX",
@@ -2324,7 +2324,7 @@
    "pre_close_day": "2021-04-30",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "STM",
@@ -2336,7 +2336,7 @@
    "pre_close_day": "2021-05-14",
    "pe_mention": null,
    "eps_ttm": null,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "SCI",
@@ -2348,7 +2348,7 @@
    "pre_close_day": "2021-06-01",
    "pe_mention": 13.88,
    "eps_ttm": 4.03,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "MRVL",
@@ -2359,8 +2359,8 @@
    "source": "yahoo",
    "pre_close_day": "2021-06-29",
    "pe_mention": "loss",
-   "eps_ttm": 3.02,
-   "eps_basis_date": "2026-11-28"
+   "eps_ttm": 1.5699999999999998,
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "PEP",
@@ -2372,7 +2372,7 @@
    "pre_close_day": "2021-07-16",
    "pe_mention": 26.32,
    "eps_ttm": 7.96,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "DELL",
@@ -2384,7 +2384,7 @@
    "pre_close_day": "2021-08-24",
    "pe_mention": 19.78,
    "eps_ttm": 17.19,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "NVAX",
@@ -2396,7 +2396,7 @@
    "pre_close_day": "2021-09-14",
    "pe_mention": "loss",
    "eps_ttm": -0.2900000000000002,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "AXP",
@@ -2408,7 +2408,7 @@
    "pre_close_day": "2021-11-16",
    "pe_mention": 18.77,
    "eps_ttm": 17.75,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "IVZ",
@@ -2420,7 +2420,7 @@
    "pre_close_day": "2021-11-16",
    "pe_mention": 9.86,
    "eps_ttm": -0.6900000000000003,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "ON",
@@ -2432,7 +2432,7 @@
    "pre_close_day": "2021-11-26",
    "pe_mention": 41.19,
    "eps_ttm": 1.67,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "COIN",
@@ -2444,7 +2444,7 @@
    "pre_close_day": "2021-12-07",
    "pe_mention": null,
    "eps_ttm": -2.77,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   },
   {
    "ticker": "TER",
@@ -2456,7 +2456,7 @@
    "pre_close_day": "2021-12-07",
    "pe_mention": 30.21,
    "eps_ttm": 8.7,
-   "eps_basis_date": "2026-11-28"
+   "eps_basis_date": "2026-12-09"
   }
  ],
  "wipeouts": [

@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-Hant" data-root="">
+<html lang="zh-Hant" data-root="" data-home="" data-gc="ryanlei309">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://ryanlei309.goatcounter.com; connect-src 'self' https://ryanlei309.goatcounter.com; form-action 'none'; base-uri 'none'">
 <title>孟恭提到的股票，後來贏過大盤嗎？</title>
 <meta name="description" content="孟恭提到的股票，有多少贏過 S&amp;P 500？AI 讀《股癌》逐字稿，找出每一檔美股第一次被提到的那天，和同一天買 S&amp;P 500 比。">
 <link rel="alternate" hreflang="zh-Hant" href="https://ryanlei309.github.io/gooaye-dashboard/">
@@ -25,108 +25,72 @@
 <link rel="stylesheet" href="assets/vendor/uPlot.min.css">
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
-<div class="tool" id="tool">
-<header class="top">
-  <h1>孟恭提到的股票，<span class="nowrap">後來贏過大盤嗎？</span></h1>
-  <div class="controls">
-    <button type="button" id="menu-btn" class="menu-btn" aria-label="選單" aria-expanded="false" aria-controls="menu-items">
-      <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-    </button>
-    <div class="menu-items" id="menu-items">
-      <button type="button" id="method-open" class="link-btn">方法與限制</button>
-      <button type="button" id="build-open" class="link-btn">製作過程</button>
-      <a href="insights/" class="link-btn" id="insights-link">數據觀察</a>
-      <button type="button" id="tour-open" class="link-btn">導覽</button>
-    </div>
+<body class="page-home">
+<header class="site-head" id="site-head">
+  <a class="brand" href="./">孟恭提到的股票</a>
+  <nav class="site-nav" id="site-nav" aria-label="網站導覽">
+    <a href="#features" data-sec="features">功能</a>
+    <a href="#analysis" data-sec="analysis">分析</a>
+    <a href="#verify" data-sec="verify">驗證</a>
+    <a href="#faq" data-sec="faq">常見問題</a>
+    <a href="#about" data-sec="about">關於作者</a>
+  </nav>
+  <div class="site-right">
     <nav class="lang" aria-label="語言"><a href="./" lang="zh-Hant" hreflang="zh-Hant" data-lang-link aria-current="page">中文</a><span aria-hidden="true">｜</span><a href="en/" lang="en" hreflang="en" data-lang-link>English</a></nav>
-  </div>
-  <div class="headline-row">
-    <p class="headline" id="headline"></p>
-    <p class="dates"><span id="price-date"></span>・<span id="last-ep"></span></p>
+    <a class="cta" href="tool/">開啟工具</a>
   </div>
 </header>
-
-<main class="grid">
-  <section class="bubbles-panel" aria-label="每一檔第一次提到之後至今，和 S&amp;P 500 比">
-    <div class="panel-head">
-      <div class="textseg" role="group" aria-label="顯示方式">
-        <button type="button" data-view="bubbles" aria-pressed="true">泡泡</button>
-        <button type="button" data-view="table" aria-pressed="false">表格</button>
-      </div>
-      <div class="textseg" role="group" aria-label="表格內容" id="table-mode" hidden>
-        <button type="button" data-mode="ret" aria-pressed="true">報酬</button>
-        <button type="button" data-mode="pe" aria-pressed="false">本益比</button>
-      </div>
-      <label class="year-pick">年份：<select id="year" aria-label="首次提及的年份"></select><span class="caret" aria-hidden="true">▾</span></label>
-      <button type="button" class="search-btn" id="search-open" aria-label="搜尋標的" aria-expanded="false" aria-controls="search-box">
-        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.4 10.4l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-      </button>
-    </div>
-    <div class="search-box" id="search-box" hidden>
-      <input type="search" id="search-input" role="combobox" aria-autocomplete="list" aria-expanded="false"
-             aria-controls="search-results" aria-label="搜尋標的" placeholder="代號或名稱，例如 NVDA、輝達" autocomplete="off" spellcheck="false">
-      <ul class="search-results" id="search-results" role="listbox" aria-label="搜尋標的"></ul>
-    </div>
-    <div class="chips" id="chips"></div>
-    <div class="bubbles-wrap">
-      <div class="bubbles" id="bubbles" tabindex="0" role="group" aria-label="泡泡，最新提到的在最上面，越往下越舊"
-           aria-describedby="bubbles-hint"></div>
-      <p class="visually-hidden" id="bubbles-hint">用上下方向鍵、滑鼠滾輪或手指上下滑動，前後移動時間</p>
-      <p class="when" id="when"></p>
-      <button type="button" class="play" id="play" aria-pressed="true" aria-label="播放">
-        <svg class="i-play" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>
-        <svg class="i-pause" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z" fill="currentColor"/></svg>
-      </button>
-    </div>
-    <div class="table-box" id="table-box" hidden></div>
-  </section>
-
-  <section class="chart-panel" aria-labelledby="chart-title">
-    <h2 id="chart-title" class="visually-hidden">報酬走勢</h2>
-    <div class="panel-head chart-head">
-      <div class="ranges" role="group" aria-label="時間區間" id="ranges"></div>
-    </div>
-    <div class="chart-body">
-      <div class="chart" id="chart" role="img" aria-label="報酬走勢圖"></div>
-    </div>
-    <div class="chart-foot">
-      <p class="marks" id="marks"></p>
-      <p class="note" id="chart-note" role="status"></p>
-      <p class="chart-legend" id="chart-legend"></p>
-      <p class="says-foot" id="says-foot"></p>
-    </div>
-  </section>
-
-  <section class="detail" id="detail" aria-live="polite"></section>
-</main>
-<p class="next-hint"><a href="#ch1">往下看：孟恭六年說過的話 ↓</a></p>
-</div>
-
-<div class="chapbar" id="chapbar">
-  <nav class="chapnav" id="chapnav" aria-label="章節">
-    <a href="#tool" data-ch="tool">工具</a>
-    <a href="#ch1" data-ch="ch1">孟恭怎麼說</a>
-    <a href="#chd" data-ch="chd">數據觀察</a>
-    <a href="#ch2" data-ch="ch2">心法百科</a>
-    <a href="#ch4" data-ch="ch4">生活建議</a>
-  </nav>
-  <div class="chap-controls">
-    <nav class="lang lang-long" aria-label="語言"><a href="./" lang="zh-Hant" hreflang="zh-Hant" data-lang-link aria-current="page">中文</a><span aria-hidden="true">｜</span><a href="en/" lang="en" hreflang="en" data-lang-link>English</a></nav>
-    <a class="lang-short" href="en/" lang="en" hreflang="en" data-lang-link aria-label="English">EN</a>
-    <button type="button" id="menu-btn2" class="menu-btn" aria-label="選單" aria-expanded="false" aria-controls="menu-items2">
-      <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-    </button>
-    <div class="menu-items" id="menu-items2">
-      <button type="button" class="link-btn" data-dialog="method">方法與限制</button>
-      <button type="button" class="link-btn" data-dialog="build">製作過程</button>
-      <a href="insights/" class="link-btn">數據觀察</a>
-      <button type="button" class="link-btn" data-tour>導覽</button>
-    </div>
-  </div>
-</div>
-
 <div class="story">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="hero-text">
+      <h1 id="hero-title"><span class="nowrap">孟恭提到的股票，</span><span class="nowrap">後來贏過大盤嗎？</span></h1>
+      <p class="hero-num" id="hero-num"></p>
+      <p class="hero-lead">AI 讀《股癌》逐字稿，找出每一檔美股第一次被提到的那天，和同一天買 S&amp;P 500 比，持有 12 個月。</p>
+      <p class="hero-btns"><a class="cta" href="tool/">開啟工具</a><a class="btn2" href="#analysis">看分析</a></p>
+      <p class="hero-dates" id="hero-dates"></p>
+      <p class="unofficial">本站為個人非官方專案，與《股癌》節目及謝孟恭沒有合作關係。</p>
+    </div>
+    <figure class="hero-shot">
+      <img src="assets/shots/tool-zh.webp" width="390" height="844" alt="工具頁在手機上的畫面：每個泡泡是一檔股票，下面是和 S&amp;P 500 比較的走勢圖">
+      <figcaption>畫面示意</figcaption>
+    </figure>
+  </section>
+  <section class="keyfacts" aria-labelledby="facts-title">
+    <h2 class="visually-hidden" id="facts-title">三個重點發現</h2>
+    <div class="findings" id="hero-facts"></div>
+    <p class="ch-note" id="hero-facts-note"></p>
+  </section>
+  <section class="features" id="features" aria-labelledby="features-title">
+    <div class="sec-head"><p class="ch-kicker">功能</p><h2 id="features-title">網站上可以看什麼</h2></div>
+    <div class="ft-grid">
+      <article class="ft">
+        <a class="ft-shot" href="tool/" tabindex="-1" aria-hidden="true"><img src="assets/shots/f-stock-zh.webp" alt="" loading="lazy"></a>
+        <h3>查任何一檔股票</h3>
+        <p>泡泡和表格列出網站上每一檔美股，第一次被提到之後贏或輸 S&amp;P 500 多少。點一檔看走勢圖、一年內最快多久漲到 +10%、最大漲跌幅，也可以用代號或名稱搜尋。</p>
+        <p class="ft-go"><a href="tool/">開啟工具 →</a><span class="ft-note">畫面示意</span></p>
+      </article>
+      <article class="ft">
+        <a class="ft-shot" href="#ch1" tabindex="-1" aria-hidden="true"><img src="assets/shots/f-says-zh.webp" alt="" loading="lazy"></a>
+        <h3>孟恭怎麼說</h3>
+        <p>每一檔股票，孟恭在節目裡看多還是看空、什麼時候說的。每一條有 AI 整理的一句話摘要、原話和節目連結；走勢圖下方的柱子是每月談到幾次。</p>
+        <p class="ft-go"><a href="#ch1">看孟恭怎麼說 →</a><span class="ft-note">畫面示意</span></p>
+      </article>
+      <article class="ft">
+        <a class="ft-shot" href="#ch2" tabindex="-1" aria-hidden="true"><img src="assets/shots/f-book-zh.webp" alt="" loading="lazy"></a>
+        <h3>心法百科</h3>
+        <p>孟恭反覆提到的投資原則，分成操作原則、資金與風險管理、看市場與選股、覆盤與修正四組，點開看說明和三句原話。</p>
+        <p class="ft-go"><a href="#ch2">看心法百科 →</a><span class="ft-note">畫面示意</span></p>
+      </article>
+      <article class="ft">
+        <a class="ft-shot" href="#ch4" tabindex="-1" aria-hidden="true"><img src="assets/shots/f-life-zh.webp" alt="" loading="lazy"></a>
+        <h3>生活建議</h3>
+        <p>投資以外，孟恭在節目裡聊過的生活建議，點開看說明和原話。</p>
+        <p class="ft-go"><a href="#ch4">看生活建議 →</a><span class="ft-note">畫面示意</span></p>
+      </article>
+    </div>
+  </section>
+  <section class="analysis" id="analysis" aria-labelledby="analysis-title">
+    <div class="sec-head"><p class="ch-kicker">分析</p><h2 id="analysis-title">孟恭說了什麼，股票後來怎麼走</h2></div>
   <section class="ch" id="ch1" aria-labelledby="ch1-title">
     <div class="ch-open">
       <p class="ch-kicker">孟恭怎麼說</p>
@@ -140,7 +104,6 @@
     <div class="ch-open">
       <p class="ch-kicker">數據觀察</p>
       <h2 id="chd-title">孟恭提到的股票，一年後表現怎樣？</h2>
-      <div class="findings" id="chd-findings"></div>
     </div>
     <div class="ch-body ch-more"><p class="ch-note" id="chd-note"></p><div id="chd-fig"></div><p class="ch-try"><a href="insights/">看完整的數據觀察 →</a></p></div>
   </section>
@@ -161,26 +124,63 @@
     </div>
     <div class="ch-body" id="ch4-body"></div>
   </section>
+  </section>
+<section class="verify" id="verify" aria-labelledby="verify-title">
+  <div class="sec-head"><p class="ch-kicker">驗證</p><h2 id="verify-title">我們怎麼確保數字是對的</h2></div>
+  <div class="sec-body">
+    <ol class="vf-list">
+      <li><h3>事先寫好規則，再看結果</h3><p>在看任何報酬之前，先把主結論怎麼算（2022 年起第一次提到、持有 12 個月、勝率和中位數）和 AI 要過的門檻寫下來、存進版本紀錄，避免看了結果再挑好看的算法。AI 的考試沒過也照實公布：沒看過的新考卷上 81.7%，沒達到事先定的 85%。</p></li>
+      <li><h3>兩套程式交叉核對</h3><p>每天自動更新網站的公開程式，和作者電腦上的計算程式，每次部署前餵同一份股價、逐項比對每一檔的報酬和主結論，全部一致才上線。</p></li>
+      <li><h3>獨立重算</h3><p>另外寫一支不用網站任何計算程式的核對程式，從每天的原始股價重算主結論、「提到前已經先漲」、一年內曾跌 20%、翻倍等重要數字，全部一致；每一檔的一年超額報酬逐檔比，最大差距是 0。</p></li>
+      <li><h3>審查</h3><p>請另一個 AI 模型（Gemini）和另一個 Claude 對話，獨立審查方法和算式。2026-11-27 的審查找出「+5%」的算式錯誤（見下面），也查證了被排除的 5 檔：它們的一年持有期在收購或下市之前就結束了，收購價用不到。</p></li>
+      <li><h3>人工抽查</h3><p>作者親自標註抽樣的集數，和 AI 的答案比對。「孟恭怎麼說」的方向抽查 20 條全部正確，看空另外抽查 20 條、19 條正確；首次提及之前的逐字稿用字串搜尋找出 70 處可能漏抓的地方，作者逐條判斷。</p></li>
+      <li><h3>找到並修正自己的錯</h3><p>錯誤找到後照實改正、寫進方法說明，下面是兩個例子。獨立重算當時沒有抓到「+5%」的錯：那支程式照抄了同一個錯的定義。所以現在核對時，會先核對定義，不只核對程式算得一不一樣。</p></li>
+    </ol>
+    <div class="vf-table"><table>
+      <caption>修正前後（修正當時的數字：+5%：2026-11-27；13 檔：2026-11-28）</caption>
+      <thead><tr><th scope="col">錯在哪裡</th><th scope="col">修正前</th><th scope="col">修正後</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">「+5%」的算式：「提到前已經比大盤多漲」的分母用了進場價，應該用 60 個交易日前的起點價</th><td>中位數 +4.6%、平均數 +3.4%</td><td>中位數 +5.4%、平均數 +15.0%（同樣 81 檔）</td></tr>
+        <tr><th scope="row">13 檔的首次提及被算晚：AI 漏掉了更早的提及，用已確認的寫法搜尋逐字稿後找到</th><td>83 檔裡 35 檔贏過 S&amp;P 500（42.2%）</td><td>80 檔裡 33 檔（41.25%，首頁 41%）</td></tr>
+      </tbody>
+    </table></div>
+    <p class="sec-more"><button type="button" class="link-btn" data-dialog="method">完整的方法與限制 →</button></p>
+  </div>
+</section>
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <div class="sec-head"><h2 id="faq-title">常見問題</h2></div>
+  <div class="sec-body">
+    <details class="faq-item"><summary>這是投資建議嗎？</summary><p>不是。本站是個人非官方專案，內容不構成投資建議。「被提到」不等於「被推薦」：主結論也包括孟恭批評、甚至說要避開的股票。這個網站適合當研究的起點，不適合當買賣訊號。</p></details>
+    <details class="faq-item"><summary>資料從哪裡來？</summary><p>逐字稿來自第三方逐字稿網站，殘缺或放錯集數的逐字稿（約 2%）整集排除。股價來自 Yahoo Finance 的調整後價格；本益比的每股盈餘來自 SEC 的正式財報。每一集都連到 SoundOn 的官方單集頁。完整清單見<button type="button" class="link-btn" data-dialog="sources">資料來源與製作</button>。</p></details>
+    <details class="faq-item"><summary>多久更新一次？</summary><p>股價每天自動更新（台北時間週一到週六早上 7 點），報酬和勝率跟著重算。新集數由作者整理後再更新，所以「集數涵蓋到」不會每天變。</p></details>
+    <details class="faq-item"><summary>為什麼只有美股？</summary><p>網站全部和 S&amp;P 500 比、用美元。台股要和台股的大盤、用台幣另外算，規則已經定好，還沒加入。</p></details>
+    <details class="faq-item"><summary>AI 會不會出錯？</summary><p>會。找出「提到了哪些公司」的 AI，在沒看過的新考卷上，收下的提及 81.7% 正確，沒達到事先定的 85%，網站照實公布；首次提及另外經過人工確認和漏抓檢查。「孟恭怎麼說」的條目約九成正確，2020–2023 年約八成。一句話摘要是 AI 寫的，原話以原音為準。</p></details>
+    <details class="faq-item"><summary>和股癌節目有關係嗎？</summary><p>沒有。本站為個人非官方專案，與《股癌》節目及謝孟恭沒有合作關係，也不使用節目的 logo、封面或任何官方視覺。原話只引一兩句（最多 80 字），並連到 SoundOn 的官方單集頁。</p></details>
+  </div>
+</section>
   <section class="egg" id="egg" aria-labelledby="egg-title">
     <div class="egg-head"><p class="ch-kicker" id="egg-kicker"></p><h2 id="egg-title"></h2><p class="egg-sub" id="egg-sub"></p></div>
     <div class="egg-chart" id="egg-chart"></div>
     <p class="egg-hint" id="egg-hint" hidden></p>
     <p class="egg-note" id="egg-note"></p>
   </section>
-  <section class="about" aria-labelledby="about-title">
-    <h2 id="about-title">關於這些數字</h2>
-    <p><button type="button" class="link-btn" data-dialog="method">方法與限制</button><span class="sep" aria-hidden="true">｜</span><button type="button" class="link-btn" data-dialog="build">製作過程</button></p>
-  </section>
+<section class="about-me" id="about" aria-labelledby="about-title">
+  <div class="sec-head"><h2 id="about-title">關於作者</h2></div>
+  <div class="sec-body">
+    <p>我是 Ryan Lei，背景是會計、審計和資料科學，目前在東京找工作。</p>
+    <p>做這個網站，一開始是想靠股票多賺一點錢。但回頭檢視自己過去的個股績效，發現大多輸大盤一點點，所以後來乾脆都買大盤。也因此好奇：如果跟著常聽的《股癌》提到的股票買，結果會不會不一樣？</p>
+    <p>審計的習慣讓我先問「這個數字是怎麼來的」，所以網站上的每個數字都寫了算法、驗證方式和限制。這是個人非商業專案，歡迎透過 <a href="https://www.linkedin.com/in/yuan-chun-lei-8b533bb3/" target="_blank" rel="noopener noreferrer">LinkedIn</a> 聯絡。</p>
+  </div>
+</section>
 </div>
 
 <footer class="foot">
-  <span>非官方網站，與節目及主持人無關，內容不構成投資建議。</span>
+  <span>本站為個人非官方專案，與《股癌》節目及謝孟恭沒有合作關係。內容不構成投資建議。</span>
+  <span class="views" id="views" hidden><span class="sep" aria-hidden="true">｜</span><span id="views-text"></span></span>
   <span class="sep" aria-hidden="true">｜</span>
-  <button type="button" id="sources-open" class="link-btn">資料來源與製作</button>
+  <button type="button" class="link-btn" data-dialog="method">方法與限制</button>
   <span class="sep" aria-hidden="true">｜</span>
-  <span>製作：<a href="https://www.linkedin.com/in/yuan-chun-lei-8b533bb3/" target="_blank" rel="noopener noreferrer">Ryan Lei</a></span>
-  <span class="sep" aria-hidden="true">｜</span>
-  <span>回饋歡迎透過 <a href="https://www.linkedin.com/in/yuan-chun-lei-8b533bb3/" target="_blank" rel="noopener noreferrer">LinkedIn</a> 聯絡</span>
+  <button type="button" class="link-btn" data-dialog="build">製作過程</button>
 </footer>
 
 <dialog id="method" aria-labelledby="method-title">
@@ -207,22 +207,16 @@
   <div class="dialog-body" id="build-body"></div>
 </dialog>
 
-<template id="tour-lang"><nav class="lang tour-lang" aria-label="語言"><a href="./" lang="zh-Hant" hreflang="zh-Hant" data-tour-lang aria-current="page">中文</a><span aria-hidden="true">｜</span><a href="en/" lang="en" hreflang="en" data-tour-lang>English</a></nav></template>
-<script src="assets/vendor/uPlot.iife.min.js"></script>
-<script src="assets/vendor/driver-1.3.1.iife.js"></script>
 <script src="assets/i18n.js"></script>
+<script src="assets/views.js"></script>
 <script src="assets/format.js"></script>
+<script src="assets/route.js"></script>
 <script src="assets/menu.js"></script>
-<script src="assets/tour.js"></script>
 <script src="assets/info.js"></script>
-<script src="assets/search.js"></script>
 <script src="assets/dialogs.js"></script>
 <script src="assets/says.js"></script>
 <script src="assets/book.js"></script>
 <script src="assets/cycle.js"></script>
-<script src="assets/chart.js"></script>
-<script src="assets/bubbles.js"></script>
-<script src="assets/table.js"></script>
-<script src="assets/app.js"></script>
+<script src="assets/home.js"></script>
 </body>
 </html>

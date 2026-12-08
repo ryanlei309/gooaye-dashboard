@@ -1,10 +1,9 @@
-// 首頁：讀資料、主結論、泡泡／表格、選股（最多 5 檔）、點選後的明細（一次一檔，用股票標籤切換）
+// 工具頁（2026-12-08 起在 tool/、en/tool/；之前是首頁）：讀資料、主結論、泡泡／表格、選股（最多 5 檔）、點選後的明細（一次一檔，用股票標籤切換）
 // 只放美股，和 S&P 500（SPY）比、用美元（SPEC「主結論與參考分析」）；早期提及標出來、不算進主結論
 "use strict";
 (async () => {
   const params = new URLSearchParams(location.search);
-  if (LANG === "zh" && params.get("lang") === "en") { location.replace("en/" + location.hash); return; }  // ?lang=en 也能開英文版
-  if (Tour.redirectOnce()) return;  // 第一次進中文版、瀏覽器不是中文：轉到英文版（只轉一次）
+  if (Route.go("tool") || Route.langOnce()) return;  // ?lang=en、第一次進中文版而瀏覽器不是中文：轉到英文版（route.js）
   const MAX = 5;
   const get = (p) => fetch(ROOT + p).then((r) => { if (!r.ok) throw new Error(p); return r.json(); });
   const [summary, events, bench] = await Promise.all(["data/summary.json", "data/events.json", "data/benchmarks.json"].map(get));
@@ -23,7 +22,7 @@
   // 最壞情況（2026-11-16 第十版）移到方法與限制，首頁只留主結論一句
   const m = summary.main;
   $("headline").innerHTML = T.headline(F.share(m.spy.win), m.done) +  // 第十八版：連到數據觀察第 1 章
-    ` <a class="why-link" href="insights/#ch1">${T.whyLink(F.share(m.spy.win))}</a>`;
+    ` <a class="why-link" href="${HOME}insights/#ch1">${T.whyLink(F.share(m.spy.win))}</a>`;
   $("price-date").textContent = T.priceDate(F.date(summary.price_date));
   $("last-ep").textContent = T.lastEp(summary.last_ep);
 
@@ -166,10 +165,7 @@
     Table.render();
   }
 
-  // 語言切換：網址跟著換，保留 #method 這類說明視窗的網址
-  document.querySelectorAll("[data-lang-link]").forEach((a) => a.addEventListener("click", () => {
-    a.href = a.getAttribute("href").split("#")[0] + location.hash;
-  }));
+  Route.keepOnSwitch();  // 語言切換：網址跟著換，保留 ?s=… 和 #method 這類網址
 
   // 控制項
   document.querySelectorAll("[data-view]").forEach((btn) => btn.addEventListener("click", () => setView(btn.dataset.view)));
@@ -225,7 +221,7 @@
   });
   const setYear = (y) => { if ($("year").value !== y) { $("year").value = y; $("year").dispatchEvent(new Event("change")); } };
 
-  Dialogs.init(summary, events, bench);
+  Dialogs.init(() => Promise.resolve([summary, events, bench]));
   Chart.init($("chart"), $("marks"), summary.insights && summary.insights.ch2);  // 各自起算的背景用數據觀察第 2 章的資料
   Bubbles.init($("bubbles"), items, pick, (t) => state.picked.includes(t));
   Table.init($("table-box"), { summary, bench, eventOf, prices, pick,
@@ -233,20 +229,21 @@
   chips(); detail(); drawChart();
   // 點了柱狀圖的一格：明細切到「他怎麼說」，只列那一格的條目
   Chart.onPick((f) => { if (!state.focus) return; tab.filter = f; tab.shown = 30; tab.name = "says"; detail(); });
-  Says.init(summary);  // 第一章、數據觀察（滑到附近才載入、才畫）、章節列
-  Book.init();  // 心法百科、生活建議（滑到附近才載入）
-  Cycle.init();  // 彩蛋：孟恭版投資心路歷程（生活建議之後，滑到附近才載入）
+  Says.init(summary);  // 明細「孟恭怎麼說」的早期說明框（章節在首頁，2026-12-08）
   // 搜尋選了一檔（第十八版）：加進走勢圖、顯示明細；被年份篩掉的就切回「全部」；泡泡模式把時間捲到那一檔並亮起來，表格捲到那一列
-  Search.init({
-    reveal: (t) => {
-      const b = bubbleOf.get(t);
-      if (!b) return;
-      if (!inYear($("year").value)(b)) setYear("all");
-      if (!state.picked.includes(t)) pick(t);
-      if (state.picked.includes(t)) { state.focus = t; chips(); detail(); }
-      if (state.view === "bubbles") Bubbles.reveal(t); else Table.reveal(t);
-    },
-  });
+  const reveal = (t) => {
+    const b = bubbleOf.get(t);
+    if (!b) return;
+    if (!inYear($("year").value)(b)) setYear("all");
+    if (!state.picked.includes(t)) pick(t);
+    if (state.picked.includes(t)) { state.focus = t; chips(); detail(); }
+    if (state.view === "bubbles") Bubbles.reveal(t); else Table.reveal(t);
+  };
+  Search.init({ reveal });
+  // 網址帶股票（2026-12-08）：tool/?s=TSLA 直接選那一檔（首頁第一章「換成其他股票看看」用）；代號不存在或不在網站上就照常打開、不報錯。
+  // 在導覽之前選，第一次來的訪客看完導覽後會回到這一檔
+  const wanted = (params.get("s") || "").trim().toUpperCase();
+  if (bubbleOf.has(wanted)) reveal(wanted);
   // 導覽（第十四版聚光燈）：開始時暫時選 SMTC 和 VRT（明細顯示 VRT；2026-11-27 從 TEAM 換成看多、看空都有的 VRT），結束或關掉後恢復訪客原本的狀態
   // （已選的股票、正在看的那檔、泡泡／表格、報酬／本益比、年份、時間區間）
   Tour.init({

@@ -727,6 +727,15 @@ def fetch_all(cfg: dict, now: datetime) -> tuple[dict, Series, Series, dict]:
     return series, spy, sox, split_map
 
 
+def home_data(summary: dict) -> dict:
+    """The home page's own small file (2026-12-08): the summary without the per-stock bubbles (the tool's data, ~520 KB),
+    plus each stock's first-mention date (chapter 1's example needs one). Same numbers as summary.json, so the home
+    page shows the same 41% as the tool without loading the tool's data."""
+    out = {k: v for k, v in summary.items() if k != "bubbles"}
+    out["first"] = {b["ticker"]: b["date"] for b in summary["bubbles"]}
+    return out
+
+
 def write_site(data: dict, out: Path) -> None:
     if out.exists():
         shutil.rmtree(out)
@@ -735,6 +744,7 @@ def write_site(data: dict, out: Path) -> None:
     dump = lambda p, obj: p.write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     for name in ("summary", "benchmarks", "events"):
         dump(out / "data" / f"{name}.json", data[name])
+    dump(out / "data" / "home.json", home_data(data["summary"]))
     for t, p in data["prices"].items():
         dump(out / "data" / "prices" / f"{t}.json", p)
     for path, body in data.get("downloads", {}).items():  # 數據觀察的 CSV 下載檔和欄位說明（2026-11-19）

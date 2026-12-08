@@ -5,6 +5,10 @@ const Dialogs = (() => {
   const all = [];
   const en = LANG === "en";
   const link = (href, text) => `<a href="${href}" target="_blank" rel="noopener noreferrer">${text}</a>`;
+  // 隱私（2026-12-08 使用者定的說法）：方法與限制、製作過程的最後都寫
+  const privacy = () => (LANG === "en"
+    ? `<h3>Privacy</h3><p>This site uses GoatCounter to count page views. It uses no cookies and records no personal data.</p>`
+    : `<h3>隱私</h3><p>本站用 GoatCounter 計算瀏覽次數，不使用 cookie、不記錄個人資料。</p>`);
 
   function pathTable(ps, p) {
     if (!ps || !ps.stock || !ps.spy) return "";
@@ -195,7 +199,8 @@ const Dialogs = (() => {
       <h3>Reference: ±20% and ±10% paths</h3>
       <p>Daily closes over the first 12 months, relative to the entry price. <strong>Touching +20% is not the same as earning 20%</strong>: you would have had to sell at that moment. The S&amp;P 500 uses the same entry and exit days. These measures were defined before looking at the numbers and do not change the main result.</p>
       ${pathTable(summary.path_summary["20"].USD, 20)}
-      ${pathTable(summary.path_summary["10"].USD, 10)}`;
+      ${pathTable(summary.path_summary["10"].USD, 10)}
+      ${privacy()}`;
     return `
       <h3>準確率</h3>
       <blockquote><p>收下的提及準確率 81.7%（新考卷 60 筆，誤差約 ±10 個百分點），沒達到事先定的 85%。<br>
@@ -273,7 +278,8 @@ const Dialogs = (() => {
       <h3>參考：±20%、±10% 路徑指標</h3>
       <p>從進場日起 12 個月內，每天收盤相對進場價的變化。<strong>曾經漲到 +20% 不等於能賺到 20%</strong>：要剛好在那時候賣掉才拿得到。S&amp;P 500 用同一個進場日和出場日。這些指標在看到數字之前定下，只是參考，不改主結論。</p>
       ${pathTable(summary.path_summary["20"].USD, 20)}
-      ${pathTable(summary.path_summary["10"].USD, 10)}`;
+      ${pathTable(summary.path_summary["10"].USD, 10)}
+      ${privacy()}`;
   }
 
   function sources() {
@@ -339,7 +345,8 @@ const Dialogs = (() => {
         <li><strong>The exam (holdout), published even though it failed.</strong> The first test failed (recall 82.6%, below 90%), so I allowed exactly one round of fixes, then froze the system and ran it on 20 locked episodes nobody had read. The result was 49/60 = 81.7%, below the 85% bar. I stopped tuning and put that number at the top of the site instead of moving the goalposts.</li>
         <li><strong>Returns.</strong> Buy at the first open after each episode, hold 252 trading days, and compare with the S&amp;P 500 over the same days. ${m.n_stocks} stocks were first mentioned from 2022 on; ${m.done} have a full 12 months. Stocks that could not be priced are listed, and a worst case counts them as −100%.</li>
         <li><strong>What MK said (2026-11-25).</strong> The same AI model also listed what MK (Hsieh Meng-kung), host of Gooaye, said about each stock and in which direction. To define what counts, I referred to the Gooaye notes by Instagram creator @ai_j_2026.12 and used them to grade the AI; the notes themselves are not on this site. The prompt was tuned on 8 episodes, checked on 7, and then tested once on 10 locked episodes, where about 90% of the items were correct.</li>
-      </ol>`;
+      </ol>
+      ${privacy()}`;
     return `
       <ol class="steps">
         <li><strong>逐字稿。</strong>約 705 集（EP1 到 EP${summary.last_ep}），來自第三方逐字稿網站。品質合格 690 集；15 集（約 2%）因為逐字稿殘缺或錯置而排除。</li>
@@ -349,35 +356,40 @@ const Dialogs = (() => {
         <li><strong>考試（holdout），沒達標也照實公布。</strong>第一次考試沒過（召回率 82.6%，不到 90%），只允許修改一次，之後凍結系統，用 20 集沒有人看過的新考卷重考：49/60＝81.7%，沒達到 85%。不再修改，把這個數字放在網站最上面，不事後改門檻。</li>
         <li><strong>算報酬。</strong>節目發佈後第一個開盤日買進，持有 252 個交易日，和同一段期間的 S&amp;P 500 比。2022 年起首次提及的個股 ${m.n_stocks} 檔，滿 12 個月的 ${m.done} 檔。算不了的股票列出來，另外用「最壞情況」把它們算成 −100%。</li>
         <li><strong>孟恭怎麼說（2026-11-25）。</strong>同一個 AI 也整理出孟恭對每檔股票說過的話和方向。定義「算不算」時，參考了 IG 作者 @ai_j_2026.12 的股癌筆記，也用它來替 AI 閱卷；筆記本身沒有放在網站上。提示詞在 8 集上調整、7 集上驗證，最後在 10 集沒看過的考卷上只考一次，約九成的條目是對的。</li>
-      </ol>`;
+      </ol>
+      ${privacy()}`;
   }
 
   let lastOpener = null;  // 2026-11-25：章節列、頁底、「怎麼算的？」也能打開；關閉時焦點回到打開它的那個按鈕
   function setup(id, openerId, fill) {
     const dlg = document.getElementById(id), opener = document.getElementById(openerId), hash = "#" + id;
     const body = document.getElementById(id + "-body");
-    const d = { dlg, hash, fill: (...a) => (body.innerHTML = fill(...a)),
+    const d = { dlg, hash, ready: null, fill: (...a) => (body.innerHTML = fill(...a)),
+                // 內容第一次打開才填（首頁開啟時不下載工具的資料，2026-12-08）；回傳填好的時間點
                 open(push) {
                   if (!dlg.open) dlg.showModal();
                   if (push && location.hash !== hash) history.pushState(null, "", hash);
+                  return (d.ready ||= d.load().catch((err) => { d.ready = null; body.textContent = T.loadFail; console.error(err); }));
                 } };
-    opener.addEventListener("click", () => { lastOpener = opener; d.open(true); });
+    if (opener) opener.addEventListener("click", () => { lastOpener = opener; d.open(true); });
     dlg.querySelector("[data-close]").addEventListener("click", () => dlg.close());
     dlg.addEventListener("close", () => {
       if (location.hash === hash) history.replaceState(null, "", location.pathname + location.search);
       const back = lastOpener || opener;
       lastOpener = null;
-      back.focus();
-      if (document.activeElement !== back) Menu.focus();  // 手機上按鈕收在 ☰ 選單裡、看不見：焦點回到 ☰（第二十一版）
+      if (back) back.focus();
+      if (!back || document.activeElement !== back) Menu.focus();  // 手機上按鈕收在 ☰ 選單裡、看不見：焦點回到 ☰（第二十一版）
     });
     all.push(d);
     return d;
   }
 
-  function init(summary, events, bench) {
-    setup("method", "method-open", method).fill(summary, events, bench);
-    setup("sources", "sources-open", sources).fill();
-    setup("build", "build-open", build).fill(summary);
+  // data()：回傳 [summary, events, benchmarks] 的 Promise。工具頁直接給已讀好的；首頁等使用者打開視窗才下載（2026-12-08）
+  function init(data) {
+    const m = setup("method", "method-open", method), src = setup("sources", "sources-open", sources), b = setup("build", "build-open", build);
+    m.load = () => data().then(([summary, events, bench]) => m.fill(summary, events, bench));
+    b.load = () => data().then(([summary]) => b.fill(summary));
+    src.load = () => Promise.resolve(src.fill());
     const sync = () => all.forEach((d) => (location.hash === d.hash ? d.open(false) : d.dlg.open && d.dlg.close()));
     window.addEventListener("hashchange", sync);
     sync();
@@ -392,11 +404,12 @@ const Dialogs = (() => {
     const d = all.find((x) => x.dlg.id === id);
     if (!d) return;
     lastOpener = from || null;
-    d.open(true);
-    const el = section && document.getElementById(section);
-    const body = d.dlg;
-    if (el) body.scrollTop = el.offsetTop - body.querySelector(".dialog-head").offsetHeight - 8;
-    else body.scrollTop = 0;
+    d.open(true).then(() => {
+      const el = section && document.getElementById(section);
+      const body = d.dlg;
+      if (el) body.scrollTop = el.offsetTop - body.querySelector(".dialog-head").offsetHeight - 8;
+      else body.scrollTop = 0;
+    });
   }
 
   return { init, open };

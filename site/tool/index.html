@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-Hant" data-root="../" data-home="../" data-gc="ryanlei309">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://ryanlei309.goatcounter.com; connect-src 'self' https://ryanlei309.goatcounter.com; form-action 'none'; base-uri 'none'">
+<title>查孟恭提到的每一檔美股，和 S&amp;P 500 比</title>
+<meta name="description" content="查孟恭提到的每一檔美股，和 S&amp;P 500 比：第一次被提到之後的報酬、走勢圖、孟恭怎麼說。">
+<link rel="alternate" hreflang="zh-Hant" href="https://ryanlei309.github.io/gooaye-dashboard/">
+<link rel="alternate" hreflang="en" href="https://ryanlei309.github.io/gooaye-dashboard/en/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ryanlei309.github.io/gooaye-dashboard/tool/">
+<meta property="og:title" content="查孟恭提到的每一檔美股，和 S&amp;P 500 比">
+<meta property="og:description" content="查孟恭提到的每一檔美股，和 S&amp;P 500 比：第一次被提到之後的報酬、走勢圖、孟恭怎麼說。">
+<meta property="og:image" content="https://ryanlei309.github.io/gooaye-dashboard/assets/og-zh.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="標題：孟恭提到的股票，後來贏過大盤嗎？">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="查孟恭提到的每一檔美股，和 S&amp;P 500 比">
+<meta name="twitter:description" content="查孟恭提到的每一檔美股，和 S&amp;P 500 比：第一次被提到之後的報酬、走勢圖、孟恭怎麼說。">
+<meta name="twitter:image" content="https://ryanlei309.github.io/gooaye-dashboard/assets/og-zh.png">
+<link rel="stylesheet" href="../assets/vendor/uPlot.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="page-tool">
+<header class="site-head" id="site-head">
+  <a class="brand" href="../">孟恭提到的股票</a>
+  <nav class="site-nav" id="site-nav" aria-label="網站導覽">
+    <a href="../#features" data-sec="features">功能</a>
+    <a href="../#analysis" data-sec="analysis">分析</a>
+    <a href="../#verify" data-sec="verify">驗證</a>
+    <a href="../#faq" data-sec="faq">常見問題</a>
+    <a href="../#about" data-sec="about">關於作者</a>
+  </nav>
+  <div class="site-right">
+    <nav class="lang" aria-label="語言"><a href="./" lang="zh-Hant" hreflang="zh-Hant" data-lang-link aria-current="page">中文</a><span aria-hidden="true">｜</span><a href="../en/tool/" lang="en" hreflang="en" data-lang-link>English</a></nav>
+    <a class="cta" href="../">回首頁</a>
+  </div>
+</header>
+<div class="tool" id="tool">
+<div class="top">
+  <h1 class="visually-hidden">查孟恭提到的每一檔美股，和 S&amp;P 500 比</h1>
+  <div class="controls">
+    <button type="button" id="menu-btn" class="menu-btn" aria-label="選單" aria-expanded="false" aria-controls="menu-items">
+      <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <div class="menu-items" id="menu-items">
+      <button type="button" id="method-open" class="link-btn">方法與限制</button>
+      <button type="button" id="build-open" class="link-btn">製作過程</button>
+      <a href="../insights/" class="link-btn" id="insights-link">數據觀察</a>
+      <button type="button" id="tour-open" class="link-btn">導覽</button>
+    </div>
+  </div>
+  <div class="headline-row">
+    <p class="headline" id="headline"></p>
+    <p class="dates"><span id="price-date"></span>・<span id="last-ep"></span></p>
+  </div>
+</div>
+
+<main class="grid">
+  <section class="bubbles-panel" aria-label="每一檔第一次提到之後至今，和 S&amp;P 500 比">
+    <div class="panel-head">
+      <div class="textseg" role="group" aria-label="顯示方式">
+        <button type="button" data-view="bubbles" aria-pressed="true">泡泡</button>
+        <button type="button" data-view="table" aria-pressed="false">表格</button>
+      </div>
+      <div class="textseg" role="group" aria-label="表格內容" id="table-mode" hidden>
+        <button type="button" data-mode="ret" aria-pressed="true">報酬</button>
+        <button type="button" data-mode="pe" aria-pressed="false">本益比</button>
+      </div>
+      <label class="year-pick">年份：<select id="year" aria-label="首次提及的年份"></select><span class="caret" aria-hidden="true">▾</span></label>
+      <button type="button" class="search-btn" id="search-open" aria-label="搜尋標的" aria-expanded="false" aria-controls="search-box">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.4 10.4l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="search-box" id="search-box" hidden>
+      <input type="search" id="search-input" role="combobox" aria-autocomplete="list" aria-expanded="false"
+             aria-controls="search-results" aria-label="搜尋標的" placeholder="代號或名稱，例如 NVDA、輝達" autocomplete="off" spellcheck="false">
+      <ul class="search-results" id="search-results" role="listbox" aria-label="搜尋標的"></ul>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="bubbles-wrap">
+      <div class="bubbles" id="bubbles" tabindex="0" role="group" aria-label="泡泡，最新提到的在最上面，越往下越舊"
+           aria-describedby="bubbles-hint"></div>
+      <p class="visually-hidden" id="bubbles-hint">用上下方向鍵、滑鼠滾輪或手指上下滑動，前後移動時間</p>
+      <p class="when" id="when"></p>
+      <button type="button" class="play" id="play" aria-pressed="true" aria-label="播放">
+        <svg class="i-play" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>
+        <svg class="i-pause" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z" fill="currentColor"/></svg>
+      </button>
+    </div>
+    <div class="table-box" id="table-box" hidden></div>
+  </section>
+
+  <section class="chart-panel" aria-labelledby="chart-title">
+    <h2 id="chart-title" class="visually-hidden">報酬走勢</h2>
+    <div class="panel-head chart-head">
+      <div class="ranges" role="group" aria-label="時間區間" id="ranges"></div>
+    </div>
+    <div class="chart-body">
+      <div class="chart" id="chart" role="img" aria-label="報酬走勢圖"></div>
+    </div>
+    <div class="chart-foot">
+      <p class="marks" id="marks"></p>
+      <p class="note" id="chart-note" role="status"></p>
+      <p class="chart-legend" id="chart-legend"></p>
+      <p class="says-foot" id="says-foot"></p>
+    </div>
+  </section>
+
+  <section class="detail" id="detail" aria-live="polite"></section>
+</main>
+<p class="next-hint"><a href="../#ch1">回首頁看分析 →</a></p>
+</div>
+
+<footer class="foot">
+  <span>本站為個人非官方專案，與《股癌》節目及謝孟恭沒有合作關係。內容不構成投資建議。</span>
+  <span class="views" id="views" hidden><span class="sep" aria-hidden="true">｜</span><span id="views-text"></span></span>
+  <span class="sep" aria-hidden="true">｜</span>
+  <button type="button" class="link-btn" data-dialog="method">方法與限制</button>
+  <span class="sep" aria-hidden="true">｜</span>
+  <button type="button" class="link-btn" data-dialog="build">製作過程</button>
+</footer>
+
+<dialog id="method" aria-labelledby="method-title">
+  <div class="dialog-head">
+    <h2 id="method-title">方法與限制</h2>
+    <button type="button" class="link-btn" data-close>關閉</button>
+  </div>
+  <div class="dialog-body" id="method-body"></div>
+</dialog>
+
+<dialog id="sources" aria-labelledby="sources-title">
+  <div class="dialog-head">
+    <h2 id="sources-title">資料來源與製作</h2>
+    <button type="button" class="link-btn" data-close>關閉</button>
+  </div>
+  <div class="dialog-body" id="sources-body"></div>
+</dialog>
+
+<dialog id="build" aria-labelledby="build-title">
+  <div class="dialog-head">
+    <h2 id="build-title">製作過程</h2>
+    <button type="button" class="link-btn" data-close>關閉</button>
+  </div>
+  <div class="dialog-body" id="build-body"></div>
+</dialog>
+
+<template id="tour-lang"><nav class="lang tour-lang" aria-label="語言"><a href="./" lang="zh-Hant" hreflang="zh-Hant" data-tour-lang aria-current="page">中文</a><span aria-hidden="true">｜</span><a href="../en/tool/" lang="en" hreflang="en" data-tour-lang>English</a></nav></template>
+<script src="../assets/vendor/uPlot.iife.min.js"></script>
+<script src="../assets/vendor/driver-1.3.1.iife.js"></script>
+<script src="../assets/i18n.js"></script>
+<script src="../assets/views.js"></script>
+<script src="../assets/format.js"></script>
+<script src="../assets/route.js"></script>
+<script src="../assets/menu.js"></script>
+<script src="../assets/tour.js"></script>
+<script src="../assets/info.js"></script>
+<script src="../assets/search.js"></script>
+<script src="../assets/dialogs.js"></script>
+<script src="../assets/says.js"></script>
+<script src="../assets/chart.js"></script>
+<script src="../assets/bubbles.js"></script>
+<script src="../assets/table.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>
