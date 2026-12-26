@@ -1,6 +1,7 @@
 """Daily site build for the public repo (GitHub Actions).
 
-Fetches adjusted daily prices (Yahoo Finance; Nasdaq for the few tickers marked "nasdaq"), checks them,
+Fetches adjusted daily prices (Yahoo Finance; for the few tickers marked "nasdaq", a frozen Nasdaq history in
+config/frozen_prices/ plus Yahoo after it), checks them,
 recomputes every price-based number on the site, and writes a complete static site to --out.
 The episode list, first mentions, entry days, quotes and translations are fixed inputs in
 config/site_config.json (exported from the private research repo; transcripts and the database are not public).
@@ -31,6 +32,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "config" / "site_config.json"
+FROZEN = ROOT / "config" / "frozen_prices"  # 2026-12-26: Nasdaq stopped answering scripts; fixed past prices live here
 SITE = ROOT / "site"
 START = date(2019, 6, 1)
 CHART_START = date(2020, 2, 1)
@@ -70,6 +72,9 @@ def explain(t: str, exc: Exception) -> str:
                 f"（price_exceptions），資料錯誤就照規則處理。")
     if "returned no data" in msg:
         return f"{t}：Yahoo（和 Nasdaq）都抓不到股價。可能是網路問題或這一檔停止交易；明天會自動再試，連續幾天都失敗就要查是不是下市。"
+    if isinstance(exc, OSError):  # 2026-12-26: a timeout used to end in a bare traceback with an empty summary page
+        return (f"{t}：連不上資料來源（{type(exc).__name__}: {msg}），可能是網站暫時沒回應或不再接受程式連線。"
+                f"明天會自動再試；連續幾天都這樣就要人工處理。")
     if "far behind" in msg:
         return f"{t}：最新股價比 S&P 500 晚兩週以上，可能停止交易或下市。查證後照下市規則處理。"
     return f"{t}：{msg}"
@@ -170,7 +175,20 @@ def fetch_yahoo(ticker: str):
     raise BuildError(f"{ticker}: Yahoo Finance returned no data" + (f" ({err})" if "err" in locals() else ""))
 
 
-def fetch_nasdaq(ticker: str):
+def fetch_nasdaq(ticker: str, tries: int = 3, sleep=None):
+    """Nasdaq's public history (fallback only). A timeout or connection error is retried; the last one is raised."""
+    import time as _t
+
+    for attempt in range(tries):
+        try:
+            return _fetch_nasdaq_once(ticker)
+        except OSError:
+            if attempt == tries - 1:
+                raise
+            (sleep or _t.sleep)(5 * (attempt + 1))
+
+
+def _fetch_nasdaq_once(ticker: str):
     import urllib.request
 
     import pandas as pd
@@ -223,6 +241,55 @@ def nasdaq_fallback(t: str, yahoo: Series, why: str, entry, jumps, now) -> Serie
                  f"沒有像分割的大跳動）。Nasdaq 的價格沒有調整配息，有配息的股票報酬會略低一點。")
     print(f"note: {t} used Nasdaq ({why})", file=sys.stderr)
     return s
+
+
+def load_frozen(t: str, folder: Path = None) -> Series:
+    """A fixed past history (2026-12-26): {"ticker", "source", "dates", "opens", "closes"} in config/frozen_prices/."""
+    path = (folder or FROZEN) / f"{t}.json"
+    if not path.exists():
+        raise BuildError(f"{t}: no frozen history at {path.name}",
+                         f"{t}：設定成用 Nasdaq 的歷史，但公開 repo 裡沒有它的固定股價檔（{path.name}）。要從私人 repo 重新匯出。")
+    d = json.loads(path.read_text(encoding="utf-8"))
+    return Series([date.fromisoformat(x) for x in d["dates"]], d["opens"], d["closes"])
+
+
+MIN_OVERLAP = 20  # trading days both sources must share before the frozen history and Yahoo are joined
+
+
+def join_frozen(t: str, frozen: Series, yahoo: Series, jumps=frozenset()) -> Series:
+    """Frozen history up to its last day, then Yahoo after it. Only if they agree: at least MIN_OVERLAP shared days,
+    every shared close within 1% (a later split or a different share basis shows up here), and no gap between them."""
+    fz = dict(zip(frozen.dates, frozen.closes))
+    shared = [(d, c) for d, c in zip(yahoo.dates, yahoo.closes) if d in fz]
+    off = next((d for d, c in shared if abs(c / fz[d] - 1) > 0.01), None)
+    problem = (f"兩邊重疊的日子只有 {len(shared)} 天（至少要 {MIN_OVERLAP} 天）" if len(shared) < MIN_OVERLAP
+               else f"兩邊的收盤價在 {off} 差超過 1%" if off else None)
+    if problem:
+        raise BuildError(f"{t}: frozen history and Yahoo do not match ({problem})",
+                         f"{t}：固定的 Nasdaq 歷史股價和 Yahoo 接不起來（{problem}），可能是股票分割或資料有誤。要人工查證後處理。")
+    k = bisect_right(yahoo.dates, frozen.dates[-1])
+    return Series(frozen.dates + yahoo.dates[k:], frozen.opens + yahoo.opens[k:], frozen.closes + yahoo.closes[k:], jumps)
+
+
+def cut(s: Series, last) -> Series:
+    """The same series without the days after `last`."""
+    k = bisect_right(s.dates, last)
+    return s if k == len(s.dates) else Series(s.dates[:k], s.opens[:k], s.closes[:k], s.allowed_jumps)
+
+
+def common_last_day(spy: Series, sox: Series):
+    """The last day both indexes have. One of them is often a day ahead in the evening (2026-12-18: Yahoo had ^SOX's
+    close before SPY's); then everything stops at the earlier day. More than one trading day apart stops the build."""
+    last = min(spy.dates[-1], sox.dates[-1])
+    ahead = max((spy, "SPY"), (sox, "^SOX"), key=lambda x: x[0].dates[-1])
+    extra = len(ahead[0].dates) - bisect_right(ahead[0].dates, last)
+    if extra > 1:
+        raise BuildError(f"^SOX latest {sox.dates[-1]} differs from SPY {spy.dates[-1]} by {extra} trading days",
+                         f"- 費城半導體指數（最新 {sox.dates[-1]}）和 S&P 500（最新 {spy.dates[-1]}）差了 {extra} 個交易日，"
+                         f"其中一個的資料可能有問題。明天會自動再試；連續幾天都這樣就要人工查。")
+    if extra:
+        NOTES.append(f"- {ahead[1]} 已經有 {ahead[0].dates[-1]} 的收盤，另一個指數還沒有；今天所有股價都只用到 {last}。")
+    return last
 
 
 # ---- formulas ---------------------------------------------------------------------------------------
@@ -688,17 +755,25 @@ def fetch_all(cfg: dict, now: datetime) -> tuple[dict, Series, Series, dict]:
     jumps = {t: frozenset(date.fromisoformat(d) for d in ds) for t, ds in cfg["price_exceptions"].items()}
     split_map = {}
 
+    last = None  # the last day both indexes have; every series stops there
+
     def get(t, src):
         df = (fetch_nasdaq if src == "nasdaq" else fetch_yahoo)(t)
         split_map[t] = frame_splits(df)
-        return frame_to_series(df, now, jumps.get(t, frozenset()))
+        s = frame_to_series(df, now, jumps.get(t, frozenset()))
+        return cut(s, last) if last else s
 
     def get_stock(st, spy):
         """Yahoo sometimes returns an incomplete history for one stock (2026-11-19: SNDK came back with only its last
         two days). Retry, and if it is still incomplete, use Nasdaq after checking it (see nasdaq_fallback)."""
         t, src, entry = st["ticker"], st.get("source", "yahoo"), date.fromisoformat(st["entry_day"])
-        if src == "nasdaq":
-            return get(t, src)
+        if src == "nasdaq":  # 2026-12-26: frozen Nasdaq history + Yahoo after it (Nasdaq no longer answers scripts)
+            s = join_frozen(t, load_frozen(t), get(t, "yahoo"), jumps.get(t, frozenset()))
+            short = incomplete(s, spy, entry)
+            if short:
+                raise BuildError(f"{t}: frozen + Yahoo history incomplete ({short})",
+                                 f"{t}：固定的 Nasdaq 歷史接上 Yahoo 之後還是不完整（{short}）。要人工查證後處理。")
+            return s
         for attempt in range(3):
             s = get(t, src)
             short = incomplete(s, spy, entry)
@@ -713,13 +788,13 @@ def fetch_all(cfg: dict, now: datetime) -> tuple[dict, Series, Series, dict]:
     spy, sox = get("SPY", "yahoo"), get("^SOX", "yahoo")
     if spy.dates[-1] < now.date() - timedelta(days=MAX_STALE_DAYS):
         raise BuildError(f"SPY's latest close is {spy.dates[-1]}: data looks stale")
-    if sox.dates[-1] != spy.dates[-1]:
-        raise BuildError(f"^SOX latest {sox.dates[-1]} differs from SPY {spy.dates[-1]}")
+    last = common_last_day(spy, sox)
+    spy, sox = cut(spy, last), cut(sox, last)
     zh = []
     for st in cfg["stocks"]:
         try:
             series[st["ticker"]] = get_stock(st, spy)
-        except (BuildError, KeyError, ValueError) as exc:
+        except (BuildError, KeyError, ValueError, OSError) as exc:
             errors.append(f"{st['ticker']}: {exc}")
             zh.append(explain(st["ticker"], exc))
     if errors:
@@ -764,7 +839,9 @@ def main(argv=None) -> int:
             data = compute(cfg, series, spy, sox, split_map, fwd)
         except (KeyError, ValueError) as exc:  # 2026-11-19: a missing price used to end in a bare traceback
             raise BuildError(f"computing failed: {exc}", f"計算時缺股價：{exc}。通常是某一檔的資料來源少了幾天，要查是哪一檔。")
-    except BuildError as exc:
+    except (BuildError, OSError) as exc:  # OSError: SPY/^SOX connection trouble (stocks are explained in fetch_all)
+        if isinstance(exc, OSError):
+            exc = BuildError(f"connection failed: {type(exc).__name__}: {exc}", "- " + explain("資料來源", exc))
         print(f"BUILD FAILED, nothing deployed: {exc}", file=sys.stderr)
         step_summary("## ❌ 今天沒有更新網站\n\n網站維持上一次成功更新的版本，明天早上會自動再試。原因：\n\n"
                      + (exc.zh or f"- {exc}") + "\n\n<details><summary>技術細節</summary>\n\n```\n" + str(exc) + "\n```\n</details>")
