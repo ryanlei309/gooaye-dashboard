@@ -33,7 +33,7 @@ const Insights = (() => {
         `這 ${c.n} 檔第一次提到的日期，最早是 ${F.date(c.first_date)}，最晚是 ${F.date(c.last_date)}。`,
       name: (w) => w.zh,
       ch1: {
-        q: "為什麼只有 42% 贏過大盤？", qf: (w) => `為什麼只有 ${w} 贏過大盤？`,
+        qf: (w) => `為什麼只有 ${w} 贏過大盤？`,
         note: (n) => `主結論那組 ${n} 檔（2022 年起首次提及、已滿 12 個月），每一條是一檔的 12 個月超額報酬（對 S&amp;P 500），由高到低。超過圖右邊的，數字寫在旁邊。`,
         axis: "一年後，和 S&amp;P 500 比的報酬差（%）",
         // 2026-11-19 使用者給的文字，數字由程式帶入；每一句一行
@@ -113,7 +113,7 @@ const Insights = (() => {
       // 英文句子裡用品牌名（例如 SanDisk），不用 “Sandisk Corporation” 這種正式名稱；中文名不是英文字母才用英文名
       name: (w) => (/^[\x20-\x7e]+$/.test(w.zh) ? w.zh : w.en),
       ch1: {
-        q: "Why did only 42% beat the market?", qf: (w) => `Why did only ${w} beat the market?`,
+        qf: (w) => `Why did only ${w} beat the market?`,
         note: (n) => `The ${n} stocks in the main result (first mentioned from 2022, 12 months done). Each bar is one stock’s 12-month excess return over the S&amp;P 500, highest first. Bars past the right edge show their number.`,
         axis: "One-year return minus the S&amp;P 500’s (%)",
         text: (c, t, name) => [
